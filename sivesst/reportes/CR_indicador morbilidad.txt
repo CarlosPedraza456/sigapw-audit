@@ -1,0 +1,115 @@
+crystal
+-----
+
+TP * 1000 / TT
+meta 250 
+(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19)
+
+
+
+SELECT 
+
+m.cpk_meses AS mes,
+
+(IFNULL((SELECT Count(vwre1.cpk_enfermedad) 
+	from  vw_reporte_enfermedad as vwre1 
+                  where 
+                MONTH(vwre1.c_fecha_diagnostico) = m.cpk_meses AND YEAR(vwre1.c_fecha_diagnostico)  = {?ano} AND vwre1.id_proyecto IN {?paramproyecto}  
+                  GROUP BY m.cpk_meses),0) 
+
+) as suma_pat,
+
+(SELECT COUNT(t.cpk_cedula) FROM t_trabajador as t INNER JOIN `t_antecedentes_laborales` as al WHERE 
+t.cpk_cedula = al.cfkn_cedula and al.c_trabajo_actual = 1 and al.c_confurca = 1 and al.c_fecha_ingreso < th.c_fechafin_mes and al.cfkn_localidad IN {?paramproyecto}
+and (al.c_fecha_egreso IS NULL OR al.c_fecha_egreso > ((th.c_fechafin_mes) - 5))) as num_trab
+
+
+FROM t_hh_trabajadas as th RIGHT JOIN t_meses as m
+
+ON YEAR(th.c_fechaini_mes)  = {?ano}  AND MONTH(th.c_fechaini_mes)  = m.cpk_meses AND th.cfkn_localidad IN {?paramproyecto}
+
+WHERE m.cpk_meses <= {?mes}
+
+GROUP BY m.cpk_meses
+
+ORDER BY m.cpk_meses;
+
+
+
+// ESTA YA NO, PORQUE SUMA SOLO ENFERMEDADES
+// BUSCANDO POR AÑO Y POR PROYECTOS (LOCALIDADES) ASOCIADOS AL USUARIO
+
+SELECT 
+
+m.cpk_meses AS mes,
+
+(
+IFNULL((SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 
+                  where 
+                MONTH(vwra1.c_fecha_accidente) = m.cpk_meses AND YEAR(vwra1.c_fecha_accidente)  = {?ano} AND vwra1.id_proyecto IN {?paramproyecto}  
+                  GROUP BY m.cpk_meses),0)  
+
++
+
+IFNULL((SELECT Count(vwre1.cpk_enfermedad) 
+	from  vw_reporte_enfermedad as vwre1 
+                  where 
+                MONTH(vwre1.c_fecha_diagnostico) = m.cpk_meses AND YEAR(vwre1.c_fecha_diagnostico)  = {?ano} AND vwre1.id_proyecto IN {?paramproyecto}  
+                  GROUP BY m.cpk_meses),0) 
+
+) as suma_pat,
+
+(SELECT COUNT(t.cpk_cedula) FROM t_trabajador as t INNER JOIN `t_antecedentes_laborales` as al WHERE 
+t.cpk_cedula = al.cfkn_cedula and al.c_trabajo_actual = 1 and al.c_confurca = 1 and al.c_fecha_ingreso < th.c_fechafin_mes and al.cfkn_localidad IN {?paramproyecto}
+and (al.c_fecha_egreso IS NULL OR al.c_fecha_egreso > ((th.c_fechafin_mes) - 5))) as num_trab
+
+
+FROM t_hh_trabajadas as th RIGHT JOIN t_meses as m
+
+ON YEAR(th.c_fechaini_mes)  = {?ano}  AND MONTH(th.c_fechaini_mes)  = m.cpk_meses AND th.cfkn_localidad IN {?paramproyecto}
+
+WHERE m.cpk_meses <= {?mes}
+
+GROUP BY m.cpk_meses
+
+ORDER BY m.cpk_meses;
+
+
+
+---------------------
+sql
+
+SELECT 
+
+m.cpk_meses AS mes,
+
+(
+IFNULL((SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 
+                  where 
+                MONTH(vwra1.c_fecha_accidente) = m.cpk_meses AND YEAR(vwra1.c_fecha_accidente)  = '2012'  
+                  GROUP BY m.cpk_meses),0)  
+
++
+
+IFNULL((SELECT Count(vwre1.cpk_enfermedad) 
+	from  vw_reporte_enfermedad as vwre1 
+                  where 
+                MONTH(vwre1.c_fecha_diagnostico) = m.cpk_meses AND YEAR(vwre1.c_fecha_diagnostico)  = '2012'  
+                  GROUP BY m.cpk_meses),0) 
+
+) as suma_pat,
+
+(SELECT COUNT(t.cpk_cedula) FROM t_trabajador as t INNER JOIN `t_antecedentes_laborales` as al WHERE 
+t.cpk_cedula = al.cfkn_cedula and al.c_trabajo_actual = 1 and al.c_confurca = 1 and al.c_fecha_ingreso < th.c_fechafin_mes 
+and (al.c_fecha_egreso IS NULL OR al.c_fecha_egreso > ((th.c_fechafin_mes) - 5))) as num_trab
+
+
+FROM t_hh_trabajadas as th RIGHT JOIN t_meses as m
+
+ON YEAR(th.c_fechaini_mes)  = 2012  AND MONTH(th.c_fechaini_mes)  = m.cpk_meses
+
+GROUP BY m.cpk_meses
+
+ORDER BY m.cpk_meses;

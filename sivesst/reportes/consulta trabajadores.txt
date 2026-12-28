@@ -1,0 +1,17 @@
+SELECT COUNT( * ) 
+FROM vw_trabajador_antecedente
+WHERE `trabajo_actual` = 1 and `confurca` = 1 and `fecha_ingreso` <=  '2013-08-31'
+AND (
+`fecha_egreso` >=  '2013-01-01'
+OR  `fecha_egreso` IS NULL
+)
+
+
+
+SELECT COUNT( * ) 
+FROM t_antecedentes_laborales
+WHERE  `c_fecha_ingreso` <=  '2013-08-31'
+AND (
+`c_fecha_egreso` >=  '2013-01-01'
+OR  `c_fecha_egreso` IS NULL
+)

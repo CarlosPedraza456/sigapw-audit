@@ -1,0 +1,19 @@
+# Credenciales y configuraciones locales
+*.env
+*.bak
+*.old
+
+# Temporales, logs y cache
+*.log
+*.tmp
+*.cache
+Thumbs.db
+desktop.ini
+
+# Archivos pesados, respaldos y reportes
+*.zip
+*.rar
+*.7z
+*.sql
+*.dump
+*.rpt

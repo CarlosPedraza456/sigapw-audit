@@ -1,0 +1,601 @@
+AccSTP + AccCTP * 1000000 / HHT
+AccCTP * 1000000 / HHT
+DP * 1000000 / HHT
+
+
+(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25)
+
+_______________________________________________
+
+
+
+SELECT 
+
+DISTINCT vwra.id_proyecto,
+
+vwra.proyecto,
+
+vwra.c_nombre_cliente,
+
+
+(SELECT Sum(ht.c_valor)
+	from t_hh_trabajadas as ht where 
+		ht.cfkn_localidad = vwra.id_proyecto 
+                and ht.c_fechaini_mes >= '{?paramfechaini}'
+		and ht.c_fechafin_mes <= '{?paramfechafin}') as suma_HHT,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente_conhht as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}' 
+		and vwra1.cpk_tcacc = 3) as suma_INC,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente_conhht as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}'   
+		and vwra1.cpk_tcacc = 2) as suma_AccPA,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente_conhht as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}'   
+		and vwra1.cpk_tcacc = 1)  as suma_ACTP,
+
+(
+(SELECT (IFNULL(sum(vwra1.c_dias_perdidos), 0) + IFNULL(sum(vwra1.c_dias_cargados), 0))
+	from vw_reporte_accidente_conhht as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}'   
+		and vwra1.cpk_tcacc = 3) 
+
++
+
+(SELECT (IFNULL(sum(vwra1.c_dias_perdidos), 0) + IFNULL(sum(vwra1.c_dias_cargados), 0))
+	from vw_reporte_accidente_conhht as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}'   
+		and vwra1.cpk_tcacc = 2)
+
++ 
+
+(SELECT (IFNULL(sum(vwra1.c_dias_perdidos), 0) + IFNULL(sum(vwra1.c_dias_cargados), 0))
+	from vw_reporte_accidente_conhht as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente<= '{?paramfechafin}'   
+		and vwra1.cpk_tcacc = 1)
+)
+
+as suma_DP
+
+FROM vw_reporte_accidente_conhht as vwra
+
+WHERE c_fechaini_mes >= '{?paramfechaini}' and c_fechafin_mes <= '{?paramfechafin}' and id_proyecto IN {?paramproyecto}
+
+GROUP BY vwra.proyecto
+
+ORDER BY vwra.proyecto;
+
+
+
+
+// ASI SE COLOCA COMO UNA FUNCION INTEGRAL QUE SE PUEDE LLAMAR DESDE CUALQUIER REPORTE PARA CREAR LAS FORMULAS
+// LA FUNCION SE LLAMA "FormulasIndicadores"
+
+Function (stringVar paramformula, numberVar suma_AccSTP, numberVar suma_AccCTP, numberVar suma_INC, numberVar suma_DP, numberVar suma_HHT);
+StringVar Variable:="";
+NumberVar Counter := 1;
+//NumberVar numvar := Val(Split(paramformula)[Counter]);
+NumberVar numvar := (Ubound(Split(paramformula," ",-1,1))-1) + 1;
+numberVar FN := 0;
+numberVar Var1 := 0;
+numberVar Var2 := 0;
+
+
+        if (Split(paramformula)[Counter]  = 'AccCTP') then
+            Var1:= suma_AccCTP;
+        if (Split(paramformula)[Counter]  = 'AccSTP') then
+            Var1:= suma_AccSTP;
+        if (Split(paramformula)[Counter]  = 'INC') then
+            Var1:= suma_INC;
+        if (Split(paramformula)[Counter]  = 'DP') then
+            Var1:= suma_DP;
+        if (Split(paramformula)[Counter]  = 'HHT') then
+            Var1:= suma_HHT;
+        if (NumericText(Split(paramformula)[Counter])) then
+            Var1:= ToNumber(Split(paramformula)[Counter]);
+
+    FN:= Var1;
+
+    do( 
+
+        Variable := Split(paramformula)[Counter];
+
+        if (Counter < numvar) then (
+            if (Split(paramformula)[Counter+1]  = 'AccCTP') then
+                Var2:= suma_AccCTP;
+            if (Split(paramformula)[Counter+1]  = 'AccSTP') then
+                Var2:= suma_AccSTP;
+            if (Split(paramformula)[Counter+1]  = 'INC') then
+                Var2:= suma_INC;
+            if (Split(paramformula)[Counter+1]  = 'DP') then
+                Var2:= suma_DP;
+            if (Split(paramformula)[Counter+1]  = 'HHT') then
+                Var2:= suma_HHT;
+            if (NumericText(Split(paramformula)[Counter+1])) then
+                Var2:= ToNumber(Split(paramformula)[Counter+1]);
+        );
+
+        if (Variable  = '+') then
+            FN:= FN + Var2;
+        if (Variable  = '-') then
+            FN:= FN - Var2;
+        if (Variable  = '*') then
+            FN:= FN * Var2;
+        if (Variable  = '/') then
+            FN:= FN / Var2;
+
+
+        Counter:= Counter + 1;
+
+    )While Counter <= numvar;
+
+FN;
+
+
+
+
+
+
+// ASI SE COLOCA EN CADA FORMULA DIRECTAMENTE
+
+StringVar Variable:="";
+NumberVar Counter := 1;
+NumberVar numvar := Val(Split({?paramformula})[Counter]);
+numberVar FN := 0;
+numberVar Var1 := 0;
+numberVar Var2 := 0;
+
+    Counter := Counter + 1;
+
+        if (Split({?paramformula})[Counter]  = 'AccPA') then
+            Var1:= {Command.suma_AccPA};
+        if (Split({?paramformula})[Counter]  = 'AccCTP') then
+            Var1:= {Command.suma_ACTP};
+        if (Split({?paramformula})[Counter]  = 'HHT') then
+            Var1:= {Command.suma_HHT};
+        if (Split({?paramformula})[Counter]  = 'DP') then
+            Var1:= {Command.suma_DP};
+        if (NumericText(Split({?paramformula})[Counter])) then
+            Var1:= ToNumber(Split({?paramformula})[Counter]);
+
+    FN:= Var1;
+
+    do( 
+
+        Variable := Split({?paramformula})[Counter];
+
+        if (Counter+1 <= numvar+1) then (
+            if (Split({?paramformula})[Counter+1]  = 'AccPA') then
+                Var2:= {Command.suma_AccPA};
+            if (Split({?paramformula})[Counter+1]  = 'AccCTP') then
+                Var2:= {Command.suma_ACTP};
+            if (Split({?paramformula})[Counter+1]  = 'HHT') then
+                Var2:= {Command.suma_HHT};
+            if (Split({?paramformula})[Counter+1]  = 'DP') then
+                Var2:= {Command.suma_DP};
+            if (NumericText(Split({?paramformula})[Counter+1])) then
+                Var2:= ToNumber(Split({?paramformula})[Counter+1]);
+        );
+
+        if (Variable  = '+') then
+            FN:= FN + Var2;
+        if (Variable  = '-') then
+            FN:= FN - Var2;
+        if (Variable  = '*') then
+            FN:= FN * Var2;
+        if (Variable  = '/') then
+            FN:= FN / Var2;
+
+
+        Counter:= Counter + 1;
+
+    )While Counter <= numvar+1;
+
+FN
+
+
+
+
+
+SELECT 
+
+DISTINCT vwra.id_proyecto,
+
+vwra.proyecto,
+
+vwra.c_nombre_cliente,
+
+
+(SELECT Sum(ht.c_valor)
+	from t_hh_trabajadas as ht where 
+		ht.cfkn_localidad = vwra.id_proyecto 
+                and ht.c_fechaini_mes >= '{?paramfechaini}'
+		and ht.c_fechafin_mes <= '{?paramfechafin}') as suma_HHT,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}' 
+		and vwra1.cpk_clasificacion = 3) as suma_INC,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}'   
+		and vwra1.cpk_clasificacion = 2) as suma_AccPA,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}'   
+		and vwra1.cpk_clasificacion = 1)  as suma_ACTP,
+
+(
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}'   
+		and vwra1.cpk_clasificacion = 3) 
+
++
+
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}'   
+		and vwra1.cpk_clasificacion = 2)
+
++ 
+
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente<= '{?paramfechafin}'   
+		and vwra1.cpk_clasificacion = 1)
+)
+
+as suma_DP
+
+FROM vw_reporte_accidente as vwra
+
+WHERE c_fechaini_mes >= '{?paramfechaini}' and c_fechafin_mes <= '{?paramfechafin}'
+
+GROUP BY vwra.proyecto
+
+ORDER BY vwra.proyecto
+
+
+
+http://www.lawebdelprogramador.com/foros/Crystal_Report/37346-Pasar_Fecha-Hora_a_un_parametro.html
+
+http://stackoverflow.com/questions/11862458/pass-date-parameter-from-php-to-crystal-report/11872892#11872892
+
+
+
+nop creo que en ese caso no, creo que toma textos y el se encarga de reconocerlas... 
+solo de preferencia que sea un formato valido como "yyyy-mm-dd". 
+ en general es el standard...
+
+CrystalReport1.Reset CrystalReport1.ReportFileName = App.Path & "\Reportes\rpedidocliente.rpt"
+
+desde = Format(DTPicker1, "dd/mm/YYYY")
+
+hasta = Format(DTPicker2, "dd/mm/YYYY")
+
+CrystalReport1.ParameterFields(0) = "fechadesde;'" & desde & "';TRUE"
+
+CrystalReport1.ParameterFields(1) = "fechahasta;'" & hasta & "';TRUE"
+
+CrystalReport1.WindowState = crptMaximized
+
+CrystalReport1.PrintReport
+
+
+
+CREATE PROCEDURE procconparam(fechaini VARCHAR(10), fechafin VARCHAR(10))
+BEGIN
+SELECT DISTINCT vwra.id_proyecto
+FROM vw_reporte_accidente AS vwra
+WHERE vwra.c_fechaini_mes >= STR_TO_DATE( '01-03-2012', '%d-%m-%Y' ) 
+AND vwra.c_fechafin_mes <= STR_TO_DATE( '31-03-2012', '%d-%m-%Y' ) 
+AND 
+vwra.cpk_accidente IS NOT NULL;
+END$$
+
+
+
+(CAST(STR_TO_DATE(ColumnaConFecha, '%d-%m-%Y')AS DATE) AS NombreNuevoColumna
+
+
+CREATE PROCEDURE procconparam(fechaini VARCHAR(10), fechafin VARCHAR(10))
+BEGIN
+SELECT DISTINCT vwra.id_proyecto  FROM vw_reporte_accidente as vwra
+WHERE 
+vwra.c_fechaini_mes>= (CAST(STR_TO_DATE('01-01-2012', '%d-%m-%Y')AS DATE) 
+and 
+vwra.c_fechafin_mes<= (CAST(STR_TO_DATE('08-08-2012', '%d-%m-%Y')AS DATE) 
+
+END$$
+
+
+
+
+CREATE PROCEDURE procconparam(param1 DATE)
+BEGIN
+SELECT DISTINCT vwra.id_proyecto FROM vw_reporte_accidente as vwra
+WHERE `c_fecha_accidente` >= param1;
+END$$
+
+
+CREATE PROCEDURE procconparam(param1 INT)
+BEGIN
+SELECT DISTINCT vwra.id_proyecto FROM vw_reporte_accidente as vwra
+WHERE `cpk_clasificacion` = param1;
+END$$
+
+
+
+CREATE PROCEDURE procsinparam()
+BEGIN
+SELECT DISTINCT vwra.id_proyecto FROM vw_reporte_accidente as vwra;
+END$$
+
+
+
+
+PROCEDIMIENTOS CON PARAMETROS DINAMICOS
+----------------------
+CREATE PROCEDURE estadistica_accxproy1(fechainicial DATE, fechafinal DATE)
+BEGIN
+SELECT 
+
+DISTINCT vwra.id_proyecto,
+
+(SELECT c_nombre 
+        from t_localidad as l where
+        l.cpk_localidad = vwra.id_proyecto) as proyecto,
+
+
+(SELECT Sum(ht.c_valor)
+	from t_hh_trabajadas as ht where 
+		ht.cfkn_localidad = vwra.id_proyecto 
+                and ht.c_fechaini_mes>= fechainicial 
+		and ht.c_fechafin_mes<= fechafinal) as suma_HHT,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= fechainicial 
+		and vwra1.c_fecha_accidente<= fechafinal  
+		and vwra1.cpk_clasificacion = 3) as suma_INC,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= fechainicial 
+		and vwra1.c_fecha_accidente<= fechafinal   
+		and vwra1.cpk_clasificacion = 2) as suma_AccPA,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= fechainicial 
+		and vwra1.c_fecha_accidente<= fechafinal   
+		and vwra1.cpk_clasificacion = 1)  as suma_ACTP,
+
+(
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= fechainicial 
+		and vwra1.c_fecha_accidente<= fechafinal   
+		and vwra1.cpk_clasificacion = 3) 
+
++
+
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= fechainicial 
+		and vwra1.c_fecha_accidente<= fechafinal   
+		and vwra1.cpk_clasificacion = 2)
+
++ 
+
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= fechainicial 
+		and vwra1.c_fecha_accidente<= fechafinal   
+		and vwra1.cpk_clasificacion = 1)
+)
+
+as suma_DP
+
+FROM vw_reporte_accidente as vwra
+
+where c_fechaini_mes>= fechainicial and c_fechafin_mes<= fechafinal;
+END$$
+
+
+
+PROCEDIMIENTOS CON PARAMETROS ESTATICOS
+--------------------------------------------
+CREATE PROCEDURE estadistica_accxproy()
+BEGIN
+SELECT 
+
+DISTINCT vwra.id_proyecto,
+
+(SELECT c_nombre 
+        from t_localidad as l where
+        l.cpk_localidad = vwra.id_proyecto) as proyecto,
+
+
+(SELECT Sum(ht.c_valor)
+	from t_hh_trabajadas as ht where 
+		ht.cfkn_localidad = vwra.id_proyecto 
+                and ht.c_fechaini_mes>= '2012-01-01' 
+		and ht.c_fechafin_mes<= '2012-12-31') as suma_HHT,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= '2012-01-01' 
+		and vwra1.c_fecha_accidente<= '2012-12-31'  
+		and vwra1.cpk_clasificacion = 3) as suma_INC,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= '2012-01-01' 
+		and vwra1.c_fecha_accidente<= '2012-12-31'  
+		and vwra1.cpk_clasificacion = 2) as suma_AccPA,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= '2012-01-01' 
+		and vwra1.c_fecha_accidente<= '2012-12-31'  
+		and vwra1.cpk_clasificacion = 1)  as suma_ACTP,
+
+(
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= '2012-01-01' 
+		and vwra1.c_fecha_accidente<= '2012-12-31'  
+		and vwra1.cpk_clasificacion = 3) 
+
++
+
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= '2012-01-01' 
+		and vwra1.c_fecha_accidente<= '2012-12-31'  
+		and vwra1.cpk_clasificacion = 2)
+
++ 
+
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= '2012-01-01' 
+		and vwra1.c_fecha_accidente<= '2012-12-31'  
+		and vwra1.cpk_clasificacion = 1)
+)
+
+as suma_DP
+
+FROM vw_reporte_accidente as vwra
+
+where c_fechaini_mes>= '2012-01-01' and c_fechafin_mes<= '2012-12-31';
+END$$
+
+
+
+
+
+
+
+
+DROP PROCEDURE `miSegundoProcedimientoAlmacenado` //
+CREATE
+DEFINER=`root`@`localhost`
+PROCEDURE `miSegundoProcedimientoAlmacenado`(tipoPost varchar(20))
+BEGIN Set names utf8;
+SELECT * FROM `wp_posts` 
+WHERE trim(`post_excerpt`) != "" AND `post_type` = tipoPost;
+END //
+
+
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `simpleproc12`(param1 INT)
+BEGIN
+SELECT cpk_accidente FROM t_accidente where cfkn_localidad = param1;
+END
+
+
+
+
+
+CREATE PROCEDURE `sp_reporteaccidentemensual`(
+        pFechaInicio DATE,
+        pFechaFin DATE,
+)
+BEGIN
+
+      declare done int default 0;
+
+	DECLARE spl_cursor CURSOR FOR
+		/* Todas las localidades de acuerdo a la fecha indicada */
+		SELECT cpk_localidad, h.c_fechaini_mes, h.c_fechafin_mes, h.c_valor FROM t_localidad as l INNER JOIN `t_hh_trabajadas` as h WHERE `cpk_localidad` = h.cfkn_localidad and h.c_fechaini_mes >= pFechaInicio and h.c_fechafin_mes <= pFechaFin; 
+
+      declare continue handler for sqlexception set done=1;
+
+	OPEN spl_cursor;
+
+	FETCH spl_cursor INTO vLocalidad, vFechaini, vFechafin, vValor;
+
+	WHILE (!done) DO
+
+	   PRINT 'Prueba: ' + vLocalidad + ' ' +  vFechaini + ' ' +  vFechafin + ' ' +  vValor;
+         FETCH next FROM spl_cursor INTO vLocalidad, vFechaini, vFechafin, vValor;
+
+      END WHILE;
+
+	CLOSE spl_cursor;
+	DEALLOCATE spl_cursor;
+
+END
+
+
+
+CREATE PROCEDURE sivesst.sp_reporteaccidentemensual (pFechaInicio DATE, pFechaFin DATE)
+BEGIN
+
+      declare done int default 0;
+
+      DECLARE spl_cursor CURSOR FOR SELECT cpk_localidad, h.c_fechaini_mes, h.c_fechafin_mes, h.c_valor FROM t_localidad as l INNER JOIN `t_hh_trabajadas` as h WHERE `cpk_localidad` = h.cfkn_localidad and h.c_fechaini_mes >= pFechaInicio and h.c_fechafin_mes <= pFechaFin; 
+
+      declare continue handler for sqlexception set done=1;
+
+	OPEN spl_cursor;
+
+	FETCH spl_cursor INTO vLocalidad, vFechaini, vFechafin, vValor;
+
+	WHILE (!done) DO
+
+	   PRINT 'Prueba: ' + vLocalidad + ' ' +  vFechaini + ' ' +  vFechafin + ' ' +  vValor;
+         FETCH next FROM spl_cursor INTO vLocalidad, vFechaini, vFechafin, vValor;
+
+      END WHILE;
+
+	CLOSE spl_cursor;
+	DEALLOCATE spl_cursor;
+
+END

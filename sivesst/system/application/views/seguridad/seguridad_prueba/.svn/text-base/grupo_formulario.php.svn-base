@@ -1,0 +1,156 @@
+
+    <script>
+        $(document).ready(function(){
+            $("#agregar").click(function(){
+                $("#select1 option:selected").appendTo("#select2");
+            });
+            $("#eliminar").click(function(){
+                $("#select2 option:selected").appendTo("#select1");
+            });
+            $("#ingresar").click(function(){
+                  $("#select2").each(function(){
+                        $("#select2 option").attr("selected", "selected");
+                  });
+                  $("#select22").each(function(){
+                        $("#select22 option").attr("selected", "selected");
+                  });
+                  $("#select1").each(function(){
+                        $("#select1 option").attr("selected", "selected");
+                  });
+                  $("#select12").each(function(){
+                        $("#select12 option").attr("selected", "selected");
+                  });
+            });
+
+            $("#agregar1").click(function(){
+                $("#select12 option:selected").appendTo("#select22");
+            });
+            $("#eliminar1").click(function(){
+                $("#select22 option:selected").appendTo("#select12");
+            });
+
+            $("input[type=radio]").change(function(){
+                $("#select22 option").attr("selected","selected");
+
+                $.post("<?php echo site_url("grupo/consultaFunciones")?>",
+                    {
+                        "e": $(this).val(),
+                        "funcionesseleccionadas": new Array($("#select22").val())
+                    },
+                    function(data){
+                        $("#td_funciones").html(data);
+                        //alert(data);
+                    },
+                    "html"
+                );
+            });
+
+        });
+    </script>
+
+<?php echo anchor("grupo/", "<< ".$this->lang->line("volver")) ?>
+<br><br>
+
+        <h3><?php echo $this->lang->line("seguridad_grupo_etiqueta_titulo"); ?></h3>
+          <h5><b>Los campos marcados con * son obligatorios</b></h5>
+        <?php
+        //echo validation_errors();
+        echo form_open("grupo/guardar", array('class' => 'der'))?>
+        <table width="100%">
+            <tr>
+                <td><label><?php echo $this->lang->line("seguridad_grupo_etiqueta_grupo"); ?>: </label></td>
+                <td><input type="text" name="c_grupo" value="<?php echo set_value("c_grupo",$c_grupo);?>"> *<?php echo form_error('c_grupo'); ?></td>
+            </tr>
+            <tr>
+                <td><label><?php echo $this->lang->line("seguridad_grupo_etiqueta_descripcion"); ?>: </label></td>
+                <td>
+                    <textarea name="c_nombre_grupo" cols="16" rows="3" value="<?php echo set_value("c_nombre_grupo", $c_nombre_grupo);?>"><?php echo set_value("c_nombre_grupo", $c_nombre_grupo);?></textarea> *<?php echo form_error('c_nombre_grupo'); ?>
+                </td>
+            </tr>
+            <tr>
+                <td><label><?php echo $this->lang->line("seguridad_grupo_etiqueta_activo"); ?>: </label></td>
+                <td><input type="checkbox" name="c_activo" <?php echo ($c_activo == 1 ? "checked" : ""); ?> /><?php echo form_error('c_nc_activoombre_grupo'); ?></td>
+            </tr>
+       </table>
+
+        <br>
+        <h4><?php echo $this->lang->line("seguridad_grupo_etiqueta_titulo_usuario"); ?> : </h4>
+
+        <table width="100%">
+            <tr>
+                <td width="30%"><label><?php echo $this->lang->line("seguridad_grupo_etiqueta_usr_noasociados"); ?></label></td>
+                <td width="5%" align="left">&nbsp;</td>
+                <td width="65%"><label><?php echo $this->lang->line("seguridad_grupo_etiqueta_usr_asociados"); ?></label></td>
+            </tr>
+            <tr>
+                <td>
+                    <select multiple size="5" id="select1" name="usuarionoselect[]">
+                        <?php foreach($usuarios as $usuario):?>
+                        <option value="<?=$usuario['c_usuario'];?>"><?=$usuario['c_usuario'];?></option>
+                        <?php endforeach;?>
+                    </select>
+                </td>
+                <td>
+                    <input type="button" id="agregar" value=">>">
+                    </br>
+                    <input type="button" id="eliminar" value="<<">
+                </td>
+                <td>
+                    <select multiple size="5" id="select2" name="usuarioselect[]">
+                        <?php foreach($usuarioselect as $usuario):?>
+                        <option value="<?=$usuario['c_usuario'];?>"><?=$usuario['c_usuario'];?></option>
+                        <?php endforeach;?>
+                    </select>
+                </td>
+            </tr>
+        </table>
+
+        <br>
+        <h4><?php echo $this->lang->line("seguridad_grupo_etiqueta_titulo_funcion"); ?> : </h4>
+
+        <table width="100%">
+            <tr>
+                <td>
+                    <input type="radio" name="portal" id="portal" value="1" <?php echo set_radio('portal', '1', TRUE); ?>/> Portal
+                </td>
+                <td>
+                    <input type="radio" name="portal" id="portal2" value="0" <?php echo set_radio('portal', '0'); ?> /> Gestor
+                </td>
+            </tr>
+            <tr>
+                <td width="30%"><label><?php echo $this->lang->line("seguridad_grupo_etiqueta_fun_noasociados"); ?></label></td>
+                <td width="5%" align="left">&nbsp;</td>
+                <td width="65%"><label><?php echo $this->lang->line("seguridad_grupo_etiqueta_fun_asociados"); ?></label></td>
+            </tr>
+            <tr>
+                <td>
+                    <span id="td_funciones">
+                    <select multiple size="5" id="select12" name="funcionnoselect[]">
+                        <?php foreach($funciones as $funcion):?>
+                        <option value="<?php echo $funcion['cpk_funcion']; ?>"><?php echo $this->lang->line($funcion['c_nombre_funcion']);?></option>
+                        <?php endforeach;?>
+                    </select>
+                    </span>
+                </td>
+                <td>
+                    <input type="button" id="agregar1" value=">>">
+                    </br>
+                    <input type="button" id="eliminar1" value="<<">
+                </td>
+                <td>
+                    <select multiple size="5" id="select22" name="funcionselect[]">
+                        <?php foreach($funcionselect as $fun_select):?>
+                        <option value="<?php echo $fun_select['cpk_funcion'];?>"><?php echo $this->lang->line($fun_select['c_nombre_funcion']);?></option>
+                        <?php endforeach;?>
+                    </select>
+                </td>
+            </tr>
+            <tr><td>
+                    <input type="hidden" name="grupo" value="<?php echo $grupo;?>">
+
+                    <input type="submit" id="ingresar" value="Ingresar" >
+                </td></tr>
+        </table>
+        </form>
+        <br>
+<?php echo anchor("grupo/", "<< ".$this->lang->line("volver")) ?>

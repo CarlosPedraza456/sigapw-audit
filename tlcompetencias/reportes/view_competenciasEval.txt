@@ -1,0 +1,243 @@
+DROP VIEW IF EXISTS vw_reporte_competencias_eval;
+
+(Select Count( distinct vwta.cpk_cedula) FROM t_antecedentes_laborales_competencia as alc
+RIGHT JOIN vw_trabajador_antecedente AS vwta ON alc.cfkn_cedula = vwta.cpk_cedula )as total_trabajadores, 
+
+
+CREATE VIEW vw_reporte_competencias_eval
+AS SELECT 
+vwta.cpk_cedula,
+vwta.c_nombre,
+vwta.c_apellido,
+vwta.c_fecha_nacimiento,
+vwta.c_lugar_nacimiento,
+vwta.c_estado_civil,
+vwta.c_direccion,
+vwta.c_telefonos,
+vwta.c_num_hijos,
+vwta.c_correo,
+vwta.c_grupo_sanguineo,
+vwta.c_edad,
+vwta.c_sexo,
+vwta.c_profesion,
+vwta.estado_trab,
+
+vwta.id_antecedente, 
+vwta.fecha_ingreso,
+vwta.fecha_egreso,
+vwta.nomina,
+vwta.c_anos_experiencia,
+vwta.trabajo_actual,
+vwta.confurca,
+vwta.estado_al,
+
+vwta.id_proyecto, 
+vwta.proyecto,
+vwta.c_num_trabajadores,
+vwta.c_nombre_cliente,
+vwta.c_fecha_inicio,
+vwta.c_fecha_cierre,
+vwta.c_activo,
+
+vwta.id_gerencia,
+vwta.gerencia,
+
+vwta.id_depto,
+vwta.depto,
+
+vwta.id_cargo,
+vwta.cargo,
+
+alc.c_fecha_evaluacion as c_fecha_evaluacion,
+com.cpk_competencia,
+com.c_nombre_competencia,
+tcom.cpk_tipo_competencia,
+tcom.c_nombre_tipo_competencia,
+nd.cpk_nivel_dominio,
+nd.c_valor_dominio as nivel_dominio_trab,
+
+(SELECT (SELECT nd.c_valor_dominio FROM t_nivel_dominio as nd WHERE nd.cpk_nivel_dominio = ccom.cfkn_nivel_dominio) FROM t_cargo_competencia as ccom WHERE vwta.id_cargo = ccom.cfkn_cargo and alc.cfkn_competencia = ccom.cfkn_competencia) as nivel_dominio_competencia,
+
+alc.c_brecha,
+
+IFNULL(ec.cpk_escala_calificacion,0) as cpk_escala_calificacion,
+ec.c_nombre_escala,
+ec.c_descripcion_escala,
+ec.c_activo as activo_escala 
+
+FROM t_antecedentes_laborales_competencia as alc
+
+INNER JOIN (t_competencia as com INNER JOIN
+               t_tipo_competencia as tcom ON com.cfkn_tipo_competencia = tcom.cpk_tipo_competencia)
+              ON alc.cfkn_competencia = com.cpk_competencia
+
+INNER JOIN t_nivel_dominio as nd ON alc.cfkn_nivel_dominio = nd.cpk_nivel_dominio
+
+INNER JOIN t_escala_calificacion as ec ON alc.cfkn_escala_calificacion = ec.cpk_escala_calificacion 
+
+INNER JOIN vw_trabajador_antecedente AS vwta ON alc.cfkn_cedula = vwta.cpk_cedula and alc.cfkn_antecedentes = vwta.id_antecedente
+
+ORDER BY alc.c_fecha_evaluacion DESC;
+
+
+
+______________________________________________________________________________
+
+
+CREATE VIEW vw_reporte_competencias_eval
+AS SELECT 
+vwta.cpk_cedula,
+vwta.c_nombre,
+vwta.c_apellido,
+vwta.c_fecha_nacimiento,
+vwta.c_lugar_nacimiento,
+vwta.c_estado_civil,
+vwta.c_direccion,
+vwta.c_telefonos,
+vwta.c_num_hijos,
+vwta.c_correo,
+vwta.c_grupo_sanguineo,
+vwta.c_edad,
+vwta.c_sexo,
+vwta.c_profesion,
+vwta.estado_trab,
+
+vwta.id_antecedente, 
+vwta.fecha_ingreso,
+vwta.fecha_egreso,
+vwta.nomina,
+vwta.c_anos_experiencia,
+vwta.trabajo_actual,
+vwta.confurca,
+vwta.estado_al,
+
+vwta.id_proyecto, 
+vwta.proyecto,
+vwta.c_num_trabajadores,
+vwta.c_nombre_cliente,
+vwta.c_fecha_inicio,
+vwta.c_fecha_cierre,
+vwta.c_activo,
+
+vwta.id_gerencia,
+vwta.gerencia,
+
+vwta.id_depto,
+vwta.depto,
+
+vwta.id_cargo,
+vwta.cargo,
+
+alc.c_fecha_evaluacion as c_fecha_evaluacion,
+com.cpk_competencia,
+com.c_nombre_competencia,
+tcom.cpk_tipo_competencia,
+tcom.c_nombre_tipo_competencia,
+nd.cpk_nivel_dominio,
+nd.c_valor_dominio as nivel_dominio_trab,
+
+(SELECT (SELECT nd.c_valor_dominio FROM t_nivel_dominio as nd WHERE nd.cpk_nivel_dominio = ccom.cfkn_nivel_dominio) FROM t_cargo_competencia as ccom WHERE vwta.id_cargo = ccom.cfkn_cargo and alc.cfkn_competencia = ccom.cfkn_competencia) as nivel_dominio_competencia,
+
+alc.c_brecha,
+
+IFNULL(ec.cpk_escala_calificacion,0) as cpk_escala_calificacion,
+ec.c_nombre_escala,
+ec.c_descripcion_escala,
+ec.c_activo as activo_escala 
+
+FROM t_antecedentes_laborales_competencia as alc
+
+INNER JOIN (t_competencia as com INNER JOIN
+               t_tipo_competencia as tcom ON com.cfkn_tipo_competencia = tcom.cpk_tipo_competencia)
+              ON alc.cfkn_competencia = com.cpk_competencia
+
+INNER JOIN t_nivel_dominio as nd ON alc.cfkn_nivel_dominio = nd.cpk_nivel_dominio
+
+INNER JOIN t_escala_calificacion as ec ON alc.cfkn_escala_calificacion = ec.cpk_escala_calificacion 
+
+INNER JOIN vw_trabajador_antecedente AS vwta ON alc.cfkn_cedula = vwta.cpk_cedula
+
+ORDER BY alc.c_fecha_evaluacion DESC;
+
+
+
+
+_______________________________________________________________________________
+
+CREATE VIEW vw_reporte_competencias
+AS SELECT 
+vwta.cpk_cedula,
+vwta.c_nombre,
+vwta.c_apellido,
+vwta.c_fecha_nacimiento,
+vwta.c_lugar_nacimiento,
+vwta.c_estado_civil,
+vwta.c_direccion,
+vwta.c_telefonos,
+vwta.c_num_hijos,
+vwta.c_correo,
+vwta.c_grupo_sanguineo,
+vwta.c_edad,
+vwta.c_sexo,
+vwta.c_profesion,
+vwta.estado_trab,
+
+vwta.id_antecedente, 
+vwta.fecha_ingreso,
+vwta.fecha_egreso,
+vwta.nomina,
+vwta.c_anos_experiencia,
+vwta.trabajo_actual,
+vwta.confurca,
+vwta.estado_al,
+
+vwta.id_proyecto, 
+vwta.proyecto,
+vwta.c_num_trabajadores,
+vwta.c_nombre_cliente,
+vwta.c_fecha_inicio,
+vwta.c_fecha_cierre,
+vwta.c_activo,
+
+vwta.id_gerencia,
+vwta.gerencia,
+
+vwta.id_depto,
+vwta.depto,
+
+vwta.id_cargo,
+vwta.cargo,
+
+alc.c_fecha_evaluacion as c_fecha_evaluacion,
+com.cpk_competencia,
+com.c_nombre_competencia,
+tcom.cpk_tipo_competencia,
+tcom.c_nombre_tipo_competencia,
+nd.cpk_nivel_dominio,
+nd.c_valor_dominio as nivel_dominio_trab,
+
+(SELECT (SELECT nd.c_valor_dominio FROM t_nivel_dominio as nd WHERE nd.cpk_nivel_dominio = ccom.cfkn_nivel_dominio) FROM t_cargo_competencia as ccom WHERE vwta.id_cargo = ccom.cfkn_cargo and alc.cfkn_competencia = ccom.cfkn_competencia) as nivel_dominio_competencia,
+
+alc.c_brecha,
+
+IFNULL(ec.cpk_escala_calificacion,0) as cpk_escala_calificacion,
+ec.c_nombre_escala,
+ec.c_descripcion_escala,
+ec.c_activo as activo_escala 
+
+FROM t_antecedentes_laborales_competencia as alc
+
+INNER JOIN (t_competencia as com INNER JOIN
+               t_tipo_competencia as tcom ON com.cfkn_tipo_competencia = tcom.cpk_tipo_competencia)
+              ON alc.cfkn_competencia = com.cpk_competencia
+
+INNER JOIN t_nivel_dominio as nd ON alc.cfkn_nivel_dominio = nd.cpk_nivel_dominio
+
+INNER JOIN t_escala_calificacion as ec ON alc.cfkn_escala_calificacion = ec.cpk_escala_calificacion 
+
+RIGHT JOIN vw_trabajador_antecedente AS vwta ON alc.cfkn_cedula = vwta.cpk_cedula
+
+ORDER BY alc.c_fecha_evaluacion DESC;
+
+________________________________________________________________________
+

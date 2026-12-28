@@ -1,0 +1,60 @@
+DROP VIEW IF EXISTS  `bd_sigapw`.`vw_responsablesacc_accionescorrectivas`;
+
+VISTA NUEVA DE RESPONSABLES ATADO CON LAS ACCIONES
+
+
+CREATE VIEW vw_responsablesacc_accionescorrectivas
+AS SELECT 
+r.cpk_responsable_accion,
+trab.cpk_cedula,
+trab.c_nombre,
+trab.c_apellido,
+al.cpk_antecedentes, 
+crg.cpk_cargo as id_cargo,
+crg.c_nombre as cargo,
+dep.cpk_departamento as id_depto,
+dep.c_nombre as depto,
+r.cfkn_accion,
+acc.cfkn_accidente,
+acc.c_actividad,
+acc.c_fecha_cumplimiento,
+acc.c_fecha_reprog,
+acc.c_estatus
+
+FROM t_responsable_accion AS r
+INNER JOIN t_acciones as acc ON r.cfkn_accion = acc.cpk_accion
+INNER JOIN t_trabajador as trab ON r.cfkn_cedula = trab.cpk_cedula
+INNER JOIN (t_antecedentes_laborales as al
+		INNER JOIN t_cargo as crg ON al.cfkn_cargo_confurca = crg.cpk_cargo
+		INNER JOIN t_departamento AS dep ON al.cfkn_departamento = dep.cpk_departamento
+		INNER JOIN t_gerencia AS ger ON al.cfkn_gerencia = ger.cpk_gerencia)
+ON r.cfkn_antecedentes = al.cpk_antecedentes
+ORDER BY acc.cfkn_accidente ASC, r.cfkn_accion ASC, r.cpk_responsable_accion ASC;
+
+
+
+____________________________________________________________
+
+VISTA ANTERIOR CON LA TABLA RESPONSABLES CON ACCIDENTE
+
+CREATE VIEW vw_responsablesacc_accionescorrectivas
+AS SELECT 
+trab.cpk_cedula,
+trab.c_nombre,
+trab.c_apellido,
+al.cpk_antecedentes, 
+crg.cpk_cargo as id_cargo,
+crg.c_nombre as cargo,
+dep.cpk_departamento as id_depto,
+dep.c_nombre as depto,
+r.cfkn_accidente
+
+FROM t_responsable AS r
+INNER JOIN t_trabajador as trab ON r.cfkn_cedula = trab.cpk_cedula
+INNER JOIN (t_antecedentes_laborales as al
+		INNER JOIN t_cargo as crg ON al.cfkn_cargo_confurca = crg.cpk_cargo
+		INNER JOIN t_departamento AS dep ON al.cfkn_departamento = dep.cpk_departamento
+		INNER JOIN t_gerencia AS ger ON al.cfkn_gerencia = ger.cpk_gerencia)
+ON r.cfkn_antecedentes = al.cpk_antecedentes
+ORDER BY trab.c_apellido ASC;
+

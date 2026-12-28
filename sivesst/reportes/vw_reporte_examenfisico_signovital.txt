@@ -1,0 +1,23 @@
+CREATE VIEW vw_reporte_antecedente_riesgo_expuesto 
+AS SELECT
+sv.cfkn_consulta_medica,
+sv.cpk_examen_fisico_signo_vital,
+sv.c_valor_signo,
+tsv.cpk_signo_vital,
+tsv.c_nombre_signo_vital,
+tsv.c_descripcion as desc_signo,
+tsv.c_activo as signo_activo,
+m.cpk_medida,
+m.c_nombre_medida,
+m.c_descripcion as desc_medida,
+m.c_activo as medida_activa
+
+FROM t_examen_fisico_signo_vital as sv
+
+INNER JOIN  t_signo_vital tsv ON tsv.cpk_signo_vital = sv.cfkn_signo_vital
+
+INNER JOIN  t_medida m ON m.cpk_medida = tsv.cfkn_medida
+
+ORDER BY sv.cfkn_consulta_medica ASC, sv.cpk_examen_fisico_signo_vital ASC; 
+
+

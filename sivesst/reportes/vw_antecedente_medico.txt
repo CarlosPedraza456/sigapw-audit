@@ -1,0 +1,16 @@
+CREATE VIEW vw_reporte_antecedente_medico
+AS SELECT
+am.cfkn_consulta_medica,
+am.cpk_antecedente_medico,
+am.c_valor_antecedente_medico,
+tam.cpk_tipo_antecedente_medico,
+tam.c_nombre_tipo_antecedente_medico,
+tam.c_descripcion,
+tam.c_sexo,
+tam.c_activo
+
+FROM t_antecedente_medico as am 
+
+INNER JOIN t_tipo_antecedente_medico tam ON tam.cpk_tipo_antecedente_medico = am.cfkn_tipo_antecedente_medico
+
+ORDER BY am.cfkn_consulta_medica ASC, am.cpk_antecedente_medico ASC; 

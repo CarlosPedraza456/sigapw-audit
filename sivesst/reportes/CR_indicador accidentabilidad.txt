@@ -1,0 +1,318 @@
+SELECT 
+
+YEAR(vwra.c_fechaini_mes) as ano,
+
+m.cpk_meses AS mes,
+
+m.c_nombre AS nombre_mes,
+
+IFNULL((SELECT Sum( ht.c_valor ) 
+FROM t_hh_trabajadas AS ht
+WHERE MONTH(ht.c_fechaini_mes) = m.cpk_meses 
+AND YEAR(ht.c_fechaini_mes)  = YEAR(vwra.c_fechaini_mes)
+AND ht.cfkn_localidad IN  {?paramproyecto}
+GROUP BY m.cpk_meses),0) as suma_HHT,
+
+IFNULL((SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente_conhht as vwra1 
+                  where 
+	vwra1.cpk_tcacc = 3
+                and 
+                MONTH(vwra1.c_fechaini_mes) = m.cpk_meses AND YEAR(vwra1.c_fechaini_mes)  = YEAR(vwra.c_fechaini_mes)
+AND vwra1.id_proyecto IN  {?paramproyecto}
+                  GROUP BY m.cpk_meses),0) as suma_INC,
+
+IFNULL((SELECT Count(vwra2.cpk_accidente) 
+	from vw_reporte_accidente_conhht as vwra2 
+                  where 
+	vwra2.cpk_tcacc = 2
+                and 
+                MONTH(vwra2.c_fechaini_mes) = m.cpk_meses AND YEAR(vwra2.c_fechaini_mes)  = YEAR(vwra.c_fechaini_mes)
+AND vwra2.id_proyecto IN  {?paramproyecto}
+                  GROUP BY m.cpk_meses),0) as suma_AccSTP,
+
+IFNULL((SELECT Count(vwra3.cpk_accidente) 
+	from vw_reporte_accidente_conhht as vwra3 
+                  where 
+	vwra3.cpk_tcacc = 1
+                and 
+                MONTH(vwra3.c_fechaini_mes) = m.cpk_meses AND YEAR(vwra3.c_fechaini_mes)  = YEAR(vwra.c_fechaini_mes)
+AND vwra3.id_proyecto IN  {?paramproyecto}
+                  GROUP BY m.cpk_meses),0) as suma_ACTP,
+
+(
+IFNULL((SELECT (IFNULL(sum(vwra4.c_dias_perdidos), 0) + IFNULL(sum(vwra4.c_dias_cargados), 0))
+	from vw_reporte_accidente_conhht as vwra4 
+                  where 
+	vwra4.cpk_tcacc = 3
+                and 
+                MONTH(vwra4.c_fechaini_mes) = m.cpk_meses AND YEAR(vwra4.c_fechaini_mes)  = YEAR(vwra.c_fechaini_mes)
+AND vwra4.id_proyecto IN  {?paramproyecto} 
+                  GROUP BY m.cpk_meses),0) 
+
++
+
+IFNULL((SELECT (IFNULL(sum(vwra5.c_dias_perdidos), 0) + IFNULL(sum(vwra5.c_dias_cargados), 0))
+	from vw_reporte_accidente_conhht as vwra5 
+                  where 
+	vwra5.cpk_tcacc = 2
+                and 
+                MONTH(vwra5.c_fechaini_mes) = m.cpk_meses AND YEAR(vwra5.c_fechaini_mes)  = YEAR(vwra.c_fechaini_mes)
+AND vwra5.id_proyecto IN  {?paramproyecto} 
+                  GROUP BY m.cpk_meses),0) 
+
++ 
+
+IFNULL((SELECT (IFNULL(sum(vwra6.c_dias_perdidos), 0) + IFNULL(sum(vwra6.c_dias_cargados), 0))
+	from vw_reporte_accidente_conhht as vwra6 
+                  where 
+	vwra6.cpk_tcacc = 1
+                and 
+                MONTH(vwra6.c_fechaini_mes) = m.cpk_meses AND YEAR(vwra6.c_fechaini_mes)  = YEAR(vwra.c_fechaini_mes)
+AND vwra6.id_proyecto IN  {?paramproyecto}
+                  GROUP BY m.cpk_meses),0) 
+)
+as suma_DP
+ 
+
+FROM vw_reporte_accidente_conhht AS vwra RIGHT JOIN t_meses AS m 
+
+ON MONTH(vwra.c_fechaini_mes ) = m.cpk_meses
+
+WHERE (vwra.c_fechaini_mes >= '{?paramfechaini}' and vwra.c_fechafin_mes <= '{?paramfechafin}')  AND vwra.id_proyecto IN {?paramproyecto}
+
+GROUP BY YEAR(vwra.c_fechaini_mes) , m.cpk_meses
+
+ORDER BY YEAR(vwra.c_fechaini_mes) ASC, m.cpk_meses ASC;
+
+
+====> EJEMPLO CON VALORES DE PRUEBA:
+
+SELECT 
+
+YEAR(vwra.c_fechaini_mes) as ano,
+
+m.cpk_meses AS mes,
+
+m.c_nombre AS nombre_mes,
+
+IFNULL((SELECT Sum( ht.c_valor ) 
+FROM t_hh_trabajadas AS ht
+WHERE MONTH(ht.c_fechaini_mes) = m.cpk_meses 
+AND YEAR(ht.c_fechaini_mes)  = YEAR(vwra.c_fechaini_mes)
+AND ht.cfkn_localidad IN (23)
+GROUP BY m.cpk_meses),0) as suma_HHT,
+
+IFNULL((SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente_conhht as vwra1 
+                  where 
+	vwra1.cpk_tcacc = 3
+                and 
+                MONTH(vwra1.c_fechaini_mes) = m.cpk_meses AND YEAR(vwra1.c_fechaini_mes)  = YEAR(vwra.c_fechaini_mes)
+AND vwra1.id_proyecto IN (23)
+                  GROUP BY m.cpk_meses),0) as suma_INC,
+
+IFNULL((SELECT Count(vwra2.cpk_accidente) 
+	from vw_reporte_accidente_conhht as vwra2 
+                  where 
+	vwra2.cpk_tcacc = 2
+                and 
+                MONTH(vwra2.c_fechaini_mes) = m.cpk_meses AND YEAR(vwra2.c_fechaini_mes)  = YEAR(vwra.c_fechaini_mes)
+AND vwra2.id_proyecto IN (23) 
+                  GROUP BY m.cpk_meses),0) as suma_AccSTP,
+
+IFNULL((SELECT Count(vwra3.cpk_accidente) 
+	from vw_reporte_accidente_conhht as vwra3 
+                  where 
+	vwra3.cpk_tcacc = 1
+                and 
+                MONTH(vwra3.c_fechaini_mes) = m.cpk_meses AND YEAR(vwra3.c_fechaini_mes)  = YEAR(vwra.c_fechaini_mes)
+AND vwra3.id_proyecto IN (23)
+                  GROUP BY m.cpk_meses),0) as suma_ACTP,
+
+(
+IFNULL((SELECT (IFNULL(sum(vwra4.c_dias_perdidos), 0) + IFNULL(sum(vwra4.c_dias_cargados), 0))
+	from vw_reporte_accidente_conhht as vwra4 
+                  where 
+	vwra4.cpk_tcacc = 3
+                and 
+                MONTH(vwra4.c_fechaini_mes) = m.cpk_meses AND YEAR(vwra4.c_fechaini_mes)  = YEAR(vwra.c_fechaini_mes)
+AND vwra4.id_proyecto IN (23) 
+                  GROUP BY m.cpk_meses),0) 
+
++
+
+IFNULL((SELECT (IFNULL(sum(vwra5.c_dias_perdidos), 0) + IFNULL(sum(vwra5.c_dias_cargados), 0))
+	from vw_reporte_accidente_conhht as vwra5 
+                  where 
+	vwra5.cpk_tcacc = 2
+                and 
+                MONTH(vwra5.c_fechaini_mes) = m.cpk_meses AND YEAR(vwra5.c_fechaini_mes)  = YEAR(vwra.c_fechaini_mes)
+AND vwra5.id_proyecto IN (23) 
+                  GROUP BY m.cpk_meses),0) 
+
++ 
+
+IFNULL((SELECT (IFNULL(sum(vwra6.c_dias_perdidos), 0) + IFNULL(sum(vwra6.c_dias_cargados), 0))
+	from vw_reporte_accidente_conhht as vwra6 
+                  where 
+	vwra6.cpk_tcacc = 1
+                and 
+                MONTH(vwra6.c_fechaini_mes) = m.cpk_meses AND YEAR(vwra6.c_fechaini_mes)  = YEAR(vwra.c_fechaini_mes)
+AND vwra6.id_proyecto IN (23)
+                  GROUP BY m.cpk_meses),0) 
+)
+as suma_DP
+ 
+
+FROM vw_reporte_accidente_conhht AS vwra RIGHT JOIN t_meses AS m 
+
+ON MONTH(vwra.c_fechaini_mes ) = m.cpk_meses
+
+WHERE (vwra.c_fechaini_mes >= '01-09-2012' and vwra.c_fechafin_mes <= '31-08-2013')  AND vwra.id_proyecto IN (23)
+
+GROUP BY YEAR(vwra.c_fechaini_mes) , m.cpk_meses
+
+ORDER BY YEAR(vwra.c_fechaini_mes) ASC, m.cpk_meses ASC;
+
+
+________________________________________________________
+ANTERIO HASTA 050813 SIN INLCUIR FECHA POR PERIODO SE NECSITAN LOS 12 MESES EN CUALQUIER PERIODO
+
+SELECT 
+
+m.cpk_meses AS mes,
+
+m.c_nombre AS nombre_mes,
+
+IFNULL((SELECT Sum( ht.c_valor ) 
+FROM t_hh_trabajadas AS ht
+WHERE MONTH(ht.c_fechaini_mes) = m.cpk_meses 
+AND YEAR(ht.c_fechaini_mes)  = {?ano} 
+AND ht.cfkn_localidad IN {?paramproyecto}
+GROUP BY m.cpk_meses),0) as suma_HHT,
+
+IFNULL((SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente_conhht as vwra1 
+                  where 
+	vwra1.cpk_tcacc = 3
+                and 
+                MONTH(vwra1.c_fecha_accidente) = m.cpk_meses AND YEAR(vwra1.c_fecha_accidente)  = {?ano} 
+AND vwra1.id_proyecto IN {?paramproyecto}  
+                  GROUP BY m.cpk_meses),0) as suma_INC,
+
+IFNULL((SELECT Count(vwra2.cpk_accidente) 
+	from vw_reporte_accidente_conhht as vwra2 
+                  where 
+	vwra2.cpk_tcacc = 2
+                and 
+                MONTH(vwra2.c_fecha_accidente) = m.cpk_meses AND YEAR(vwra2.c_fecha_accidente)  = {?ano} 
+AND vwra2.id_proyecto IN {?paramproyecto}  
+                  GROUP BY m.cpk_meses),0) as suma_AccSTP,
+
+IFNULL((SELECT Count(vwra3.cpk_accidente) 
+	from vw_reporte_accidente_conhht as vwra3 
+                  where 
+	vwra3.cpk_tcacc = 1
+                and 
+                MONTH(vwra3.c_fecha_accidente) = m.cpk_meses AND YEAR(vwra3.c_fecha_accidente)  = {?ano} 
+AND vwra3.id_proyecto IN {?paramproyecto}  
+                  GROUP BY m.cpk_meses),0) as suma_ACTP,
+
+(
+IFNULL((SELECT (IFNULL(sum(vwra4.c_dias_perdidos), 0) + IFNULL(sum(vwra4.c_dias_cargados), 0))
+	from vw_reporte_accidente_conhht as vwra4 
+                  where 
+	vwra4.cpk_tcacc = 3
+                and 
+                MONTH(vwra4.c_fecha_accidente) = m.cpk_meses AND YEAR(vwra4.c_fecha_accidente)  = {?ano} 
+AND vwra4.id_proyecto IN {?paramproyecto}  
+                  GROUP BY m.cpk_meses),0) 
+
++
+
+IFNULL((SELECT (IFNULL(sum(vwra5.c_dias_perdidos), 0) + IFNULL(sum(vwra5.c_dias_cargados), 0))
+	from vw_reporte_accidente_conhht as vwra5 
+                  where 
+	vwra5.cpk_tcacc = 2
+                and 
+                MONTH(vwra5.c_fecha_accidente) = m.cpk_meses AND YEAR(vwra5.c_fecha_accidente)  = {?ano} 
+AND vwra5.id_proyecto IN {?paramproyecto}  
+                  GROUP BY m.cpk_meses),0) 
+
++ 
+
+IFNULL((SELECT (IFNULL(sum(vwra6.c_dias_perdidos), 0) + IFNULL(sum(vwra6.c_dias_cargados), 0))
+	from vw_reporte_accidente_conhht as vwra6 
+                  where 
+	vwra6.cpk_tcacc = 1
+                and 
+                MONTH(vwra6.c_fecha_accidente) = m.cpk_meses AND YEAR(vwra6.c_fecha_accidente)  = {?ano}  
+AND vwra6.id_proyecto IN {?paramproyecto}
+                  GROUP BY m.cpk_meses),0) 
+)
+as suma_DP
+ 
+
+FROM vw_reporte_accidente_conhht as vwra RIGHT JOIN t_meses as m
+
+ON vwra.cpk_accidente IS NOT NULL AND YEAR(vwra.c_fecha_accidente)  = {?ano}  AND MONTH(vwra.c_fecha_accidente)  = m.cpk_meses AND
+vwra.id_proyecto IN {?paramproyecto}
+
+WHERE m.cpk_meses <= {?mes}
+
+GROUP BY m.cpk_meses
+
+ORDER BY m.cpk_meses ASC;
+
+
+
+
+
+
+________________________________
+
+
+
+
+COLUMAS DE TODOS MESES DEL AÑO
+
+
+SELECT
+(SELECT Count(1) FROM vw_reporte_accidente WHERE MONTH(`c_fecha_accidente`)=1) AS ENERO,
+(SELECT Count(1) FROM vw_reporte_accidente WHERE MONTH(`c_fecha_accidente`)=2) AS FEBRERO,
+(SELECT Count(1) FROM vw_reporte_accidente WHERE MONTH(`c_fecha_accidente`)=3) AS MARZO,
+(SELECT Count(1) FROM vw_reporte_accidente WHERE MONTH(`c_fecha_accidente`)=12) AS DICIEMBRE
+FROM vw_reporte_accidente WHERE YEAR(`c_fecha_accidente`) = '2012' and `cpk_accidente` IS NOT NULL
+
+
+
+
+AGRUPAR ACCIDENTES POR AÑO Y MES
+
+SELECT YEAR( `c_fecha_accidente` ) AS 'Mes', MONTH( `c_fecha_accidente` ) AS 'Mes', SUM( `c_costo_total` ) AS "Costo Total"
+FROM vw_reporte_accidente
+WHERE `cpk_accidente` IS NOT NULL 
+GROUP BY YEAR( `c_fecha_accidente` ) , MONTH( `c_fecha_accidente` ) 
+ORDER BY YEAR( `c_fecha_accidente` ) , MONTH( `c_fecha_accidente` ) 
+
+
+
+AGRUPAR ACCIDENTES POR AÑO
+
+SELECT YEAR( `c_fecha_accidente` ) AS 'Ano', SUM( `c_costo_total` ) AS "Costo Total"
+FROM vw_reporte_accidente
+WHERE `cpk_accidente` IS NOT NULL 
+GROUP BY YEAR( `c_fecha_accidente` ) 
+ORDER BY YEAR( `c_fecha_accidente` ) 
+
+
+
+
+AGRUPAR ACCIDENTES POR MES
+
+SELECT MONTH( `c_fecha_accidente` ) AS 'Mes', SUM( `c_costo_total` ) AS "Costo Total"
+FROM vw_reporte_accidente
+WHERE `cpk_accidente` IS NOT NULL 
+GROUP BY MONTH( `c_fecha_accidente` ) 
+ORDER BY MONTH( `c_fecha_accidente` ) 

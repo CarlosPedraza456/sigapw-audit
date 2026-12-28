@@ -1,0 +1,18 @@
+select 
+
+vwrc.cpk_ref_esp,
+vwrc.c_nombre_ref_esp,
+
+(SELECT Count(vwrc1.cpk_ref_esp) 
+	from vw_referencias_consultamedica as vwrc1 where 
+		vwrc1.cpk_ref_esp = vwrc.cpk_ref_esp 
+		and vwrc1.c_fecha_consulta >= '{?paramfechaini}' 
+		and vwrc1.c_fecha_consulta <= '{?paramfechafin}' ) as sum_REF
+
+FROM vw_referencias_consultamedica as vwrc
+
+WHERE vwrc.c_fecha_consulta >= '{?paramfechaini}' and vwrc.c_fecha_consulta <= '{?paramfechafin}' and vwrc.id_proyecto IN {?paramproyecto}
+
+GROUP BY vwrc.c_nombre_ref_esp
+
+ORDER BY vwrc.c_nombre_ref_esp;

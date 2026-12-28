@@ -1,0 +1,42 @@
+select 
+
+vwrc.cpk_tipo_consulta,
+vwrc.c_nombre_tipo_consulta,
+vwrc.clasificacion_consulta,
+vwrc.c_nombre_clasificacion,
+
+(SELECT IFNULL(Count(vwrc1.cpk_ref_esp), 0)  
+	from vw_reporte_consulta_medica as vwrc1 where 
+		vwrc1.cpk_tipo_consulta = vwrc.cpk_tipo_consulta
+		and vwrc1.c_fecha_consulta >= '{?paramfechaini}' 
+		and vwrc1.c_fecha_consulta <= '{?paramfechafin}' ) as sum_TC
+
+FROM vw_reporte_consulta_medica as vwrc
+
+WHERE vwrc.c_fecha_consulta >= '{?paramfechaini}' and vwrc.c_fecha_consulta <= '{?paramfechafin}' and vwrc.id_proyecto IN {?paramproyecto}
+
+GROUP BY vwrc.c_nombre_tipo_consulta
+
+ORDER BY vwrc.c_nombre_tipo_consulta;
+
+
+
+select 
+
+vwrc.cpk_tipo_consulta,
+vwrc.c_nombre_tipo_consulta,
+vwrc.clasificacion_consulta,
+vwrc.c_nombre_clasificacion,
+
+(SELECT IFNULL(Count(vwrc1.cpk_tipo_consulta), 0)  
+	from vw_reporte_consulta_medica as vwrc1 where 
+		vwrc1.cpk_tipo_consulta = vwrc.cpk_tipo_consulta
+		and vwrc1.c_fecha_consulta >= '2012-01-01' 
+		and vwrc1.c_fecha_consulta <= '2013-09-15' ) as sum_TC
+FROM vw_reporte_consulta_medica as vwrc
+
+WHERE (vwrc.id_proyecto IN (1,23) or IsNull(vwrc.id_proyecto)) and ((vwrc.c_fecha_consulta >= '2012-01-01' and vwrc.c_fecha_consulta <= '2013-09-15') or IsNull(vwrc.c_fecha_consulta))
+
+GROUP BY vwrc.c_nombre_tipo_consulta
+
+ORDER BY vwrc.c_nombre_tipo_consulta;

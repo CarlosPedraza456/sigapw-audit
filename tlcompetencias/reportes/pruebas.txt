@@ -1,0 +1,392 @@
+http://www.lawebdelprogramador.com/foros/SQL/1298789-parametros_en_procedimiento_almacenado_comillas.html
+http://www.waytocode.com/2012/how-to-enable-and-execute-stored-procedures-in-mysql/
+http://database-error.com/29/how-to-execute-mysql-procedure-script-in-phpmyadmin
+http://www.forosdelweb.com/f87/procedimiento-con-sql-dinamico-519136/
+http://es.softuses.com/21543
+http://social.msdn.microsoft.com/Forums/es-ES/bc693bb4-b9cb-4143-a29b-b61f0ca2d52a/where-dinamico-dentro-de-un-procedimiento-almacenado-sql-server-2008
+http://stackoverflow.com/questions/4490537/i-created-several-stored-procedures-in-phpmyadmin-how-to-call-them-using-an-sql
+http://technet.microsoft.com/en-us/library/ms188001.aspx
+
+
+
+CALL p_reporte_competencias()
+
+
+DROP PROCEDURE p_reporte_competencias;
+
+CREATE PROCEDURE p_reporte_competencias(IN filtro varchar(500))
+
+BEGIN
+
+SET @sql = 'SELECT * FROM vw_reporte_competencias_eval as wrc WHERE' + filtro;
+
+END $$
+
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE p_reporte_competencias(IN filtro varchar(500),OUT myvar1 varchar(100))
+
+BEGIN
+
+SET myvar1="SELECT * FROM vw_reporte_competencias_eval as wrc WHERE " + filtro;
+
+END $$
+
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `storedprocedure1` (IN filtro VARCHAR(100), OUT myvar1 CHAR(100))
+SET myvar1=concat("select * from vw_reporte_competencias_eval where ",filtro)
+
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `storedprocedure1` (IN filtro VARCHAR(100))
+BEGIN
+DECLARE filtro2 varchar(100);
+SET filtro2 = filtro;
+Select * from vw_reporte_competencias_eval where filtro2;
+END $$
+
+
+CREATE PROCEDURE `storedprocedure1`(
+  IN filtro VARCHAR(255))
+ MODIFIES SQL DATA
+BEGIN
+  SET @query = CONCAT('SELECT Select * from vw_reporte_competencias_eval where ', filtro);
+  PREPARE stmt FROM @query;
+  EXECUTE stmt;
+  DEALLOCATE PREPARE stmt;
+
+END $$
+
+
+CREATE PROCEDURE `storedprocedure1`(
+  IN in_validador_campo VARCHAR(255))
+ MODIFIES SQL DATA
+BEGIN
+    SET @qry = CONCAT('SELECT Select * from vw_reporte_competencias_eval where id_proyecto = ', in_validador_campo);
+   PREPARE stmt1 FROM @qry;
+    EXECUTE stmt1;
+  DEALLOCATE PREPARE stmt1;
+END $$
+
+
+CREATE PROCEDURE `storedprocedure1`(
+  IN in_validador_campo VARCHAR(2))
+ MODIFIES SQL DATA
+BEGIN
+DECLARE sentencia VARCHAR(1500);
+        SET @sentencia = CONCAT('SELECT wrc.cpk_cedula
+ 	FROM vw_reporte_competencias_eval as wrc
+        WHERE wrc.id_proyecto = ',in_validador_campo);
+        PREPARE consulta FROM @sentencia;
+        EXECUTE consulta;
+        DEALLOCATE PREPARE consulta;
+END $$
+
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `storedprocedure1`(IN filtro VARCHAR(250))
+MODIFIES SQL DATA
+BEGIN
+DECLARE sentencia VARCHAR(250);
+SET @sentencia = CONCAT('SELECT wrc.cpk_cedula FROM vw_reporte_competencias_eval as wrc ',filtro);
+PREPARE consulta FROM @sentencia;
+EXECUTE consulta;
+DEALLOCATE PREPARE consulta;
+END $$
+
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `storedprocedure1`(IN filtro VARCHAR(250))
+MODIFIES SQL DATA
+BEGIN
+DECLARE sentencia VARCHAR(250);
+SET @sentencia = CONCAT('SELECT wrc.cpk_cedula FROM vw_reporte_competencias_eval as wrc WHERE ',filtro);
+PREPARE consulta FROM @sentencia;
+EXECUTE consulta;
+DEALLOCATE PREPARE consulta;
+END $$
+
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `storedprocedure1`(IN filtro1 VARCHAR(250),IN filtro2 VARCHAR(250),OUT sentencia VARCHAR(1500))
+BEGIN
+SET sentencia = CONCAT(
+	'(', 
+	'SELECT * FROM vw_reporte_competencias_eval as wrc WHERE ',
+	filtro1,
+	')', 
+	' UNION ', 
+	'(SELECT vwta.cpk_cedula, vwta.c_nombre, vwta.c_apellido, vwta.c_fecha_nacimiento, vwta.c_lugar_nacimiento, vwta.c_estado_civil, vwta.c_direccion, vwta.c_telefonos, vwta.c_num_hijos, vwta.c_correo, vwta.c_grupo_sanguineo, vwta.c_edad, vwta.c_sexo, vwta.c_profesion, vwta.estado_trab, vwta.id_antecedente, vwta.fecha_ingreso, vwta.fecha_egreso, vwta.nomina, vwta.c_anos_experiencia, vwta.trabajo_actual, vwta.confurca, vwta.estado_al, vwta.id_proyecto, vwta.proyecto, vwta.c_num_trabajadores, vwta.c_nombre_cliente, vwta.c_fecha_inicio, vwta.c_fecha_cierre, vwta.c_activo, vwta.id_gerencia, vwta.gerencia, vwta.id_depto, vwta.depto, vwta.id_cargo, vwta.cargo, NULL as c_fecha_evaluacion, NULL, NULL, NULL, NULL, NULL, NULL as nivel_dominio_trab, NULL as nivel_dominio_competencia, NULL, NULL as cpk_escala_calificacion, NULL, NULL, NULL FROM vw_trabajador_antecedente as vwta LEFT JOIN vw_reporte_competencias_eval as wrc ON wrc.cpk_cedula = vwta.cpk_cedula and ',
+        filtro1,
+        ' WHERE ',
+        filtro2,
+	')');
+END $$
+
+___________________________________________________________________________
+
+PROCEDIMIENTO FINAL ACTUAL
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_reporte_competencias_eval_noeval`(IN filtro1 VARCHAR(500),IN filtro2 VARCHAR(500))
+MODIFIES SQL DATA
+BEGIN
+DECLARE sentencia VARCHAR(1500);
+SET @sentencia = CONCAT(
+	"(", 
+	"SELECT * FROM vw_reporte_competencias_eval as wrc WHERE ",
+	filtro1,
+	")", 
+	' UNION ', 
+	'(SELECT vwta.cpk_cedula, vwta.c_nombre, vwta.c_apellido, vwta.c_fecha_nacimiento, vwta.c_lugar_nacimiento, vwta.c_estado_civil, vwta.c_direccion, vwta.c_telefonos, vwta.c_num_hijos, vwta.c_correo, vwta.c_grupo_sanguineo, vwta.c_edad, vwta.c_sexo, vwta.c_profesion, vwta.estado_trab, vwta.id_antecedente, vwta.fecha_ingreso, vwta.fecha_egreso, vwta.nomina, vwta.c_anos_experiencia, vwta.trabajo_actual, vwta.confurca, vwta.estado_al, vwta.id_proyecto, vwta.proyecto, vwta.c_num_trabajadores, vwta.c_nombre_cliente, vwta.c_fecha_inicio, vwta.c_fecha_cierre, vwta.c_activo, vwta.id_gerencia, vwta.gerencia, vwta.id_depto, vwta.depto, vwta.id_cargo, vwta.cargo, NULL as c_fecha_evaluacion, NULL, NULL, NULL, NULL, NULL, NULL as nivel_dominio_trab, NULL as nivel_dominio_competencia, NULL, NULL as cpk_escala_calificacion, NULL, NULL, NULL FROM vw_trabajador_antecedente as vwta LEFT JOIN vw_reporte_competencias_eval as wrc ON wrc.cpk_cedula = vwta.cpk_cedula and ',
+        filtro1,
+        ' WHERE ',
+        filtro2,
+	')');
+PREPARE consulta FROM @sentencia;
+EXECUTE consulta;
+DEALLOCATE PREPARE consulta;
+END $$
+
+____________________________________________________________________________
+
+
+CALL `storedprocedure1` ('1');
+CALL `storedprocedure1` ('wrc.id_proyecto = 19');
+CALL `storedprocedure1` (' WHERE wrc.id_proyecto = 19');
+CALL `storedprocedure1` ("WHERE wrc.id_proyecto=19 and wrc.fecha_ingreso < '2013-01-01' and (wrc.c_fecha_evaluacion >= '2013-01-01' and wrc.c_fecha_evaluacion <= '2013-07-29')");
+CALL `storedprocedure1` ("wrc.id_proyecto=19 and wrc.fecha_ingreso < '2013-01-01' and (wrc.c_fecha_evaluacion >= '2013-01-01' and wrc.c_fecha_evaluacion <= '2013-07-29')","wrc.cpk_competencia IS NULL and vwta.id_proyecto=19 and vwta.fecha_ingreso < '2013-01-01'");
+
+CALL `storedprocedure1` ("wrc.id_proyecto=19 and wrc.fecha_ingreso < '2013-01-01' and (wrc.c_fecha_evaluacion >= '2013-01-01' and wrc.c_fecha_evaluacion <= '2013-07-29')","wrc.cpk_competencia IS NULL and vwta.id_proyecto=19 and vwta.fecha_ingreso < '2013-01-01'",@var1);
+SELECT @var1;
+
+FILTRO 1 = wrc.id_proyecto=19 and wrc.fecha_ingreso < '2013-01-01' and (wrc.c_fecha_evaluacion >= '2013-01-01' and wrc.c_fecha_evaluacion <= '2013-07-29')
+FILTRO 2 = wrc.cpk_competencia IS NULL and vwta.id_proyecto=19 and vwta.fecha_ingreso < '2013-01-01'
+
+
+CALL `storedprocedure1` ('1=1',@var1);
+SELECT @var1;
+
+DROP PROCEDURE storedprocedure1;
+
+
+
+
+__________________________________________________________________________________
+
+
+CREATE PROCEDURE p_reporte_competencias(IN filtro varchar(500), IN filtro2 varchar(500))
+AS
+BEGIN
+
+
+(SELECT * FROM vw_reporte_competencias_eval as wrc WHERE filtro) 
+
+UNION 
+
+(SELECT 
+
+vwta.cpk_cedula,
+vwta.c_nombre,
+vwta.c_apellido,
+vwta.c_fecha_nacimiento,
+vwta.c_lugar_nacimiento,
+vwta.c_estado_civil,
+vwta.c_direccion,
+vwta.c_telefonos,
+vwta.c_num_hijos,
+vwta.c_correo,
+vwta.c_grupo_sanguineo,
+vwta.c_edad,
+vwta.c_sexo,
+vwta.c_profesion,
+vwta.estado_trab,
+
+vwta.id_antecedente, 
+vwta.fecha_ingreso,
+vwta.fecha_egreso,
+vwta.nomina,
+vwta.c_anos_experiencia,
+vwta.trabajo_actual,
+vwta.confurca,
+vwta.estado_al,
+
+vwta.id_proyecto, 
+vwta.proyecto,
+vwta.c_num_trabajadores,
+vwta.c_nombre_cliente,
+vwta.c_fecha_inicio,
+vwta.c_fecha_cierre,
+vwta.c_activo,
+
+vwta.id_gerencia,
+vwta.gerencia,
+
+vwta.id_depto,
+vwta.depto,
+
+vwta.id_cargo,
+vwta.cargo,
+
+NULL as c_fecha_evaluacion,
+NULL,
+NULL,
+NULL,
+NULL,
+NULL,
+NULL as nivel_dominio_trab,
+NULL as nivel_dominio_competencia,
+NULL,
+NULL as cpk_escala_calificacion,
+NULL,
+NULL,
+NULL
+
+FROM vw_trabajador_antecedente as vwta
+LEFT JOIN  
+vw_reporte_competencias_eval as wrc 
+ON wrc.cpk_cedula = vwta.cpk_cedula and filtro
+WHERE filtro2
+);
+
+END $$
+
+_____________________________________________________________________________________
+
+CREATE PROCEDURE p_reporte_competencias(IN filtro varchar(500), IN filtro2 varchar(500))
+BEGIN
+
+
+(
+SELECT * FROM vw_reporte_competencias_eval as wrc 
+WHERE wrc.id_proyecto=19 and wrc.fecha_ingreso < '2013-01-01' and (wrc.c_fecha_evaluacion >= '2013-01-01' and wrc.c_fecha_evaluacion <= '2013-07-29') 
+) 
+
+UNION 
+
+(
+SELECT 
+vwta.cpk_cedula,
+vwta.c_nombre,
+vwta.c_apellido,
+vwta.c_fecha_nacimiento,
+vwta.c_lugar_nacimiento,
+vwta.c_estado_civil,
+vwta.c_direccion,
+vwta.c_telefonos,
+vwta.c_num_hijos,
+vwta.c_correo,
+vwta.c_grupo_sanguineo,
+vwta.c_edad,
+vwta.c_sexo,
+vwta.c_profesion,
+vwta.estado_trab,
+
+vwta.id_antecedente, 
+vwta.fecha_ingreso,
+vwta.fecha_egreso,
+vwta.nomina,
+vwta.c_anos_experiencia,
+vwta.trabajo_actual,
+vwta.confurca,
+vwta.estado_al,
+
+vwta.id_proyecto, 
+vwta.proyecto,
+vwta.c_num_trabajadores,
+vwta.c_nombre_cliente,
+vwta.c_fecha_inicio,
+vwta.c_fecha_cierre,
+vwta.c_activo,
+
+vwta.id_gerencia,
+vwta.gerencia,
+
+vwta.id_depto,
+vwta.depto,
+
+vwta.id_cargo,
+vwta.cargo,
+
+NULL as c_fecha_evaluacion,
+NULL,
+NULL,
+NULL,
+NULL,
+NULL,
+NULL as nivel_dominio_trab,
+NULL as nivel_dominio_competencia,
+NULL,
+NULL as cpk_escala_calificacion,
+NULL,
+NULL,
+NULL
+
+FROM vw_trabajador_antecedente as vwta
+LEFT JOIN  
+vw_reporte_competencias_eval as wrc 
+ON 
+	wrc.cpk_cedula = vwta.cpk_cedula 
+	and 
+	wrc.id_proyecto=19 and wrc.fecha_ingreso < '2013-01-01' and (wrc.c_fecha_evaluacion >= '2013-01-01' and wrc.c_fecha_evaluacion <= '2013-07-29')
+WHERE wrc.cpk_competencia IS NULL and vwta.id_proyecto=19 and wrc.fecha_ingreso < '2013-01-01' 
+
+);
+
+END $$
+
+
+___________________________________________________________________________________
+PRUEBAS
+
+
+ofc princopal 19
+38 en total
+
+28 evaluados entre 2012 y 2013
+10 no evaluados entre 2012 y 2013
+
+
+registros de avaluados
+413
+2013 = 100 = 8 eval
+2012 = 313 = 28 eval
+
+2013 = 30 no estan evaluados
+2012 = 10 no estan avaluados oookkkk
+
+
+
+
+4028 TRABAJADORES EVALUADOS TANTO EN 2012 COMO EN 2013
+
+
+SELECT * FROM vw_reporte_competencias as wrc RIGHT JOIN vw_trabajador_antecedente as wta ON wrc.cpk_cedula = wta.cpk_cedula;
+
+4990 registros
+
+
+SELECT * FROM vw_trabajador_antecedente as wta LEFT JOIN  vw_reporte_competencias as wrc ON wrc.cpk_cedula = wta.cpk_cedula WHERE wrc.cpk_competencia IS NULL;
+
+782 trabajadores que no han sido evaluados ni en 2012 ni en 2013
+__________________________________________________________________________________
+
+
+CREATE PROCEDURE p_reporte_competencias(IN id INT)
+
+CREATE PROCEDURE p_reporte_competencias(IN @filtro varchar(100))
+BEGIN
+SELECT * FROM vw_reporte_competencias_eval where id_proyecto = id;
+END $$
+________________________________________________
+
+PRUEBAS
+
+
+SELECT * 
+FROM vw_trabajador_antecedente as wta 
+LEFT JOIN  
+vw_reporte_competencias_eval as wrc 
+ON 
+	wrc.cpk_cedula = wta.cpk_cedula 
+	and 
+	wrc.id_proyecto=19 
+	and 
+	wrc.fecha_ingreso < '2013-01-01' 
+	and 
+	(wrc.c_fecha_evaluacion >= '2013-01-01' and wrc.c_fecha_evaluacion <= '2013-07-29') 
+WHERE wrc.cpk_competencia IS NULL and wta.id_proyecto=19;

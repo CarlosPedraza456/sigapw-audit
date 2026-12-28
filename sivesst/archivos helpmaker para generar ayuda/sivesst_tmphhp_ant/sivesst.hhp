@@ -1,0 +1,74 @@
+[OPTIONS]
+Language=0x409 English (United States)
+Default Font=Arial,8,0
+TITLE=sivesst
+Full-text search=Yes
+Display compile notes=YES
+Display compile progress=YES
+Compatibility=1.1
+Auto Index=Yes
+Default Window=Main
+Compiled file=sivesst.chm
+Error Log file=sivesst.log
+Contents file=sivesst.hhc
+Index File=sivesst.hhk
+Default Topic=IniciarSesion.html
+
+[FILES]
+IniciarSesion.html
+Inicio.html
+ListadodeTrabajadores.html
+510.html
+VerDetalledelTrabajador.html
+AgregarTrabajador.html
+ModificarTrabajador.html
+AgregarAntecedenteTrabajador.html
+ModificarAntecedenteLaboraldelTrabajador.html
+ListadodeIncidentes.html
+AgregarIncidente.html
+VerDetalledelIncidente.html
+ListadodeAccidentes.html
+AgregarAccidente.html
+VerDetalledelAccidente.html
+ListadodeEnfermedades.html
+AgregarEnfermedad.html
+VerDetalledelaEnfermedad.html
+ListadodePermisos.html
+AgregarPermiso.html
+VerDetalledelPermiso.html
+ListadodeReposos.html
+AgregarReposo.html
+VerDetalledelReposo.html
+ReportedeAccidentes.html
+ReportedeAccidenteFinal.html
+estadisticadeaccidentabilidad.html
+indicadordeaccidentabilidad.html
+ReportedeEnfermedades.html
+IndicadordeMorbilidad.html
+ReportedeAusentismoLaboral.html
+ListadodeHorasHombresTrabajadas.html
+AgregarHorasHombreTrabajadas.html
+ListadoTablasBasesdelSistema.html
+AgregarRegistroenlaTablaBase.html
+ModificarRegistrodeTablaBase.html
+EliminarRegistrodeTablaBase.html
+ActivaryDesactivarRegistrodeTablaBase.html
+
+
+
+
+[WINDOWS]
+Main="sivesst","sivesst.hhc","sivesst.hhk","IniciarSesión.html","IniciarSesión.html",,,,,0x61520,200,0x384e,[50,50,450,450],0x307e,,,,,,0
+Popup="Popup","sivesst.hhc","sivesst.hhk","IniciarSesión.html","IniciarSesión.html", ,,,,0x00061520,200, 0x0000384E,[50,50,450,450],0x307e,0x8,,,,,0
+
+
+[MAP]
+#include sivesst.h
+
+
+
+[TEXT POPUPS]
+CSHelp.txt
+
+ 
+

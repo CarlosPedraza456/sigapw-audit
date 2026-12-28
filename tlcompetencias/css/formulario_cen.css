@@ -1,0 +1,130 @@
+/* -----------  FORM CENTRAL  ----------- */
+form.central{
+	background:none;
+	padding: 10px;
+	border: 1px solid #CCCCCC;
+	text-align: left;
+	width: 65%;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+    font-weight:normal;
+}
+
+form.central label{
+	display: block;
+	float: left;
+	width: 150px;
+	padding: 4px 0 2px 0;
+	text-indent:5px;
+}
+
+form.central input{
+	width: 240px;
+	margin: 2px;
+	border: 1px solid #CCCCCC;
+	padding: 2px;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+}
+
+form.central select{
+	/*width: 247px;*/
+	margin: 2px 1px;
+	border: 1px solid #CCCCCC;
+	padding: 2px;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+}
+
+form.central textarea.big{
+	width: 300px;
+	height:300px;
+	border: 1px solid #CCCCCC;
+	padding: 2px;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+}
+
+form.central input.radio{
+	width: 20px;
+	margin: 0;
+	background-color:#e9f3fc;
+	border:none;
+}
+
+form.central input{
+	width: 240px;
+	margin: 2px;
+	border: 1px solid #CCCCCC;
+	padding: 2px;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+}
+
+form.central input[type="checkbox"]{
+	display: block;
+	float: left;
+	border: none;
+    width:10px;
+}
+
+form.central input[type="radio"]{
+	display: block;
+	float: left;
+	border: none;
+    width:10px;
+}
+
+form.central input[type="button"]{
+	display: block;
+	border: 1px solid #006C00;
+    width:100px;
+    background-color:#006C00  !important;
+    color:#FFFFFF;
+    font-weight:bold;
+    border-bottom:2px solid gray;
+    border-right:2px solid gray;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+}
+
+form.central input[type="submit"]{
+	display: block;
+	border: 1px solid #006C00;
+    width:100px;
+    background-color:#006C00  !important;
+    color:#FFFFFF;
+    font-weight:bold;
+    border-bottom:2px solid gray;
+    border-right:2px solid gray;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+}
+
+/*para colocar los mensajes de error*/
+form.central h3, div#errores {
+/*font: 10px Arial, Verdana, Tahoma, sans-serif;*/
+font-family: tahoma !important;
+font-size:10px;
+font-weight:bold;
+color:red;
+}
+
+form.central h1 {
+margin: 0;
+margin-bottom: 10px;
+font-weight:bold  !important;
+}
+
+form.central input,
+form.central select,
+form.central textarea{
+/*	font-family: tahoma,arial,helvetica,sans-serif;*/
+	font-size: 12px;
+    font-family: tahoma !important;
+}
+form.central input:focus,
+form.central select:focus,
+form.central textarea:focus{
+border-color: #854040;
+}

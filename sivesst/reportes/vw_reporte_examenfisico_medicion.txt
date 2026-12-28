@@ -1,0 +1,23 @@
+CREATE VIEW vw_reporte_examenfisico_medicionfisica
+AS SELECT
+emf.cfkn_consulta_medica,
+emf.cpk_examen_fisico_medicion_fisica,
+emf.c_valor_signo,
+mf.cpk_medicion,
+mf.c_nombre_medicion,
+mf.c_descripcion as desc_medicion,
+mf.c_activo as medicion_activo,
+m.cpk_medida,
+m.c_nombre_medida,
+m.c_descripcion as desc_medida,
+m.c_activo as medida_activa
+
+FROM t_examen_fisico_medicion_fisica as emf
+
+INNER JOIN t_medicion_fisica mf ON mf.cpk_medicion = emf.cfkn_medicion
+
+INNER JOIN t_medida m ON m.cpk_medida = mf.cfkn_medida
+
+ORDER BY emf.cfkn_consulta_medica ASC, emf.cpk_examen_fisico_medicion_fisica ASC; 
+
+

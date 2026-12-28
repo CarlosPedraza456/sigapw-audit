@@ -1,0 +1,17 @@
+CREATE VIEW vw_reporte_antecedente_patologico
+AS SELECT
+ap.cfkn_consulta_medica,
+ap.cpk_antecedente_patologico,
+ap.c_observacion,
+tap.cpk_tipo_patologia,
+tap.c_nombre_tipo_patologia,
+tap.c_descripcion,
+tap.c_tipo_patologia_padre,
+tap.c_orden,
+tap.c_activo
+
+FROM t_antecedente_patologico as ap
+
+INNER JOIN t_tipo_patologia tap ON tap.cpk_tipo_patologia = ap.cfkn_tipo_patologia
+
+ORDER BY ap.cfkn_consulta_medica ASC, ap.cpk_antecedente_patologico ASC; 

@@ -1,0 +1,59 @@
+
+DROP VIEW IF EXISTS  `bd_sigapw`.`vw_estudios_consultamedica`;
+
+CREATE VIEW vw_estudios_consultamedica
+AS SELECT
+c.cpk_consulta_medica,
+
+test.cpk_tipo_estudio,
+test.c_nombre_tipo_estudio,
+est.cpk_estudio,
+est.c_nombre_estudio,
+ec.cpk_estudio_consulta,
+ec.c_observacion as observacion_estudio,
+
+trab_medico.cpk_cedula as cedula_medico,
+trab_medico.c_nombre as nombre_medico,
+
+c.c_orden_consulta,
+
+tc.cpk_tipo_consulta,
+tc.c_nombre_tipo_consulta,
+cc.cpk_clasificacion as clasificacion_consulta,
+cc.c_nombre_clasificacion,
+
+c.c_fecha_consulta,
+c.c_hora_consulta,
+c.c_motivo_consulta,
+c.c_diagnostico,
+c.c_indicacion_medica,
+c.c_descripcion,
+c.c_observacion,
+c_condicion_general,
+
+loc.cpk_localidad as id_proyecto,
+loc.c_nombre as proyecto,
+loc.c_num_trabajadores,
+loc.c_nombre_cliente,
+loc.c_fecha_inicio,
+loc.c_fecha_cierre,
+loc.c_activo as proyecto_activo
+
+
+FROM t_consulta_medica as c 
+
+INNER JOIN t_localidad as loc ON c.cfkn_localidad = loc.cpk_localidad 
+
+INNER JOIN t_trabajador as trab_medico ON c.cfkn_cedula_medico_tratante = trab_medico.cpk_cedula 
+
+INNER JOIN (t_tipo_consulta as tc   
+				INNER JOIN t_clasificacion_consulta as cc ON tc.cfkn_clasificacion_consulta = cc.cpk_clasificacion)
+		ON c.cfkn_tipo_consulta = tc.cpk_tipo_consulta
+
+RIGHT JOIN (t_estudio_consulta as ec   
+				RIGHT JOIN (t_estudio as est 
+					RIGHT JOIN t_tipo_estudio as test ON est.cfkn_tipo_estudio= test.cpk_tipo_estudio)
+				ON ec.cfkn_estudio= est.cpk_estudio)
+		ON c.cpk_consulta_medica = ec.cfkn_consulta_medica 
+
+ORDER BY c.c_fecha_consulta ASC, c.c_hora_consulta ASC; 

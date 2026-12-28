@@ -1,0 +1,70 @@
+
+select 
+
+vwcm.cpk_patologia,
+vwcm.c_nombre_patologia,
+
+(SELECT Count(vwcm1.cpk_patologia) 
+	from vw_reporte_consulta_medica as vwcm1 where 
+		vwcm1.cpk_patologia = vwcm.cpk_patologia 
+		and vwcm1.c_fecha_consulta >= '{?paramfechaini}' 
+		and vwcm1.c_fecha_consulta <= '{?paramfechafin}' 
+		and vwcm1.c_orden_consulta = 'P') as sum_PatP,
+
+(SELECT Count(vwcm1.cpk_patologia) 
+	from vw_reporte_consulta_medica as vwcm1 where 
+		vwcm1.cpk_patologia = vwcm.cpk_patologia 
+		and vwcm1.c_fecha_consulta >= '{?paramfechaini}' 
+		and vwcm1.c_fecha_consulta <= '{?paramfechafin}' 
+		and vwcm1.c_orden_consulta = 'S') as sum_PatS
+
+FROM vw_reporte_consulta_medica as vwcm
+
+WHERE vwcm.c_fecha_consulta >= '{?paramfechaini}' 
+and vwcm.c_fecha_consulta <= '{?paramfechafin}' 
+and vwcm.id_proyecto IN {?paramproyecto} 
+and vwcm.id_depto IN {?paramarea} 
+
+GROUP BY vwcm.c_nombre_patologia
+
+ORDER BY vwcm.c_nombre_patologia ASC;
+
+
+
+
+
+
+__________________________________________________________________________________________________________
+
+
+
+
+select 
+
+vwcm.cpk_patologia,
+vwcm.c_nombre_patologia,
+
+(SELECT Count(vwcm1.cpk_patologia) 
+	from vw_reporte_consulta_medica as vwcm1 where 
+		vwcm1.cpk_patologia = vwcm.cpk_patologia 
+		and vwcm1.c_fecha_consulta >= '2012-01-01'  
+		and vwcm1.c_fecha_consulta <= '2013-08-31' 
+		and vwcm1.c_orden_consulta = 'P') as sum_PatP,
+
+(SELECT Count(vwcm1.cpk_patologia) 
+	from vw_reporte_consulta_medica as vwcm1 where 
+		vwcm1.cpk_patologia = vwcm.cpk_patologia 
+		and vwcm1.c_fecha_consulta >= '2012-01-01' 
+		and vwcm1.c_fecha_consulta <= '2013-08-31' 
+		and vwcm1.c_orden_consulta = 'S') as sum_PatS
+
+FROM vw_reporte_consulta_medica as vwcm
+
+WHERE vwcm.c_fecha_consulta >= '2012-01-01' 
+and vwcm.c_fecha_consulta <= '2013-08-31' 
+and vwcm.id_proyecto IN (1,23)
+and vwcm.id_depto IN (1,2,3,4,5,6,7,8,65)
+
+GROUP BY vwcm.c_nombre_patologia
+
+ORDER BY vwcm.c_nombre_patologia ASC;

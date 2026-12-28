@@ -1,0 +1,18 @@
+CREATE VIEW vw_reporte_antecedente_familiar
+AS SELECT
+af.cfkn_consulta_medica,
+af.cpk_antecedente_familiar,
+af.c_nombre,
+af.c_edad,
+af.c_patologia,
+af.c_muerte,
+tp.cpk_tipo_parentesco,
+tp.c_nombre_tipo_parentesco,
+tp.c_descripcion,
+tp.c_activo
+
+FROM t_antecedente_familiar as af 
+
+INNER JOIN t_tipo_parentesco tp ON tp.cpk_tipo_parentesco = af.cfkn_tipo_parentesco
+
+ORDER BY af.cfkn_consulta_medica ASC, af.cpk_antecedente_familiar ASC; 

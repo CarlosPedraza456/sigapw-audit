@@ -1,0 +1,60 @@
+/* 
+    Document   : mensajes
+    Created on : 04/11/2009, 10:26:30 PM
+    Author     : yfuentes
+    Description:
+        Purpose of the stylesheet follows.
+*/
+
+/* 
+   TODO customize this sample style
+   Syntax recommendation http://www.w3.org/TR/REC-CSS2/
+*/
+
+#error, #mensajes{
+    width:65%;
+    text-align:left;
+    background-color: white;
+}
+
+#error h4{
+	/*color:red;*/
+	color:#FF6600;
+	margin: 2px;
+	padding: 2px;
+	font-weight: bold;
+        font-size:medium;
+        font-family: tahoma !important;
+}
+
+#mensajes h4{
+	color:#4F6228;
+	/*color:#FF6600;*/
+	margin: 2px;
+	padding: 2px;
+	font-weight: bold;
+        font-size:medium;
+        font-family: tahoma !important;
+}
+
+#error li, #mensajes li{
+	color:#000000;
+	margin: 2px;
+	padding: 2px;
+	font-weight: bold;
+        width:95%;     
+        list-style:none;
+}
+
+#mensajes a{
+	font-family: "Arial";
+	font-size:14px;
+        font-weight:bold;
+	color:#4F6228  !important;
+	/*text-decoration: none;*/
+        margin-left:45px;
+}
+#mensajes a:hover {
+	color:black;
+}
+

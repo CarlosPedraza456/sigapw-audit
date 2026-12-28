@@ -1,0 +1,43 @@
+<?php  if ( ! defined('BASEPATH')) exit('No direct script access allowed'); ?>
+
+ERROR - 2026-12-23 07:32:15 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 07:32:15 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 07:32:15 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 07:32:15 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 07:32:15 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 07:32:15 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 07:32:15 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 07:32:15 --> Severity: 8192  --> MY_Language::lineArg(): Optional parameter $line declared before required parameter $args is implicitly treated as a required parameter C:\wamp64\www\sigapw\configsigapw\system\application\libraries\MY_Language.php 23
+ERROR - 2026-12-23 07:32:15 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 142
+ERROR - 2026-12-23 07:34:48 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 07:34:48 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 07:34:48 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 07:34:48 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 07:34:48 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 07:34:48 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 07:34:48 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 07:34:48 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 142
+ERROR - 2026-12-23 08:11:11 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 08:11:11 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 08:11:11 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 08:11:11 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 08:11:11 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 08:11:11 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 08:11:11 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 08:11:11 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 142
+ERROR - 2026-12-23 09:30:38 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 09:30:38 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 09:30:38 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 09:30:38 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 09:30:38 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 09:30:38 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 09:30:38 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 09:30:38 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 142
+ERROR - 2026-12-23 09:33:10 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 09:33:10 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 09:33:10 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 09:33:10 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 09:33:10 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 09:33:10 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 09:33:10 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 148
+ERROR - 2026-12-23 09:33:10 --> Severity: Notice  --> Only variables should be passed by reference C:\wamp64\www\sigapw\configsigapw\system\codeigniter\Common.php 142

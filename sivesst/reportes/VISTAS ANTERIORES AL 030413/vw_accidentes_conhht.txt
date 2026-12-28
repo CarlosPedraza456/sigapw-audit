@@ -1,0 +1,263 @@
+DROP TABLE IF EXISTS vw_reporte_accidente;
+
+CONSULTA SQL TRAE TODOS LOS REGISTROS DE ACCIDENTES Y UNE CON LA TABLA DE HORAS TRABJADAS DONDE CPK_ACCIDENTE
+SEA NULL TAMBIEN
+
+CREATE VIEW vw_reporte_accidente_conhht
+AS SELECT 
+a.cpk_accidente, 
+CONCAT (loc.c_nombre, ' - ', Cast(a.cpk_accidente as char(250)) ) as c_codigo_accidente,
+a.c_fecha_accidente,
+a.c_hora_accidente,
+
+loc.cpk_localidad as id_proyecto, 
+loc.c_nombre as proyecto,
+loc.c_num_trabajadores,
+loc.c_nombre_cliente,
+loc.c_fecha_inicio,
+loc.c_fecha_cierre,
+loc.c_activo,
+
+ht.c_fechaini_mes, 
+ht.c_fechafin_mes, 
+ht.c_valor AS hh_trabajadas, 
+
+a.c_descripcion_accidente,
+a.c_labor_acc,
+a.c_causa_inmediata,
+a.c_causa_raiz,
+a.c_observacion,
+a.c_accion_correctiva,
+a.c_fecha_propuesta_accion,
+a.c_fecha_ejecucion_accion,
+a.c_dias_perdidos,
+a.c_dias_cargados,
+a.c_costos_directos,
+a.c_costos_indirectos,
+a.c_costos_gastos_medicos,
+a.c_costo_ambiente,
+a.c_costos_infraestructura,
+a.c_costo_total,
+
+cla.cpk_clasificacion,
+cla.c_nombre_clasificacion,
+ca.cpk_causa,
+ca.c_nombre_causa, 
+te.cpk_tipo_evento,
+te.c_nombre_tipo_evento,
+ds.cpk_desviacion,
+ds.c_nombre_desviacion,
+ci.cpk_condicion,
+ci.c_nombre_condicion,
+ac.cpk_agente,
+ac.c_nombre_agente,
+
+(SELECT Count(vwacctrab.cpk_accidente) 
+	from vw_reporte_accidente_trabajador_sinhht as vwacctrab where 
+		vwacctrab.cpk_accidente = a.cpk_accidente) as suma_trab_inv
+
+FROM t_accidente AS a
+INNER JOIN t_clasificacion_accidente as cla ON a.cfkn_clasificacion = cla.cpk_clasificacion  
+INNER JOIN t_tipo_evento as te ON a.cfkn_tipo_evento = te.cpk_tipo_evento  
+INNER JOIN t_desviacion_seguridad as ds ON a.cfkn_desviacion = ds.cpk_desviacion
+INNER JOIN t_condicion_insegura as ci ON a.cfkn_condicion = ci.cpk_condicion 
+INNER JOIN t_causa as ca ON a.cfkn_causa = ca.cpk_causa
+INNER JOIN t_agente_causal as ac ON a.cfkn_agente = ac.cpk_agente 
+RIGHT JOIN (t_localidad as loc RIGHT JOIN t_hh_trabajadas AS ht ON ht.cfkn_localidad = loc.cpk_localidad)
+ON a.c_fecha_accidente >= ht.c_fechaini_mes
+AND a.c_fecha_accidente <= ht.c_fechafin_mes
+AND a.cfkn_localidad = ht.cfkn_localidad 
+ORDER BY a.cpk_accidente ASC, a.c_fecha_accidente ASC;
+
+
+
+
+______________________________________________________________________
+
+CONSULTA SQL ANTERIOR QUE TRAIA TODOS LOS REGISTROS DE ACCIDENTES Y UNIA CON LA TABLA DE HORAS TRABJADAS DONDE CPK_ACCIDENTE
+FUERA DISTINTO DE NULL
+
+CREATE VIEW vw_reporte_accidente
+AS SELECT a.cpk_accidente, 
+a.c_fecha_accidente,
+a.c_hora_accidente,
+a.cfkn_cedula, 
+
+trab.c_nombre,
+trab.c_apellido,
+trab.c_fecha_nacimiento,
+trab.c_edad,
+trab.c_sexo,
+trab.c_estado as estado_trab,
+
+al.c_empresa as empresa_externa,
+al.c_cargo_externo as cargo_externo,
+al.c_departamento as departamento_externo,
+
+a.cfkn_antecedentes as id_antecedente, 
+al.c_fecha_ingreso as fecha_ingreso,
+al.c_fecha_egreso as fecha_egreso,
+
+a.cfkn_localidad as id_proyecto, 
+loc.c_nombre as proyecto,
+loc.c_num_trabajadores,
+loc.c_nombre_cliente,
+loc.c_fecha_inicio,
+loc.c_fecha_cierre,
+loc.c_activo,
+
+ht.c_fechaini_mes, 
+ht.c_fechafin_mes, 
+ht.c_valor AS hh_trabajadas, 
+
+al.cfkn_cargo_confurca as id_cargo,
+crg.c_nombre as cargo,
+dep.cpk_departamento as id_depto,
+dep.c_nombre as depto,
+
+al.c_salario as salario,
+al.c_nomina as nomina,
+al.c_estado as estado_al,
+al.c_trabajo_actual as trabajo_actual,
+al.c_confurca as confurca,
+
+a.c_descripcion_accidente,
+a.c_labor,a.c_causa_basica,
+a.c_causa_inmediata,
+a.c_causa_raiz,
+a.c_observacion,
+a.c_accion_correctiva,
+a.c_fecha_propuesta_accion,
+a.c_fecha_ejecucion_accion,
+a.c_dias_perdidos,
+a.c_grado_incapacidad,
+a.c_dias_cargados,
+a.c_muerte,
+a.c_fecha_muerte,
+a.c_costos_directos,
+a.c_costos_indirectos,
+a.c_costos_dias_cargados,
+a.c_costo_ambiente,
+a.c_costos_infraestructura,
+a.c_costo_total,
+
+cla.cpk_clasificacion,
+cla.c_nombre_clasificacion,
+ca.cpk_causa,
+ca.c_nombre_causa, 
+i.cpk_incapacidad,
+i.c_nombre_incapacidad,
+te.cpk_tipo_evento,
+te.c_nombre_tipo_evento,
+pl.cpk_parte_lesionada,
+pl.c_nombre_parte_lesionada,
+ds.cpk_desviacion,
+ds.c_nombre_desviacion,
+ci.cpk_condicion,
+ci.c_nombre_condicion
+
+FROM t_accidente AS a
+INNER JOIN t_trabajador as trab ON a.cfkn_cedula = trab.cpk_cedula
+INNER JOIN (t_antecedentes_laborales as al INNER JOIN 
+				(t_cargo as crg INNER JOIN 
+					(t_cargo_departamento as cdep INNER JOIN t_departamento AS dep ON cdep.cfkn_departamento = dep.cpk_departamento) 
+				ON crg.cpk_cargo = cdep.cpk_cargo_departamento) 
+			ON al.cfkn_cargo_confurca = crg.cpk_cargo) 
+		ON a.cfkn_antecedentes = al.cpk_antecedentes
+INNER JOIN t_clasificacion_accidente as cla ON a.cfkn_clasificacion = cla.cpk_clasificacion  
+INNER JOIN t_incapacidad as i ON a.cfkn_incapacidad = i.cpk_incapacidad  
+INNER JOIN t_tipo_evento as te ON a.cfkn_tipo_evento = te.cpk_tipo_evento  
+INNER JOIN t_parte_cuerpo_lesionada as pl ON a.cfkn_parte_lesionada = pl.cpk_parte_lesionada
+INNER JOIN t_desviacion_seguridad as ds ON a.cfkn_desviacion = ds.cpk_desviacion
+INNER JOIN t_condicion_insegura as ci ON a.cfkn_condicion = ci.cpk_condicion 
+INNER JOIN t_causa as ca ON a.cfkn_causa = ca.cpk_causa
+INNER JOIN t_localidad as loc ON a.cfkn_localidad = loc.cpk_localidad
+RIGHT JOIN t_hh_trabajadas AS ht ON a.c_fecha_accidente >= ht.c_fechaini_mes
+AND a.c_fecha_accidente <= ht.c_fechafin_mes
+AND a.cfkn_localidad = ht.cfkn_localidad
+WHERE a.cpk_accidente IS NOT NULL
+ORDER BY a.c_fecha_accidente DESC; 
+
+
+
+
+__________________________________________________________________________________________
+
+
+
+ANTERIOR AL 270812
+
+
+
+CREATE VIEW vw_reporte_accidente
+AS SELECT a.cpk_accidente, 
+a.c_fecha_accidente,
+a.c_hora_accidente,
+a.cfkn_cedula, 
+trab.c_nombre,
+trab.c_apellido,
+ht.cfkn_localidad as id_proyecto, 
+loc.c_nombre as proyecto,
+loc.c_fecha_inicio,
+loc.c_fecha_cierre,
+ht.c_valor AS hh_trabajadas, 
+ht.c_fechaini_mes, 
+ht.c_fechafin_mes, 
+a.c_descripcion_accidente,
+a.c_labor,a.c_causa_basica,
+a.c_causa_inmediata,
+a.c_causa_raiz,
+dep.cpk_departamento,
+dep.c_nombre as departamento,
+crg.cpk_cargo,
+crg.c_nombre as cargo,
+cla.cpk_clasificacion,
+cla.c_nombre_clasificacion,
+i.cpk_incapacidad,
+i.c_nombre_incapacidad,
+te.cpk_tipo_evento,
+te.c_nombre_tipo_evento,
+pl.cpk_parte_lesionada,
+pl.c_nombre_parte_lesionada,
+ds.cpk_desviacion,
+ds.c_nombre_desviacion,
+ci.cpk_condicion,
+ci.c_nombre_condicion,
+ca.cpk_causa,
+ca.c_nombre_causa,
+a.c_observacion,
+a.c_accion_correctiva,
+a.c_fecha_propuesta_accion,
+a.c_fecha_ejecucion_accion,
+a.c_dias_perdidos,
+a.c_grado_incapacidad,
+a.c_dias_cargados,
+a.c_fecha_muerte,
+a.c_costos_directos,
+a.c_costos_indirectos,
+a.c_costos_dias_cargados,
+a.c_costo_ambiente,
+a.c_costos_infraestructura,
+a.c_costo_total 
+FROM t_accidente AS a
+INNER JOIN t_clasificacion_accidente as cla ON a.cfkn_clasificacion = cla.cpk_clasificacion  
+INNER JOIN t_incapacidad as i ON a.cfkn_incapacidad = i.cpk_incapacidad  
+INNER JOIN t_tipo_evento as te ON a.cfkn_tipo_evento = te.cpk_tipo_evento  
+INNER JOIN t_parte_cuerpo_lesionada as pl ON a.cfkn_parte_lesionada = pl.cpk_parte_lesionada
+INNER JOIN t_desviacion_seguridad as ds ON a.cfkn_desviacion = ds.cpk_desviacion
+INNER JOIN t_condicion_insegura as ci ON a.cfkn_condicion = ci.cpk_condicion 
+INNER JOIN t_causa as ca ON a.cfkn_causa = ca.cpk_causa
+INNER JOIN t_localidad as loc ON a.cfkn_localidad = loc.cpk_localidad
+INNER JOIN (t_trabajador as trab INNER JOIN 
+			(t_antecedentes_laborales as al INNER JOIN 
+				(t_cargo as crg INNER JOIN 
+					(t_cargo_departamento as cdep INNER JOIN t_departamento AS dep ON cdep.cfkn_departamento = dep.cpk_departamento) 
+				ON crg.cpk_cargo = cdep.cpk_cargo_departamento) 
+			ON al.cfkn_cargo_confurca = crg.cpk_cargo) 
+		ON trab.cpk_cedula = al.cfkn_cedula and al.c_trabajo_actual = 1) ON a.cfkn_cedula = trab.cpk_cedula
+RIGHT JOIN t_hh_trabajadas AS ht ON a.c_fecha_accidente >= ht.c_fechaini_mes
+AND a.c_fecha_accidente <= ht.c_fechafin_mes
+AND a.cfkn_localidad = ht.cfkn_localidad
+ORDER BY a.c_fecha_accidente DESC; 
+
+

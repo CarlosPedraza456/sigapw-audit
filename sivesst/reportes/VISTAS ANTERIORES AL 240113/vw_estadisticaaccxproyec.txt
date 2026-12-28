@@ -1,0 +1,162 @@
+
+http://social.msdn.microsoft.com/Forums/es/winformses/thread/1913421b-a212-4157-9c22-9bbef7d87ac7
+asignar parametros al procedimiento
+
+
+DROP VIEW IF EXISTS vw_estadisticas_accxproyec;
+
+
+CREATE VIEW vw_estadisticas_accxproyec
+AS 
+
+SELECT 
+
+DISTINCT vwra.id_proyecto,
+
+vwra.proyecto,
+
+vwra.c_nombre_cliente,
+
+
+(SELECT Sum(ht.c_valor)
+	from t_hh_trabajadas as ht where 
+		ht.cfkn_localidad = vwra.id_proyecto 
+                and ht.c_fechaini_mes >= '2013-01-01'
+		and ht.c_fechafin_mes <= '2013-01-29') as suma_HHT,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '2013-01-01' 
+		and vwra1.c_fecha_accidente <= '2013-01-29' 
+		and vwra1.cpk_clasificacion = 3) as suma_INC,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '2013-01-01' 
+		and vwra1.c_fecha_accidente <= '2013-01-29'   
+		and vwra1.cpk_clasificacion = 2) as suma_AccPA,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '2013-01-01' 
+		and vwra1.c_fecha_accidente <= '2013-01-29'   
+		and vwra1.cpk_clasificacion = 1)  as suma_ACTP,
+
+(
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '2013-01-01' 
+		and vwra1.c_fecha_accidente <= '2013-01-29'   
+		and vwra1.cpk_clasificacion = 3) 
+
++
+
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '2013-01-01' 
+		and vwra1.c_fecha_accidente <= '2013-01-29'   
+		and vwra1.cpk_clasificacion = 2)
+
++ 
+
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= '2013-01-01' 
+		and vwra1.c_fecha_accidente<= '2013-01-29'   
+		and vwra1.cpk_clasificacion = 1)
+)
+
+as suma_DP
+
+FROM vw_reporte_accidente as vwra
+
+WHERE c_fechaini_mes >= '2013-01-01' and c_fechafin_mes <= '2013-01-29' and id_proyecto IN (1)
+
+GROUP BY vwra.proyecto
+
+ORDER BY vwra.proyecto
+
+
+
+--------------------------------------------
+
+
+
+SELECT 
+
+DISTINCT vwra.id_proyecto,
+
+vwra.proyecto,
+
+vwra.c_nombre_cliente,
+
+
+(SELECT Sum(ht.c_valor)
+	from t_hh_trabajadas as ht where 
+		ht.cfkn_localidad = vwra.id_proyecto 
+                and ht.c_fechaini_mes >= '{?paramfechaini}'
+		and ht.c_fechafin_mes <= '{?paramfechafin}') as suma_HHT,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}' 
+		and vwra1.cpk_clasificacion = 3) as suma_INC,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}'   
+		and vwra1.cpk_clasificacion = 2) as suma_AccPA,
+
+(SELECT Count(vwra1.cpk_accidente) 
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}'   
+		and vwra1.cpk_clasificacion = 1)  as suma_ACTP,
+
+(
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}'   
+		and vwra1.cpk_clasificacion = 3) 
+
++
+
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente >= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente <= '{?paramfechafin}'   
+		and vwra1.cpk_clasificacion = 2)
+
++ 
+
+(SELECT IFNULL(sum(vwra1.c_dias_perdidos), 0)
+	from vw_reporte_accidente as vwra1 where 
+		vwra1.id_proyecto = vwra.id_proyecto 
+		and vwra1.c_fecha_accidente>= '{?paramfechaini}' 
+		and vwra1.c_fecha_accidente<= '{?paramfechafin}'   
+		and vwra1.cpk_clasificacion = 1)
+)
+
+as suma_DP
+
+FROM vw_reporte_accidente as vwra
+
+WHERE c_fechaini_mes >= '{?paramfechaini}' and c_fechafin_mes <= '{?paramfechafin}' and id_proyecto IN {?paramproyecto}
+
+GROUP BY vwra.proyecto
+
+ORDER BY vwra.proyecto

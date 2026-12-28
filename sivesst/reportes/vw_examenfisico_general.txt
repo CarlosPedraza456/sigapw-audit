@@ -1,0 +1,15 @@
+CREATE VIEW vw_reporte_examenfisico_general
+AS SELECT
+pc.cfkn_consulta_medica,
+pc.cpk_examen_fisico_parte_cuerpo,
+pc.c_diagnostico,
+tpc.cpk_parte_cuerpo,
+tpc.c_nombre_parte_cuerpo,
+tpc.c_descripcion,
+tpc.c_activo
+
+FROM t_examen_fisico_parte_cuerpo as pc 
+
+INNER JOIN t_partes_cuerpo tpc ON tpc.cpk_parte_cuerpo = pc.cfkn_parte_cuerpo
+
+ORDER BY pc.cfkn_consulta_medica ASC, pc.cpk_examen_fisico_parte_cuerpo ASC; 

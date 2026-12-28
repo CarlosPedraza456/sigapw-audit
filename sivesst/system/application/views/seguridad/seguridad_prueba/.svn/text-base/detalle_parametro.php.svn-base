@@ -1,0 +1,47 @@
+<?php echo anchor("parametro/", "<< ".$this->lang->line("volver"))?>
+<br><br>
+<table width="100%">
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_parametro_etiqueta_descripcion"); ?></td>
+        <td><?php echo $parametro->c_descripcion?></td>
+    </tr>
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_parametro_etiqueta_tipovalor"); ?></td>
+        <td><?php echo $parametro->c_tipo_valor?></td>
+    </tr>
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_parametro_etiqueta_valornumerico"); ?></td>
+        <td><?php echo $parametro->c_valor_numerico?></td>
+    </tr>
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_parametro_etiqueta_valoralfabetico"); ?></td>
+        <td><?php echo $parametro->c_valor_alfa?></td>
+    </tr>
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_parametro_etiqueta_valormin"); ?></td>
+        <td><?php echo $parametro->c_valor_min?></td>
+    </tr>
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_parametro_etiqueta_valormax"); ?></td>
+        <td><?php echo $parametro->c_valor_max?></td>
+    </tr>
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_parametro_etiqueta_pais"); ?></td>
+        <td><?php echo $parametro->cfkn_pais?></td>
+    </tr>
+
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_parametro_etiqueta_activo"); ?></td>
+        <td><?php echo ($parametro->c_activo == 1 ? "Si" : "No");?></td>
+    </tr>
+</table>
+       <table width="100%">
+
+                    <tr><td>&nbsp;</td> </tr>
+                     <tr>
+                        <td>
+                           <input type="hidden" name="id" value="">
+                        </td>
+                     </tr>
+       </table>
+<?php echo anchor("parametro/", "<< ".$this->lang->line("volver"))?>

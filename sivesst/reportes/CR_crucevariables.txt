@@ -1,0 +1,115 @@
+DE AQUI SAQUE EL AGRUPAMIENTO BASICO DE 2 COLUMNAS
+http://deletesql.com/viewtopic.php?f=5&t=13 
+
+
+
+DROP PROCEDURE cruce_variable;
+
+CREATE PROCEDURE cruce_variable()
+BEGIN
+SELECT `cfkn_cedula`, `proyecto`, `c_nombre_clasificacion`, `c_nombre_causa`, `c_nombre_tipo_evento`, `c_nombre_incapacidad`, `c_nombre_condicion`, `c_nombre_desviacion`, `c_nombre_parte_lesionada`, `c_labor`, count( * ) AS cantidad, ROUND( count( * ) *100 / ( 
+SELECT count( * ) 
+FROM vw_reporte_accidente
+WHERE `cpk_accidente` IS NOT NULL ) , 2 ) AS porcentaje
+FROM vw_reporte_accidente
+WHERE `cpk_accidente` IS NOT NULL 
+GROUP BY `cfkn_cedula`, `id_proyecto`;
+END$$
+
+
+
+CONSULTA SQL EN CRYSTAL REPORT
+CRUCE DE 1 VARIABLES
+
+SELECT `proyecto`, count( * ) AS cantidad, ROUND( count( * ) *100 / ( 
+SELECT count( * ) 
+FROM vw_reporte_accidente
+WHERE `cpk_accidente` IS NOT NULL AND `c_fecha_accidente`>= '2012-01-01'  AND `c_fecha_accidente`<= '2012-07-31' ) , 2 ) AS porcentaje
+FROM vw_reporte_accidente
+WHERE `cpk_accidente` IS NOT NULL AND `c_fecha_accidente`>= '2012-01-01'  AND `c_fecha_accidente`<= '2012-07-31' 
+GROUP BY `proyecto`
+
+
+SELECT `cfkn_cedula`, `proyecto`, `c_nombre_clasificacion`, `c_nombre_causa`, `c_nombre_tipo_evento`, `c_nombre_incapacidad`, `c_nombre_condicion`, `c_nombre_desviacion`, `c_nombre_parte_lesionada`, `c_labor`, count( * ) AS cantidad, ROUND( count( * ) *100 / ( 
+SELECT count( * ) 
+FROM vw_reporte_accidente
+WHERE `cpk_accidente` IS NOT NULL AND `c_fecha_accidente`>= '{?paramfechaini}'  AND `c_fecha_accidente`<= '{?paramfechafin}' ) , 2 ) AS porcentaje
+FROM vw_reporte_accidente
+WHERE `cpk_accidente` IS NOT NULL AND `c_fecha_accidente`>= '{?paramfechaini}'  AND `c_fecha_accidente`<= '{?paramfechafin}' 
+GROUP BY {?paramgrupo1}
+
+
+select {?paramgrupo1}
+  case 'proyecto': {Command.proyecto}
+  case 'c_nombre_clasificacion': {Command.c_nombre_clasificacion}
+  case 'c_nombre_causa': {Command.c_nombre_causa}
+  case 'c_nombre_tipo_evento': {Command.c_nombre_tipo_evento}
+  case 'c_nombre_incapacidad': {Command.c_nombre_incapacidad}
+  case 'c_nombre_condicion': {Command.c_nombre_condicion}
+  case 'c_nombre_desviacion': {Command.c_nombre_desviacion}
+  case 'c_nombre_parte_lesionada': {Command.c_nombre_parte_lesionada}
+  case 'c_labor': {Command.c_labor}
+  default: ToText ({Command.cfkn_cedula},0)
+
+
+CONSULTA SQL EN CRYSTAL REPORT
+CRUCE DE 2 VARIABLES
+
+SELECT `cfkn_cedula`, `proyecto`, `c_nombre_clasificacion`, `c_nombre_causa`, `c_nombre_tipo_evento`, `c_nombre_incapacidad`, `c_nombre_condicion`, `c_nombre_desviacion`, `c_nombre_parte_lesionada`, `c_labor`, count( * ) AS cantidad, ROUND( count( * ) *100 / ( 
+SELECT count( * ) 
+FROM vw_reporte_accidente
+WHERE `cpk_accidente` IS NOT NULL AND `c_fecha_accidente`>= '2012-01-01'  AND `c_fecha_accidente`<= '2012-07-31' ) , 2 ) AS porcentaje
+FROM vw_reporte_accidente
+WHERE `cpk_accidente` IS NOT NULL AND `c_fecha_accidente`>= '2012-01-01'  AND `c_fecha_accidente`<= '2012-07-31' 
+GROUP BY {?paramgrupo1}, {?paramgrupo2}
+
+
+SELECT `cfkn_cedula`, `proyecto`, `c_nombre_clasificacion`, `c_nombre_causa`, `c_nombre_tipo_evento`, `c_nombre_incapacidad`, `c_nombre_condicion`, `c_nombre_desviacion`, `c_nombre_parte_lesionada`, `c_labor`, count( * ) AS cantidad, ROUND( count( * ) *100 / ( 
+SELECT count( * ) 
+FROM vw_reporte_accidente
+WHERE `cpk_accidente` IS NOT NULL AND `c_fecha_accidente`>= '{?paramfechaini}'  AND `c_fecha_accidente`<= '{?paramfechafin}' ) , 2 ) AS porcentaje
+FROM vw_reporte_accidente
+WHERE `cpk_accidente` IS NOT NULL AND `c_fecha_accidente`>= '{?paramfechaini}'  AND `c_fecha_accidente`<= '{?paramfechafin}' 
+GROUP BY {?paramgrupo1}, {?paramgrupo2}
+
+
+select {?paramgrupo1}
+  case 'proyecto': {Command.proyecto}
+  case 'c_nombre_clasificacion': {Command.c_nombre_clasificacion}
+  case 'c_nombre_causa': {Command.c_nombre_causa}
+  case 'c_nombre_tipo_evento': {Command.c_nombre_tipo_evento}
+  case 'c_nombre_incapacidad': {Command.c_nombre_incapacidad}
+  case 'c_nombre_condicion': {Command.c_nombre_condicion}
+  case 'c_nombre_desviacion': {Command.c_nombre_desviacion}
+  case 'c_nombre_parte_lesionada': {Command.c_nombre_parte_lesionada}
+  case 'c_labor': {Command.c_labor}
+  default: ToText ({Command.cfkn_cedula},0)
+
+
+select {?paramgrupo2}
+  case 'proyecto': {Command.proyecto}
+  case 'c_nombre_clasificacion': {Command.c_nombre_clasificacion}
+  case 'c_nombre_causa': {Command.c_nombre_causa}
+  case 'c_nombre_tipo_evento': {Command.c_nombre_tipo_evento}
+  case 'c_nombre_incapacidad': {Command.c_nombre_incapacidad}
+  case 'c_nombre_condicion': {Command.c_nombre_condicion}
+  case 'c_nombre_desviacion': {Command.c_nombre_desviacion}
+  case 'c_nombre_parte_lesionada': {Command.c_nombre_parte_lesionada}
+  case 'c_labor': {Command.c_labor}
+  default: ToText ({Command.cfkn_cedula},0)
+
+
+
+
+CONSULTAS SQL GENERALES PARA CRUCES DE VARIABLES AGRUPACION DE DATOS
+_____________________________
+
+
+SELECT ROUND((((SELECT COUNT(*) FROM tabla WHERE visitado="si" AND persona=main.persona)*100)/count(*)),2) AS efectividad, persona FROM tabla AS main GROUP BY persona;
+
+__________________
+
+
+SELECT `c_nombre_desviacion` , `c_nombre_parte_lesionada` , count( * ) AS cantidad
+FROM vw_reporte_accidente
+GROUP BY `c_nombre_desviacion` , `c_nombre_parte_lesionada` 

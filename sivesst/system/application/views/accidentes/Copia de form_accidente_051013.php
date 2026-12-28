@@ -1,0 +1,954 @@
+<script type="text/javascript">
+    
+   new YAHOO.Hack.FixIESelectWidth( 'codigo_acc' ); // siendo combojuegos el ID del combo
+   new YAHOO.Hack.FixIESelectWidth( 'localidad' ); // siendo combojuegos el ID del combo
+   new YAHOO.Hack.FixIESelectWidth( 'clasificacion' ); // siendo combojuegos el ID del combo
+   new YAHOO.Hack.FixIESelectWidth( 'causa' ); // siendo combojuegos el ID del combo
+   new YAHOO.Hack.FixIESelectWidth( 'tipo_evento' ); // siendo combojuegos el ID del combo
+   new YAHOO.Hack.FixIESelectWidth( 'incapacidad' ); // siendo combojuegos el ID del combo
+   new YAHOO.Hack.FixIESelectWidth( 'desviacion' ); // siendo combojuegos el ID del combo
+   new YAHOO.Hack.FixIESelectWidth( 'condicion' ); // siendo combojuegos el ID del combo
+   new YAHOO.Hack.FixIESelectWidth( 'agente' ); // siendo combojuegos el ID del combo
+            
+        
+   $(document).ready(function(){
+
+/* para tratar de crear los select multiples por si solos luego de que activa el formulario, 
+ * pero no funciona, porque no agarra el amselect
+ * 
+        $.post("<?php //echo site_url("accidente/consulta_testigos")?>",
+                {
+                    "e": $("#id").val(),
+                    "a": $("#accion").val()
+                },
+                function(data){
+                    $("#testigo").html(data);
+                },
+                "html"
+        );    
+
+        $.post("<?php //echo site_url("accidente/consulta_responsables")?>",
+                {
+                    "e": $("#id").val()
+                },
+                function(data){
+                    $("#por_responsables").html(data);
+                },
+                "html"
+        );  
+
+        $.post("<?php //echo site_url("accidente/consulta_comite_investigacion")?>",
+                {
+                    "e": $("#id").val()
+                },
+                function(data){
+                    $("#por_comite").html(data);
+                },
+                "html"
+        ); 
+        */
+            
+        /* activando todos los jquery de los campos fechas */
+   
+        $("#fechaAcc").datepicker({
+            dateFormat: "dd-mm-yy",
+            //altField: "#fechaAcc",
+            //altFormat: "yy-mm-dd",
+            duration: '',
+            beforeShow: function(){
+                var fecha=new Date();
+                $(this).datepicker("option","maxDate",fecha);
+            }
+            ,
+            monthNames: [
+            	"<?php echo $this->lang->line("mes_1");?>",
+            	"<?php echo $this->lang->line("mes_2");?>",
+            	"<?php echo $this->lang->line("mes_3");?>",
+            	"<?php echo $this->lang->line("mes_4");?>",
+            	"<?php echo $this->lang->line("mes_5");?>",
+            	"<?php echo $this->lang->line("mes_6");?>",
+            	"<?php echo $this->lang->line("mes_7");?>",
+            	"<?php echo $this->lang->line("mes_8");?>",
+            	"<?php echo $this->lang->line("mes_9");?>",
+            	"<?php echo $this->lang->line("mes_10");?>",
+            	"<?php echo $this->lang->line("mes_11");?>",
+            	"<?php echo $this->lang->line("mes_12");?>"
+            ],
+            dayNamesMin: [
+            	"<?php echo $this->lang->line("f_dia_1");?>",
+            	"<?php echo $this->lang->line("f_dia_2");?>",
+            	"<?php echo $this->lang->line("f_dia_3");?>",
+            	"<?php echo $this->lang->line("f_dia_4");?>",
+            	"<?php echo $this->lang->line("f_dia_5");?>",
+            	"<?php echo $this->lang->line("f_dia_6");?>",
+            	"<?php echo $this->lang->line("f_dia_7");?>"
+            ]
+        });
+
+        $("#fecha_ejecucion").datepicker({
+            dateFormat: "dd-mm-yy",
+            //altField: "#fecha_ejecucion",
+            //altFormat: "yy-mm-dd",
+            duration: '',
+            /*beforeShow: function(){
+                var fecha1=new Date();
+                $(this).datepicker("option","maxDate",fecha1);
+            }
+            ,*/
+            monthNames: [
+            	"<?php echo $this->lang->line("mes_1");?>",
+            	"<?php echo $this->lang->line("mes_2");?>",
+            	"<?php echo $this->lang->line("mes_3");?>",
+            	"<?php echo $this->lang->line("mes_4");?>",
+            	"<?php echo $this->lang->line("mes_5");?>",
+            	"<?php echo $this->lang->line("mes_6");?>",
+            	"<?php echo $this->lang->line("mes_7");?>",
+            	"<?php echo $this->lang->line("mes_8");?>",
+            	"<?php echo $this->lang->line("mes_9");?>",
+            	"<?php echo $this->lang->line("mes_10");?>",
+            	"<?php echo $this->lang->line("mes_11");?>",
+            	"<?php echo $this->lang->line("mes_12");?>"
+            ],
+            dayNamesMin: [
+            	"<?php echo $this->lang->line("f_dia_1");?>",
+            	"<?php echo $this->lang->line("f_dia_2");?>",
+            	"<?php echo $this->lang->line("f_dia_3");?>",
+            	"<?php echo $this->lang->line("f_dia_4");?>",
+            	"<?php echo $this->lang->line("f_dia_5");?>",
+            	"<?php echo $this->lang->line("f_dia_6");?>",
+            	"<?php echo $this->lang->line("f_dia_7");?>"
+            ]
+        });
+
+        $("#fecha_propuesta").datepicker({
+            dateFormat: "dd-mm-yy",
+            //altField: "#fecha_propuesta",
+            //altFormat: "yy-mm-dd",
+            duration: '',
+            /*beforeShow: function(){
+                var fecha2=new Date();
+                $(this).datepicker("option","maxDate",fecha2);
+            }
+            ,*/
+            monthNames: [
+            	"<?php echo $this->lang->line("mes_1");?>",
+            	"<?php echo $this->lang->line("mes_2");?>",
+            	"<?php echo $this->lang->line("mes_3");?>",
+            	"<?php echo $this->lang->line("mes_4");?>",
+            	"<?php echo $this->lang->line("mes_5");?>",
+            	"<?php echo $this->lang->line("mes_6");?>",
+            	"<?php echo $this->lang->line("mes_7");?>",
+            	"<?php echo $this->lang->line("mes_8");?>",
+            	"<?php echo $this->lang->line("mes_9");?>",
+            	"<?php echo $this->lang->line("mes_10");?>",
+            	"<?php echo $this->lang->line("mes_11");?>",
+            	"<?php echo $this->lang->line("mes_12");?>"
+            ],
+            dayNamesMin: [
+            	"<?php echo $this->lang->line("f_dia_1");?>",
+            	"<?php echo $this->lang->line("f_dia_2");?>",
+            	"<?php echo $this->lang->line("f_dia_3");?>",
+            	"<?php echo $this->lang->line("f_dia_4");?>",
+            	"<?php echo $this->lang->line("f_dia_5");?>",
+            	"<?php echo $this->lang->line("f_dia_6");?>",
+            	"<?php echo $this->lang->line("f_dia_7");?>"
+            ]
+        });
+
+       
+        if ($('input[name=nuevo_acc]:checked', '#formulario').val() == 1){
+                $('#mostrar_codigo').hide();                 
+        }else{
+                $('#mostrar_codigo').show();                 
+        }           
+        
+        $("#nuevo_acc").click(function(){
+                if ($(this).is(':checked')){
+                    $('#mostrar_codigo').hide();                 
+                }else{
+                    $('#mostrar_codigo').show();                 
+                } 
+        });  
+        
+
+
+        $("#codigo_acc").change(function(){
+            
+            var url=$("#mostrar_inf_evento").val()+"/"+$(this).val();
+            $('#formulario').attr("action", url);
+            $('#formulario').submit();
+        });    
+        
+                
+        
+        $("#A").css('color', '#DA6506');     
+        $("#tiempo_perdido").hide();
+        $("#costos_accidente").hide();       
+
+        /* activando el jquery del campo hora */
+        //$('#hora').timepickr({handle: '#trigger-test'});
+        $('#hora').timepicker();
+
+        /* activando y desactivando los campos del formulario de acuerdo a la accion: Agregar/Ver/Modificar */
+		
+        if($('#accion').val()=="Agregar"){
+            $('#ir_agregar_acc').show();        
+            $('#ir_modificar_lista').hide();        
+            activar_objetos_accidente();           
+        }
+        
+
+        if($('#accion').val()=="Modificar"){
+            document.formulario.action =$('#url').val();
+            $('#ir_agregar_acc').hide();        
+            $('#ir_modificar_lista').show();
+            activar_objetos_accidente();                      
+        }   
+
+        if($('#accion').val()=="Ver"){                     
+            $('#ir_agregar_acc').hide();        
+            $('#ir_modificar_lista').hide();        
+            inactivar_objetos_accidente();                                             
+        }
+                
+        $('#costo_total').attr('disabled', 'disabled');    
+        $('.costo').live('keyup',function(){
+            var suma = 0;
+            $('.costo').each(function(){
+                        suma += Number($(this).val());
+            });          
+          $('#costo_total').val(parseFloat(suma).toFixed(2));
+        });          
+
+   });
+
+
+    function inactivar_objetos_accidente(){  
+        
+          $("#fechaAcc").datepicker('disable');
+          $("#fecha_ejecucion").datepicker('disable');
+          $("#fecha_propuesta").datepicker('disable');
+          $('#observacion').attr('disabled','disabled');
+          $('#accion_correctiva').attr('disabled','disabled');
+          $('#descripcion').attr('disabled','disabled');
+          $('#causa_raiz').attr('disabled','disabled');
+          $('#causa_inmediata').attr('disabled','disabled');
+          $('#hora').attr('disabled','disabled');
+          $('#labor_acc').attr('disabled','disabled');
+          
+          $('#nuevo_acc').attr('disabled','disabled');        
+          document.getElementById('codigo_acc').disabled = true;
+          
+          document.getElementById('localidad').disabled = true;
+          document.getElementById('desviacion').disabled = true;
+          document.getElementById('tipo_evento').disabled = true;
+          document.getElementById('clasificacion').disabled = true;
+          document.getElementById('condicion').disabled = true;
+          document.getElementById('causa').disabled = true;              
+          document.getElementById('agente').disabled = true;
+          //para inactivar tiempo perdido
+          $('#dias_perdidos').attr('disabled', 'disabled');
+          $('#dias_cargados').attr('disabled', 'disabled');
+          //para inactivar costos
+          $('#directos').attr('disabled', 'disabled');
+          $('#indirectos').attr('disabled', 'disabled');
+          $('#costos_gastos_medicos').attr('disabled', 'disabled');
+          $('#ambiente').attr('disabled', 'disabled');
+          $('#maquinaria').attr('disabled', 'disabled');
+          var suma = 0;
+          $('.costo').each(function(){
+                        suma += Number($(this).val());
+          });          
+          $('#costo_total').val(parseFloat(suma).toFixed(2));
+    }      
+     
+    function activar_objetos_accidente(){        
+        
+/*            
+            // con este se activan todos por igual
+            $("select[multiple]").asmSelect({
+                addItemTarget: 'bottom',
+                removeLabel: 'eliminar', // Text used in the "remove" link
+                animate: false,
+                highlight: false,
+                sortable: true
+            });  
+*/            
+
+            //por nombre se activan uno por uno
+            $('#comite').asmSelect({
+                addItemTarget: 'bottom',
+                removeLabel: 'eliminar', // Text used in the "remove" link
+                animate: false,
+                highlight: false,
+                sortable: true
+            });  
+            
+            $('#responsable').asmSelect({
+                addItemTarget: 'bottom',
+                removeLabel: 'eliminar', // Text used in the "remove" link
+                animate: false,
+                highlight: false,
+                sortable: true
+            });  
+            
+            $('#testigo').asmSelect({
+                addItemTarget: 'bottom',
+                removeLabel: 'eliminar', // Text used in the "remove" link
+                animate: false,
+                highlight: false,
+                sortable: true
+            });  
+
+          if($('#accion').val()=="Agregar"){  
+            $('#nuevo_acc').attr('disabled','');          
+            document.getElementById('codigo_acc').disabled = false;
+            document.getElementById('localidad').disabled = false;
+          }
+          if($('#accion').val()=="Modificar"){  
+            $('#nuevo_acc').attr('disabled','disabled');        
+            document.getElementById('codigo_acc').disabled = true;
+            document.getElementById('localidad').disabled = true;
+            //document.getElementById('trab_inv').disabled = true;
+          }
+          
+          $("#fechaAcc").datepicker('enable');
+          $("#fecha_ejecucion").datepicker('enable');
+          $("#fecha_propuesta").datepicker('enable');
+          $('#observacion').disabled = false;
+          $('#accion_correctiva').disabled = false;
+          $('#descripcion').disabled = false;;
+          $('#causa_raiz').disabled = false;
+          $('#causa_inmediata').disabled = false;
+          $('#hora').disabled = false;
+          $('#labor_acc').disabled = false;
+         
+          
+          document.getElementById('desviacion').disabled = false;
+          document.getElementById('tipo_evento').disabled = false;
+          document.getElementById('clasificacion').disabled = false;
+          document.getElementById('condicion').disabled = false;
+          document.getElementById('causa').disabled = false;
+          document.getElementById('agente').disabled = false;
+              
+          /*para inactivar tiempo perdido*/
+          $('#dias_perdidos').disabled = false;
+          $('#dias_cargados').disabled = false;
+          /*para inactivar costos*/
+          $('#directos').disabled = false;
+          $('#indirectos').disabled = false;
+          $('#costos_gastos_medicos').disabled = false;
+          $('#ambiente').disabled = false;
+          $('#maquinaria').disabled = false;
+          var suma = 0;
+          $('.costo').each(function(){
+                        suma += Number($(this).val());
+          });          
+          $('#costo_total').val(parseFloat(suma).toFixed(2));                                 
+    } 
+     
+    function ir_agregar(){        
+            var url=$("#url").val();
+            $('#formulario').attr("action", url);
+            $('#formulario').submit();
+    }       
+    
+    
+    function accidente(){
+            $("#accidente").show();
+            $("#tiempo_perdido").hide();
+            $("#costos_accidente").hide();
+            $("#A").css('color', '#DA6506');     
+            $("#T").css('color', '#4F6228');     
+            $("#C").css('color', '#4F6228');     
+    }   
+
+    function tiempo(){
+            $("#accidente").hide();
+            $("#tiempo_perdido").show();
+            $("#costos_accidente").hide();
+            $("#A").css('color', '#4F6228');     
+            $("#T").css('color', '#DA6506');     
+            $("#C").css('color', '#4F6228');     
+    }          
+
+    function costo(){
+            $("#accidente").hide();
+            $("#tiempo_perdido").hide();
+            $("#costos_accidente").show();
+            $("#A").css('color', '#4F6228');     
+            $("#T").css('color', '#4F6228');     
+            $("#C").css('color', '#DA6506');               
+    }          
+
+    
+    
+</script>
+
+<br>
+<div style="width: 100%; text-align: right">
+<a id="A" href="javascript: void(0)" onClick="accidente()">Accidente</a>
+&nbsp;/&nbsp;
+<a id="T" href="javascript: void(0)" onClick="tiempo()">Tiempo Perdido</a>
+&nbsp;/&nbsp;
+<a id="C" href="javascript: void(0)" onClick="costo()">Costos del Accidente</a>
+</div>
+<br>
+        <!--<br>
+        <h1><?php //echo $titulo_busqueda?></h1>        -->
+        <?php //echo validation_errors();?>
+        <?php $opciones = array(
+                'opcion0' => 'Seleccione',
+                'opcion1' => 'Opciones Lista 1',
+                'opcion2' => 'Opciones Lista 2',
+                'opcion3' => 'Opciones Lista 3',
+                'opcion4' => 'Opciones Lista 4',
+                );
+        ?>
+        <h5><b><?php echo $this->lang->line('campos_obligatorios'); ?></b></h5>
+        
+        <?php //echo form_open("accidente/registro_accidente",array('class' => 'der'))?>
+        <?php //echo form_open('',array("id"=>"formulario","name"=>"formulario","class"=>"der"))?>
+        <form style="width: 99%; padding: 2px" action="" method="post" id="formulario" name="formulario" class="der">             
+            
+<div id="accidente">
+<h3><?php //echo "Registro de Accidentes"?></h3>   
+<br> 
+        <table border="0">
+            <?php if ($accion == "Agregar") { ?>
+                <tr>
+                    <td><b><?php echo "NUEVO ACC."; ?></b></td>
+                    <td><input type="checkbox" name="nuevo_acc" id="nuevo_acc" value="<?php echo $nuevo_acc; ?>" <?php echo ($nuevo_acc == 1 ? "checked" : ""); ?> <?php echo set_checkbox('nuevo_acc', '1'); ?> ><?php echo form_error('nuevo_acc'); ?></td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>                    
+                    <td>&nbsp;</td>                    
+                </tr>
+            <?php } ?>
+                <tr id="mostrar_codigo">
+                    <td><label><?php echo "Codigo Acc.";?></label></td>
+                    <td>
+                        <?php 
+                           /*$loc=Doctrine_Query::create()
+                                    ->from("TLocalidad l")
+                                    ->where("l.cpk_localidad=?",$select_localidad)
+                                    ->addWhere("l.c_activo=?",1)
+                                    ->execute()->getFirst();  
+                           $nombre_localidad = $loc->c_nombre;*/
+                        ?>
+                        <span class="select-box">       
+                        <select name="codigo_acc" id="codigo_acc">
+                               <option selected="selected" value=""><?php echo $this->lang->line('seleccionar');  ?></option>
+                                <?php foreach($codigo_acc as $resultado):
+                                    if ($select_acc == $resultado->cpk_accidente){
+                                ?>
+                                    <option value="<?php echo $resultado->cpk_accidente?>" selected><?php echo $resultado->TLocalidad->c_nombre."-".$resultado->cpk_accidente;?></option>
+                                <?php }else{ ?>
+                                    <option value="<?php echo $resultado->cpk_accidente?>" <?php echo set_select("codigo_acc",$resultado->cpk_accidente,$resultado->cpk_accidente==$codigo_acc)?>><?php echo $resultado->TLocalidad->c_nombre."-".$resultado->cpk_accidente?></option>
+                                <?php } endforeach;?>
+                        </select><?php echo form_error('codigo_acc'); ?>                                                                                                                        
+                        </span>
+                    </td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>                    
+                </tr>   
+                <tr>
+                    <td><label><?php echo "Proyecto";?></label></td>
+                    <td>
+                        <span class="select-box">                        
+                        <select name="localidad" id="localidad" >
+                               <option selected="selected" value=""><?php echo $this->lang->line('seleccionar'); ?></option>
+                                <?php foreach($localidad as $resultado):
+                                    if ($select_localidad == $resultado->cpk_localidad){
+                                ?>
+                                    <option value="<?php echo $resultado->cpk_localidad?>" selected><?php echo $resultado->c_nombre?></option>
+                                <?php }else{ ?>
+                                    <option value="<?php echo $resultado->cpk_localidad?>" <?php echo set_select("localidad",$resultado->cpk_localidad,$resultado->cpk_localidad==$localidad)?>><?php echo $resultado->c_nombre?></option>
+                                <?php } endforeach;?>
+                        </select>                                                                                                                       
+                        </span>
+						<?php echo form_error('localidad'); ?> 
+                    </td>
+                    <td>&nbsp;</td>
+                    <td><label><?php echo "Tipo Labor Accidente" ?></label></td>
+                    <td><input type="radio" id="labor_acc" name="labor_acc" value="H" class="labor_acc" <?php echo ($labor_acc == "H" ? "checked" : ""); ?>><?php echo "Habitual"; ?></td> 
+                    <td><input type="radio" id="labor_acc" name="labor_acc" value="NH" class="labor_acc" <?php echo ($labor_acc == "NH" ? "checked" : ""); ?>><?php echo "No Habitual"; ?></td> 
+                    <td>&nbsp;</td>                    
+                </tr>
+                <tr>
+                    <td><label><?php echo "Fecha del Acc.";?></label></td>
+                    <td>
+                    <?php //if ($accion != "Modificar"){ ?>    
+                        <input type="text" name="fechaAcc" id="fechaAcc" readonly="readonly" value="<?php echo set_value("fechaAcc",$fechaAcc)?>">
+                    <?php //}else{ ?>    
+                        <!--<input type="text" name="fecha" id="fecha" readonly="readonly" value="<?php //echo set_value("fecha",$fecha)?>"> -->
+                    <?php //} ?>    
+                    <?php echo form_error('fechaAcc'); ?>
+                      <!--<input type="hidden" id="fechaAcc" name="fechaAcc" value="<?php //echo set_value("fechaAcc",$fechaAcc)?>"> -->
+                    </td>
+                    <td>*</td>
+                    <td>&nbsp;</td>
+                    <td><input type="radio" id="labor_acc" name="labor_acc" value="I" class="labor_acc" <?php echo ($labor_acc == "I" ? "checked" : ""); ?>><?php echo "Itinere"; ?></td> 
+                    <td><input type="radio" id="labor_acc" name="labor_acc" value="C" class="labor_acc" <?php echo ($labor_acc == "C" ? "checked" : ""); ?>><?php echo "Comun"; ?></td> 
+                    <td>&nbsp;</td>                    
+                </tr>                
+                <tr>
+                    <td><label><?php echo "Hora del Acc.";?></label></td>
+                    <td>
+                        <!--
+                    <input type="text" name="hora" id="hora" value="<?php //echo set_value("hora")?>">
+                    <input type="hidden" id="horaAcc" name="horaAcc" value="<?php //echo set_value("horaAcc")?>">  -->
+                        
+                    <input id="hora" name="hora" type="text" value="<?php echo set_value("hora",$hora)?>" style="width:175px">
+                    <?php //echo img(array("src"=>'imagenes/admin/clock.png',"id"=>"trigger-test","alt"=>"Time","border"=>'0',"style"=>"position:absolute;margin:4px 0 0 0px;"))?>
+                    <?php echo form_error('hora'); ?>  
+					
+                    <!--<img src="imagenes/admin/img_adm_buscar.gif" alt="Time" border="0" style="position:absolute;margin:4px 0 0 6px;" id="trigger-test" />-->
+                    
+<!--                    <input type="text" id="hora_acc" readonly>
+                    <input type="hidden" id="hora" name="hora" value="<?php //echo set_value("hora",$hora)?>"></td> -->
+                    <td>*</td>
+                    <td colspan="3">
+                    <?php echo form_error('labor'); ?>
+                    </td>
+                    <td>&nbsp;</td>                    
+                </tr>    
+                <tr>
+                    <td><label><?php echo "Clasificacion del Acc.";?></label></td>
+                    <td>
+                        <span class="select-box">
+                        <select name="clasificacion" id="clasificacion">
+                               <option selected="selected" value=""><?php echo $this->lang->line('seleccionar'); ?></option>
+                                <?php foreach($clasificacion as $resultado):
+                                    if ($select_clasificacion == $resultado->cpk_clasificacion){
+                                ?>
+                                    <option value="<?php echo $resultado->cpk_clasificacion?>" selected><?php echo $resultado->c_nombre_clasificacion?></option>
+                                <?php }else{ ?>
+                                    <option value="<?php echo $resultado->cpk_clasificacion?>" <?php echo set_select("clasificacion",$resultado->cpk_clasificacion,$resultado->cpk_clasificacion==$clasificacion)?>><?php echo $resultado->c_nombre_clasificacion?></option>
+                                <?php } endforeach;?>
+                        </select>                           
+                        </span>
+						<?php echo form_error('clasificacion'); ?>
+                    </td>
+                    <td>*</td>
+                    <td><label><?php echo "Desviacion de Seguridad";?></label></td>
+                    <td colspan="2">
+                        <span class="select-box">
+                        <select name="desviacion" id="desviacion">
+                               <option selected="selected" value=""><?php echo $this->lang->line('seleccionar'); ?></option>
+                                <?php foreach($desviacion as $resultado):
+                                    if ($select_desviacion == $resultado->cpk_desviacion){
+                                ?>
+                                    <option value="<?php echo $resultado->cpk_desviacion?>" selected><?php echo $resultado->c_nombre_desviacion?></option>
+                                <?php }else{ ?>
+                                    <option value="<?php echo $resultado->cpk_desviacion?>" <?php echo set_select("desviacion",$resultado->cpk_desviacion,$resultado->cpk_desviacion==$desviacion)?>><?php echo $resultado->c_nombre_desviacion?></option>
+                                <?php } endforeach;?>
+                        </select>                                                                         
+                        </span>
+						<?php echo form_error('desviacion'); ?>
+                    </td>
+                    <td>*</td>
+                </tr>
+                <tr>
+                    <td><label><?php echo "Tipo de Acc.";?></label></td>
+                    <td>
+                        <span class="select-box">                        
+                        <select name="tipo_evento" id="tipo_evento">
+                               <option selected="selected" value=""><?php echo $this->lang->line('seleccionar'); ?></option>
+                                <?php foreach($tipo_evento as $resultado):
+                                    if ($select_tipo_evento == $resultado->cpk_tipo_evento){
+                                ?>
+                                    <option value="<?php echo $resultado->cpk_tipo_evento?>" selected><?php echo $resultado->c_nombre_tipo_evento?></option>
+                                <?php }else{ ?>
+                                    <option value="<?php echo $resultado->cpk_tipo_evento?>" <?php echo set_select("tipo_evento",$resultado->cpk_tipo_evento,$resultado->cpk_tipo_evento==$tipo_evento)?>><?php echo $resultado->c_nombre_tipo_evento?></option>
+                                <?php } endforeach;?>
+                        </select>                                                                           
+                        </span>
+						<?php echo form_error('tipo_evento'); ?> 
+                    </td>
+                    <td>*</td>
+                    <td><label><?php echo "Condicion Insegura";?></label></td>
+                    <td colspan="2">
+                        <span class="select-box">                        
+                        <select name="condicion" id="condicion">
+                               <option selected="selected" value=""><?php echo $this->lang->line('seleccionar'); ?></option>
+                               <?php if ($select_condicion == "0"){ ?>
+                                    <option selected="selected" value="0" <?php echo set_select("condicion","0",$condicion=="0")?>><?php echo $this->lang->line('no_aplica'); ?></option>
+                                <?php }else{ ?>
+                                    <option value="0" <?php echo set_select("condicion","0",$condicion=="0")?>><?php echo $this->lang->line('no_aplica'); ?></option>                                    
+                                <?php } ?>
+                                <?php foreach($condicion as $resultado):
+                                    if ($select_condicion == $resultado->cpk_condicion){
+                                ?>
+                                    <option value="<?php echo $resultado->cpk_condicion?>" selected><?php echo $resultado->c_nombre_condicion?></option>
+                                <?php }else{ ?>
+                                    <option value="<?php echo $resultado->cpk_condicion?>" <?php echo set_select("condicion",$resultado->cpk_condicion,$resultado->cpk_condicion==$condicion)?>><?php echo $resultado->c_nombre_condicion?></option>
+                                <?php } endforeach;?>
+                        </select>                                                                                                 
+                        </span>
+						<?php echo form_error('condicion'); ?>
+                    </td>
+                    <td>*</td>
+                </tr>                
+                <tr>
+                    <td><label><?php echo "Causas del Acc.";?></label></td>
+                    <td>
+                        <span class="select-box">
+                        <select name="causa" id="causa">
+                               <option selected="selected" value=""><?php echo $this->lang->line('seleccionar'); ?></option>
+                                <?php foreach($causa as $resultado):
+                                    if ($select_causa == $resultado->cpk_causa){
+                                ?>
+                                    <option value="<?php echo $resultado->cpk_causa?>" selected><?php echo $resultado->c_nombre_causa?></option>
+                                <?php }else{ ?>
+                                    <option value="<?php echo $resultado->cpk_causa?>" <?php echo set_select("causa",$resultado->cpk_causa,$resultado->cpk_causa==$causa)?>><?php echo $resultado->c_nombre_causa?></option>
+                                <?php } endforeach;?>
+                        </select>                                                                          
+                        </span>
+						<?php echo form_error('causa'); ?>
+                    </td>
+                    <td>*</td>
+                    <td><label><?php echo "Agente Causal";?></label></td>
+                    <td colspan="2">
+                        <span class="select-box">                          
+                        <select name="agente" id="agente">
+                               <option selected="selected" value=""><?php echo $this->lang->line('seleccionar'); ?></option>
+                                <?php foreach($agente as $resultado):
+                                    if ($select_agente == $resultado->cpk_agente){
+                                ?>
+                                    <option value="<?php echo $resultado->cpk_agente?>" selected><?php echo $resultado->c_nombre_agente?></option>
+                                <?php }else{ ?>
+                                    <option value="<?php echo $resultado->cpk_agente?>" <?php echo set_select("agente",$resultado->cpk_agente,$resultado->cpk_agente==$agente)?>><?php echo $resultado->c_nombre_agente?></option>
+                                <?php } endforeach;?>
+                        </select>    
+                        </span> 
+							<?php echo form_error('agente'); ?>						
+                    </td>
+                    <td>*</td>
+                </tr>
+                <tr>
+                    <td><label><?php echo "Causa Raiz";?></label></td>
+                    <td><input type="text" id="causa_raiz" name="causa_raiz" value="<?php echo set_value("causa_raiz",$causa_raiz)?>"> <?php echo form_error('causa_raiz'); ?></td>
+                    <td>&nbsp;</td>
+                    <td><label><?php echo "Causa Inmediata";?></label></td>
+                    <td colspan="2"><input type="text"  id="causa_inmediata" name="causa_inmediata" value="<?php echo set_value("causa_inmediata",$causa_inmediata)?>"><?php echo form_error('causa_inmediata'); ?></td>
+                    <td>&nbsp;</td>
+                </tr>
+                <tr>
+                    <td><label><?php echo "Descripcion del Acc.";?></label></td>
+                    <td colspan="5"><textarea style="width: 510px" name="descripcion" id="descripcion"><?php echo set_value('descripcion',$descripcion); ?></textarea> <?php echo form_error('descripcion'); ?></td>
+                    <td>*</td>
+                </tr>
+                <tr>
+                    <td><label><?php echo "Observacion";?></label></td>
+                    <td colspan="5"><textarea style="width: 510px" name="observacion" id="observacion"><?php echo set_value('observacion',$observacion); ?></textarea> <?php echo form_error('observacion'); ?></td>
+                    <td>&nbsp;</td>
+                </tr>
+<!--                                
+                <tr>
+                    <td><label><?php echo "Testigos del Acc.";?></label></td>
+                   <td id="por_testigos" colspan="2">
+                        <?php //echo form_dropdown();?>
+                        <select id="testigo" multiple="multiple" name="testigo[]" title="Seleccione Testigos:"></select>                        
+                    </td>
+                    <td>*</td>
+                    <td colspan="3">&nbsp;</td>                    
+                </tr> 
+-->
+                <tr>
+                    <td><label><?php echo "Testigos del Acc.";?></label></td>
+                    
+                    <td>
+                        <span class="select-box">      
+                            
+                        <select id="testigo" multiple="multiple" name="testigo[]" title="Seleccione Testigos:">                                        
+                            <?php foreach($testigo as $resultado): ?>
+                                <?php $selected = false; ?>                          
+                                <?php foreach($testigo_seleccionado as $resultado1): ?>
+                                    <?php if ($resultado1->cfkn_cedula == $resultado->cpk_cedula){ ?>
+                                        <option value="<?php echo $resultado1->cfkn_cedula?>" selected><?php echo $resultado1->TAntecedenteLaborale->TTrabajador->c_apellido." ".$resultado1->TAntecedenteLaborale->TTrabajador->c_nombre;?></option>
+                                        <?php $selected = true; ?>
+                                    <?php } ?>
+                                 <?php endforeach;?>                                    
+                                <?php if (!$selected && $accion != "Ver"){ ?>
+                                    <option value="<?php echo $resultado->cpk_cedula?>" <?php echo set_select("testigo",$resultado->cpk_cedula,$resultado->cpk_cedula==$testigo)?>><?php echo $resultado->c_apellido." ".$resultado->c_nombre;?></option>                                                                            
+                                <?php } ?>
+                             <?php endforeach;?>                                       
+                             <!--se vuelve a recorrer el listado de testigos seleccionado en caso de trabajadores asociados al accidente pero que ya no laboran para la empresa -->
+                             <?php foreach($testigo_seleccionado as $resultado1): ?>
+                                <?php if ($resultado1->TAntecedenteLaborale->TTrabajador->c_estado == "R"){ ?>
+                                    <option value="<?php echo $resultado1->cfkn_cedula?>" selected><?php echo $resultado1->TAntecedenteLaborale->TTrabajador->c_apellido." ".$resultado1->TAntecedenteLaborale->TTrabajador->c_nombre;?></option>
+                                <?php } ?>
+                             <?php endforeach;?>                                    
+                        </select>  
+
+                        </span>
+			<?php echo form_error('testigo'); ?>
+                    </td>
+                    <td>*</td>
+                    <td colspan="3">&nbsp;</td>
+                </tr>    
+        </table>            
+
+        <br>
+        <table border="0">
+                <tr>
+                    <td colspan="6" style="font-weight: bold"><?php echo "ACCIONES CORRECTIVAS:";?></td>
+                </tr>
+                <tr>
+                    <td colspan="6">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td><label><?php echo "Acciones Correctivas";?></label></td>
+                    <td colspan="4"><textarea style="width: 510px" name="accion_correctiva" id="accion_correctiva"><?php echo set_value('accion_correctiva',$accion_correctiva); ?></textarea><?php echo form_error('accion_correctiva'); ?></td>
+                    <td>*</td>
+                </tr>
+                <tr>
+                    <td colspan="6">&nbsp;</td>
+                </tr>                
+                <tr>
+                    <td><label><?php echo "Fecha Propuesta";?></label></td>
+                    <td><input type="text" name="fecha_propuesta" id="fecha_propuesta" readonly value="<?php echo set_value("fecha_propuesta",$fecha_propuesta)?>"><?php echo form_error('fecha_propuesta'); ?></td>
+                    <td>*</td>
+                    <td><label><?php echo "Fecha de Ejecucion";?></label></td>
+                    <td><input type="text" name="fecha_ejecucion" id="fecha_ejecucion" readonly value="<?php echo set_value("fecha_ejecucion",$fecha_ejecucion)?>"><?php echo form_error('fecha_ejecucion'); ?></td>
+                    <td>*</td>
+                </tr>
+                <tr>
+                    <td colspan="6">&nbsp;</td>
+                </tr> 
+<!--
+                <tr>
+                    <td><label><?php //echo "Responsables";?></label></td>
+                    <td id="por_responsables">
+                        <?php //echo form_multiselect();?>  
+                    </td>
+                    <td>*</td>
+                    <td><label><?php //echo "Comite de Investigacion";?></label></td>
+                    <td id="por_comite">
+                        <?php //echo form_multiselect();?>  
+                    </td>
+                    <td>*</td>
+                </tr> 
+-->              
+                <tr>
+                    <td><label><?php echo "Responsables";?></label></td>
+                    <td>
+                        <select id="responsable" multiple="multiple" name="responsable[]" title="Seleccione Responsables:">
+                            <?php foreach($responsable as $resultado): ?>
+                                <?php $selected = false; ?>
+                                <?php foreach($responsable_seleccionado as $resultado1): ?>
+                                    <?php if ($resultado1->cfkn_cedula == $resultado->cpk_cedula){ ?>
+                                        <option value="<?php echo $resultado1->cfkn_cedula?>" selected><?php echo $resultado1->TAntecedenteLaborale->TTrabajador->c_apellido." ".$resultado1->TAntecedenteLaborale->TTrabajador->c_nombre;?></option>
+                                        <?php $selected = true; ?>
+                                    <?php } ?>
+                                 <?php endforeach;?>                                    
+                                <?php if (!$selected && $accion != "Ver"){ ?>
+                                    <option value="<?php echo $resultado->cpk_cedula?>" <?php echo set_select("responsable",$resultado->cpk_cedula,$resultado->cpk_cedula==$responsable)?>><?php echo $resultado->c_apellido." ".$resultado->c_nombre;?></option>                                                                            
+                                <?php } ?>
+                             <?php endforeach;?>                                    
+                             <!--se vuelve a recorrer el listado de responsables seleccionado en caso de trabajadores asociados al accidente pero que ya no laboran para la empresa -->
+                             <?php foreach($responsable_seleccionado as $resultado1): ?>
+                                <?php if ($resultado1->TAntecedenteLaborale->TTrabajador->c_estado == "R"){ ?>
+                                    <option value="<?php echo $resultado1->cfkn_cedula?>" selected><?php echo $resultado1->TAntecedenteLaborale->TTrabajador->c_apellido." ".$resultado1->TAntecedenteLaborale->TTrabajador->c_nombre;?></option>
+                                <?php } ?>
+                             <?php endforeach;?>                                    
+                                    
+<!--                          
+                            <?php /*foreach($responsable as $resultado):
+                                        if ($accion == "Agregar") {
+                                             if ($select_responsable == $resultado->cpk_cedula){
+                                        ?>
+                                            <option value="<?php echo $resultado->cpk_cedula?>" selected><?php echo $resultado->c_nombre." ".$resultado->c_apellido;?></option>
+                                        <?php }else{ ?>
+                                            <option value="<?php echo $resultado->cpk_cedula?>"><?php echo $resultado->c_nombre." ".$resultado->c_apellido;?></option>
+                                        <?php }}
+                                        if ($accion != "Agregar") {
+                                             //if ($select_testigo == $resultado->cpk_cedula){
+                                        ?>
+                                            <option value="<?php echo $resultado->cfkn_cedula?>" selected><?php echo $resultado->TTrabajador->c_nombre." ".$resultado->TTrabajador->c_apellido;?></option>
+                                        <?php }?>
+                             <?php endforeach;*/?>
+-->
+                        </select> <?php echo form_error('responsable'); ?>
+                    </td>                    
+                    <td>*</td>
+                    <td><label><?php echo "Comite de Investigacion";?></label></td>
+                    <td>
+                        <select id="comite" multiple="multiple" name="comite[]" title="Seleccione Comite:">
+                            <?php foreach($comite as $resultado): ?>
+                                <?php $selected = false; ?>                          
+                                <?php foreach($comite_seleccionado as $resultado1): ?>
+                                    <?php if ($resultado1->cfkn_cedula == $resultado->cpk_cedula){ ?>
+                                            <option value="<?php echo $resultado1->cfkn_cedula?>" selected><?php echo $resultado1->TAntecedenteLaborale->TTrabajador->c_apellido." ".$resultado1->TAntecedenteLaborale->TTrabajador->c_nombre;?></option>
+                                    <?php $selected = true; } ?>                                            
+                                 <?php endforeach;?>                                    
+                                <?php if (!$selected && $accion != "Ver"){ ?>
+                                    <option value="<?php echo $resultado->cpk_cedula?>" <?php echo set_select("comite",$resultado->cpk_cedula,$resultado->cpk_cedula==$comite)?>><?php echo $resultado->c_apellido." ".$resultado->c_nombre;?></option>                                                                            
+                                <?php } ?>
+                             <?php endforeach;?>  
+                             <!--se vuelve a recorrer el listado de comite seleccionado en caso de trabajadores asociados al accidente pero que ya no laboran para la empresa -->
+                             <?php foreach($comite_seleccionado as $resultado1): ?>
+                                <?php if ($resultado1->TAntecedenteLaborale->TTrabajador->c_estado == "R"){ ?>
+                                    <option value="<?php echo $resultado1->cfkn_cedula?>" selected><?php echo $resultado1->TAntecedenteLaborale->TTrabajador->c_apellido." ".$resultado1->TAntecedenteLaborale->TTrabajador->c_nombre;?></option>
+                                <?php } ?>                                            
+                             <?php endforeach;?>                                    
+                        </select> <?php echo form_error('comite'); ?>
+                    </td>                    
+                    <td>*</td>
+                </tr> 
+                
+            </table>  
+        
+        <br>     
+            <table border="0">
+                    <tr>
+                        <td colspan="7" style="font-weight: bold"><?php echo "TRABAJADORES INVOLUCRADOS";?></td>
+                    </tr>                
+                    <tr>
+                        <td colspan="7">&nbsp;</td>
+                    </tr>   
+                    <tr>
+                        <td><label><?php echo "Trabajadores";?></label></td>
+                        <td colspan="5">
+                            <select id="trab_inv" multiple="multiple" name="trab_inv[]" title="Seleccione Trabajador:" style="width: 515px">
+                                <?php foreach($trab_inv as $resultado): ?>
+                                    <?php $selected = false; ?>                          
+                                    <?php foreach($trab_inv_seleccionado as $resultado1): ?>
+                                        <?php if ($resultado1->cfkn_cedula == $resultado->cpk_cedula){ ?>
+                                                <option value="<?php echo $resultado1->cfkn_cedula?>" selected><?php echo $resultado1->TAntecedenteLaborale->TTrabajador->c_apellido." ".$resultado1->TAntecedenteLaborale->TTrabajador->c_nombre;?></option>
+                                        <?php $selected = true; } ?>                                            
+                                    <?php endforeach;?>                                    
+                                    <!-- comentado -> solo se muestran los trabajadores involucrados en el accidente 
+                                    <?php //if (!$selected && $accion != "Ver"){ ?>
+                                        <option value="<?php //echo $resultado->cpk_cedula?>" <?php //echo set_select("comite",$resultado->cpk_cedula,$resultado->cpk_cedula==$comite)?>><?php //echo $resultado->c_apellido." ".$resultado->c_nombre;?></option>                                                                            
+                                    <?php //} ?> -->
+                                <?php endforeach;?>                                    
+                                <?php foreach($trab_inv_seleccionado as $resultado1): ?>
+                                    <?php if ($resultado1->TAntecedenteLaborale->TTrabajador->c_estado == 'R'){ ?>
+                                        <option value="<?php echo $resultado1->cfkn_cedula?>" selected><?php echo $resultado1->TAntecedenteLaborale->TTrabajador->c_apellido." ".$resultado1->TAntecedenteLaborale->TTrabajador->c_nombre;?></option>
+                                    <?php } ?>                                            
+                                <?php endforeach;?>                                    
+                            </select> <?php echo form_error('comite'); ?>
+                        </td>                    
+                        <td>&nbsp;</td>                        
+                    </tr>
+            </table>    
+</div>
+            
+            
+<div id="tiempo_perdido">
+<h3><?php //echo "Tiempo Perdido"?></h3>
+        <table style="border:0px">
+                <tr>
+                    <td><label style="width: 120px"><?php echo "Dias Perdidos";?></label></td>
+                    <td><input type="text" id="dias_perdidos" name="dias_perdidos" value="<?php echo set_value("dias_perdidos",$dias_perdidos)?>"><?php echo form_error('dias_perdidos'); ?></td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+                <tr>
+                    <td><label style="width: 120px"><?php echo "Dias Cargados";?></label></td>
+                    <td><input type="text" id="dias_cargados" name="dias_cargados" value="<?php echo set_value("dias_cargados",$dias_cargados)?>"><?php echo form_error('dias_cargados'); ?></td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+        </table>
+</div>
+            
+       
+
+<div id="costos_accidente">
+<h3><?php //echo "Costos x Accidente"?></h3>                
+        <table style="border:0px">
+                <tr>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>Nota: Los costos solo puede contener numeros y dos decimales, separados de un punto (0000.00) .</td>
+                </tr>
+        </table>
+        <table style="border:0px">
+                <tr>
+                    <td><label style="width: 120px"><?php echo "Directos x Ausencia";?></label></td>
+                    <td><input type="text" id="directos" name="directos" class="costo" value="<?php echo set_value("directos",$directos)?>"><?php echo form_error('directos'); ?></td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+                <tr>
+                    <td><label style="width: 120px"><?php echo "Indirectos x Ausencia";?></label></td>
+                    <td><input type="text" id="indirectos" name="indirectos" class="costo" value="<?php echo set_value("indirectos",$indirectos)?>"><?php echo form_error('indirectos'); ?></td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+                <tr>
+                    <td><label style="width: 120px"><?php echo "Gastos Medicos";?></label></td>
+                    <td><input type="text" id="costos_gastos_medicos" name="costos_gastos_medicos" class="costo" value="<?php echo set_value("costos_gastos_medicos",$costos_gastos_medicos)?>"><?php echo form_error('costos_gastos_medicos'); ?></td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+                <tr>
+                    <td><label style="width: 120px"><?php echo "Ambiente";?></label></td>
+                    <td><input type="text" id="ambiente" name="ambiente" class="costo" value="<?php echo set_value("ambiente",$ambiente)?>"><?php echo form_error('ambiente'); ?></td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+                <tr>
+                    <td><label style="width: 120px"><?php echo "Maquinarias, Equipos e Infraestructura";?></label></td>
+                    <td><input type="text" id="maquinaria" name="maquinaria" class="costo" value="<?php echo set_value("maquinaria",$maquinaria)?>"><?php echo form_error('maquinaria'); ?></td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+                <tr>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+                <tr>
+                    <td><label style="width: 120px; font-weight: bold"><?php echo "Costo Total:";?></label></td>
+                    <td><input type="text" id="costo_total" name="costo_total" value=""><?php echo form_error('costo_total'); ?></td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+                <!--<tr>
+                    <td><label style="width: 120px"><?php //echo "Total Costos";?></label></td>
+                    <td><input type="text" id="total_costo" name="total_costo" value="<?php //echo set_value("total_costo",$total_costo)?>"></td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>-->
+        </table>
+</div>
+
+            <br>
+            <table align="center" style="border:0px; width:100%">
+                <tr>            
+                    <td align="right">
+                        &nbsp;&nbsp;
+                        <div id="ir_agregar_acc">
+                            <a href="javascript: void(0)" onClick="ir_agregar()"> <?php echo img(array("src"=>'imagenes/admin/accept.png',"border"=>'0'))?>&nbsp;<?php echo $this->lang->line('aceptar');?></a>
+                            <!-- <a href="javascript:formulario.submit()"> <?php //echo img(array("src"=>'imagenes/admin/accept.png',"border"=>'0')).$this->lang->line('aceptar');?></a> -->
+                            <input type="hidden" name="url" id="url" value="<?php echo site_url("accidente/registro_accidente");?>">
+                        </div>
+                        <div id="ir_modificar_lista">
+                            <a href="javascript: void(0)" onClick="ir_agregar()"> <?php echo img(array("src"=>'imagenes/admin/accept.png',"border"=>'0'))?>&nbsp;<?php echo $this->lang->line('modificar');?></a>
+                            <!-- <a href="javascript:formulario.submit()"> <?php //echo img(array("src"=>'imagenes/admin/edit.png',"border"=>'0')).$this->lang->line('modificar');?></a> -->
+                            <input type="hidden" name="url" id="url" value="<?php echo site_url("accidente/registro_accidente");?>">
+                        </div>
+                    </td>
+                </tr>        
+            </table>
+            
+            <input type="hidden" name="accion" id="accion" value="<?php echo $accion?>">
+             <input type="hidden" name="id" id="id" value="<?php echo $id?>">         
+            <input type="hidden" name="mostrar_inf_evento" id="mostrar_inf_evento" value="<?php echo site_url("accidente/agregar/0");?>">
+            <!--<input type="hidden" name="url" id="url" value="<?php //echo $url?>">       -->        
+            <input type="hidden" name="submenu" id="submenu" value="<?php echo $submenu?>">            
+            
+            </form>
+<br>
+<?php echo anchor("accidente/listar/".$start, "<< ".$this->lang->line("volver")) ?>
+<?php //echo anchor("accidente/", "<< ".$this->lang->line("volver")) ?>        

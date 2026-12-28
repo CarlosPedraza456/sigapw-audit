@@ -1,0 +1,140 @@
+/* -----------  FORM DERECHO  ----------- */
+form.der{
+	background:none;
+	padding: 15px;
+	border: 1px solid #CCCCCC;
+	text-align: left;
+	width: 95%;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+    font-weight:normal;
+    font-size: 12px;
+}
+
+form.der label{
+	display: block;
+	float: left;
+	width: 80px;
+	padding: 4px 0 2px 0;
+	text-indent:0px;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+}
+
+form.der input{
+	width: 200px;
+	margin: 2px;
+	border: 1px solid #CCCCCC;
+	padding: 2px;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+}
+
+form.der select{
+	width: 207px;
+	margin: 2px 1px;
+	border: 1px solid #CCCCCC;
+	padding: 2px;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+}
+
+form.der textarea{
+	/*width: 400px;
+	height:100px;*/
+	width: 203px;
+	height:50px;
+	border: 1px solid #CCCCCC;
+	padding: 2px;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+}
+
+form.der textarea.editor{
+	width: 400px;
+	height:300px;
+	border: 1px solid #CCCCCC;
+	padding: 2px;
+}
+
+form.der input.radio{
+	width: 20px;
+	margin: 0;
+	background-color:#e9f3fc;
+	border:none;
+}
+
+form.der input[type="checkbox"]{
+	display: block;
+	float: left;
+	border: none;
+        width:15px;
+        /*font-family:sans-serif !important;*/
+        font-family: tahoma !important;
+}
+
+form.der input[type="radio"]{
+	display: block;
+	float: left;
+	border: none;
+    width:10px;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+}
+
+form.der input[type="button"]{
+	display: block;
+	border: 1px solid #4F6228;
+    width:80px;
+    background-color:#ECE9D8  !important;
+    color:black;
+    font-weight:bold;
+    border-bottom:2px solid gray;
+    border-right:2px solid gray;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+}
+
+form.der input[type="submit"]{
+	display: block;
+	border: 1px solid #006C00;
+    width:100px;
+    background-color:#006C00  !important;
+    color:#FFFFFF;
+    font-weight:bold;
+    border-bottom:2px solid gray;
+    border-right:2px solid gray;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+}
+
+
+/*para colocar los mensajes de error*/
+form.der h3 {
+    font-weight:bold;
+    color:red;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+    font-size:10px;
+}
+
+
+form.der h1 {
+margin: 0;
+margin-bottom: 10px;
+font-weight:bold  !important;
+}
+
+form.der input,
+form.der select,
+form.der textarea{
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+	font-size: 12px;
+}
+
+form.der input:focus,
+form.der select:focus,
+form.der textarea:focus{
+border-color: #4F6228;
+}

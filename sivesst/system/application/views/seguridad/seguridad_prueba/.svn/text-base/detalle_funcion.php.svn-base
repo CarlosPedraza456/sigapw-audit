@@ -1,0 +1,53 @@
+<?php echo anchor("funcion/listar/".$start, "<< ".$this->lang->line("volver"))?>
+<br><br>
+<h3><?php echo $this->lang->line("seguridad_funcion_etiqueta_titulo_pag_ingresar"); ?></h3> 
+<table width="100%">
+    <tr>
+        <td width="175px"><?php echo $this->lang->line("seguridad_funcion_etiqueta_funcion"); ?>:</td>
+        <td><?php echo $funcion->c_nombre_funcion?></td>
+    </tr>
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_funcion_etiqueta_descripcion");?>:</td>
+        <td><?php echo $funcion->c_descripcion_funcion?></td>
+    </tr>
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_funcion_etiqueta_url"); ?>:</td>
+        <td><?php echo utf8_encode($funcion->c_url_funcion)?></td>
+    </tr>
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_funcion_etiqueta_activo"); ?>:</td>
+        <td><?php echo ($funcion->c_activo == 1 ? "Si" : "No");?></td>
+    </tr>
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_funcion_etiqueta_protegida"); ?>:</td>
+        <td><?php echo ($funcion->c_protegida == 1 ? "Si" : "No");?></td>
+    </tr>
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_funcion_etiqueta_menu"); ?>:</td>
+        <td><?php echo $funcion->TMenu->c_nombre_menu;?></td>
+    </tr>
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_funcion_etiqueta_orden"); ?>:</td>
+        <td><?php echo ($funcion->c_orden);?></td>
+    </tr>
+    <tr>
+        <td><?php echo $this->lang->line("seguridad_funcion_etiqueta_padre"); ?>:</td>
+        <td><?php if($funcionPadre){echo $this->lang->line($funcionPadre);}?></td>
+    </tr>
+    <tr><td>&nbsp;</td> </tr>
+</table>
+</br>
+<h4><?php echo $this->lang->line("seguridad_funcion_etiqueta_grp_asociados"); ?>:</h4>
+       <table width="100%">
+
+            <?php foreach($funcion->grupos as $grupo){ ?>
+                    <tr><td><?php echo $grupo->c_grupo."<br>";?></td></tr>
+            <?php }?>
+                    <tr><td>&nbsp;</td> </tr>
+                     <tr>
+                        <td>
+                           <input type="hidden" name="id" value="">                              
+                        </td>
+                     </tr>
+       </table>
+<?php echo anchor("funcion/listar/".$start, "<< ".$this->lang->line("volver"))?>

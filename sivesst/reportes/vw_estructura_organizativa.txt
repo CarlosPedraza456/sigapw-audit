@@ -1,0 +1,31 @@
+DROP TABLE IF EXISTS vw_estructura_organizativa
+
+CREATE VIEW vw_estructura_organizativa
+AS select 
+l.cpk_localidad as id_proyecto, 
+l.c_numero_contrato as numero_contrato,
+l.c_nombre as nombre_proyecto,
+g.cpk_gerencia as id_gerencia,
+g.c_nombre as nombre_gerencia,
+d.cpk_departamento as id_departamento,
+d.c_nombre as nombre_departamento,
+c.cpk_cargo as id_cargo,
+c.c_nombre as nombre_cargo
+
+
+from t_localidad as l  INNER JOIN 
+	(t_localidad_gerencia as lg INNER JOIN 
+		(t_gerencia g INNER JOIN
+			(t_gerencia_departamento as gd INNER JOIN
+				(t_departamento as d INNER JOIN
+					(t_cargo_departamento as cd INNER JOIN
+						t_cargo as c ON cd.cfkn_cargo = c.cpk_cargo)
+				ON d.cpk_departamento = cd.cfkn_departamento)
+			ON gd.cfkn_departamento = d.cpk_departamento)
+		ON g.cpk_gerencia = gd.cfkn_gerencia)
+	ON lg.cfkn_gerencia = g.cpk_gerencia)
+ON l.cpk_localidad = lg.cfkn_localidad
+
+GROUP BY l.c_nombre, g.c_nombre, d.c_nombre, c.c_nombre
+
+ORDER BY l.c_nombre ASC, g.c_nombre ASC, d.c_nombre ASC, c.c_nombre ASC;  

@@ -1,0 +1,25 @@
+DROP TABLE IF EXISTS vw_comite_investigacion;
+
+CREATE VIEW vw_comite_investigacion
+AS SELECT 
+trab.cpk_cedula,
+trab.c_nombre,
+trab.c_apellido,
+al.cpk_antecedentes, 
+crg.cpk_cargo as id_cargo,
+crg.c_nombre as cargo,
+dep.cpk_departamento as id_depto,
+dep.c_nombre as depto,
+ci.cfkn_accidente_laboral
+
+FROM t_comite_investigacion AS ci
+INNER JOIN t_trabajador as trab ON ci.cfkn_cedula = trab.cpk_cedula
+INNER JOIN (t_antecedentes_laborales as al
+		INNER JOIN t_cargo as crg ON al.cfkn_cargo_confurca = crg.cpk_cargo
+		INNER JOIN t_departamento AS dep ON al.cfkn_departamento = dep.cpk_departamento
+		INNER JOIN t_gerencia AS ger ON al.cfkn_gerencia = ger.cpk_gerencia)
+ON ci.cfkn_antecedentes = al.cpk_antecedentes
+WHERE c_evento = 'A' 
+ORDER BY trab.c_apellido ASC;
+
+

@@ -1,0 +1,15 @@
+CREATE VIEW vw_reporte_antecedente_ocupacional
+AS SELECT
+ao.cfkn_consulta_medica,
+ao.cpk_antecedente_ocupacional,
+ao.c_valor_antecedente_ocupacional,
+tao.cpk_tipo_antecedente_ocupacional,
+tao.c_nombre_tipo_antecedente_ocupacional,
+tao.c_descripcion,
+tao.c_activo
+
+FROM t_antecedente_ocupacional as ao
+
+INNER JOIN t_tipo_antecedente_ocupacional tao ON tao.cpk_tipo_antecedente_ocupacional = ao.cfkn_tipo_antecedente_ocupacional
+
+ORDER BY ao.cfkn_consulta_medica ASC, ao.cpk_antecedente_ocupacional ASC; 

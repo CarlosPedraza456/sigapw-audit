@@ -1,0 +1,250 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<meta name="GENERATOR" content="Microsoft&reg; HTML Help Workshop 4.1">
+<!-- Sitemap 1.0 -->
+</HEAD><BODY><OBJECT type="text/site properties">
+</OBJECT>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="IniciarSesión">
+	<param name="Local" value="IniciarSesion.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="Inicio">
+	<param name="Local" value="Inicio.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ListadodeTrabajadores">
+	<param name="Local" value="ListadodeTrabajadores.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="SeleccionarTrabajador">
+	<param name="Local" value="510.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="VerDetalledelTrabajador">
+	<param name="Local" value="VerDetalledelTrabajador.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="AgregarTrabajador">
+	<param name="Local" value="AgregarTrabajador.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ModificarTrabajador">
+	<param name="Local" value="ModificarTrabajador.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="AgregarAntecedenteTrabajador">
+	<param name="Local" value="AgregarAntecedenteTrabajador.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ModificarAntecedenteLaboraldelTrabajador">
+	<param name="Local" value="ModificarAntecedenteLaboraldelTrabajador.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ListadodeIncidentes">
+	<param name="Local" value="ListadodeIncidentes.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="AgregarIncidente">
+	<param name="Local" value="AgregarIncidente.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="VerDetalledelIncidente">
+	<param name="Local" value="VerDetalledelIncidente.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ListadodeAccidentes">
+	<param name="Local" value="ListadodeAccidentes.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="AgregarAccidente">
+	<param name="Local" value="AgregarAccidente.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="VerDetalledelAccidente">
+	<param name="Local" value="VerDetalledelAccidente.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ListadodeEnfermedades">
+	<param name="Local" value="ListadodeEnfermedades.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="AgregarEnfermedad">
+	<param name="Local" value="AgregarEnfermedad.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="VerDetalledelaEnfermedad">
+	<param name="Local" value="VerDetalledelaEnfermedad.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ListadodePermisos">
+	<param name="Local" value="ListadodePermisos.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="AgregarPermiso">
+	<param name="Local" value="AgregarPermiso.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="VerDetalledelPermiso">
+	<param name="Local" value="VerDetalledelPermiso.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ListadodeReposos">
+	<param name="Local" value="ListadodeReposos.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="AgregarReposo">
+	<param name="Local" value="AgregarReposo.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="VerDetalledelReposo">
+	<param name="Local" value="VerDetalledelReposo.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ReportedeIncidentes">
+	<param name="Local" value="ReportedeIncidentes.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ReportedeIncidenteFinal">
+	<param name="Local" value="ReportedeIncidenteFinal.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ReportedeAccidentes">
+	<param name="Local" value="ReportedeAccidentes.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ReportedeAccidenteFinal">
+	<param name="Local" value="ReportedeAccidenteFinal.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="estadisticadeaccidentabilidad">
+	<param name="Local" value="estadisticadeaccidentabilidad.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="indicadordeaccidentabilidad">
+	<param name="Local" value="indicadordeaccidentabilidad.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ReportedeEnfermedades">
+	<param name="Local" value="ReportedeEnfermedades.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="IndicadordeMorbilidad">
+	<param name="Local" value="IndicadordeMorbilidad.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ReportedeAusentismoLaboral">
+	<param name="Local" value="ReportedeAusentismoLaboral.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ListadodeHorasHombresTrabajadas">
+	<param name="Local" value="ListadodeHorasHombresTrabajadas.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="AgregarHorasHombreTrabajadas">
+	<param name="Local" value="AgregarHorasHombreTrabajadas.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ListadoTablasBasesdelSistema">
+	<param name="Local" value="ListadoTablasBasesdelSistema.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="AgregarRegistroenlaTablaBase">
+	<param name="Local" value="AgregarRegistroenlaTablaBase.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ModificarRegistrodeTablaBase">
+	<param name="Local" value="ModificarRegistrodeTablaBase.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="EliminarRegistrodeTablaBase">
+	<param name="Local" value="EliminarRegistrodeTablaBase.html">
+	</OBJECT>
+</UL>
+<UL>
+	<LI><OBJECT type="text/sitemap">
+	<param name="Name" value="ActivaryDesactivarRegistrodeTablaBase">
+	<param name="Local" value="ActivaryDesactivarRegistrodeTablaBase.html">
+	</OBJECT>
+</UL>
+
+	
+</BODY></HTML>

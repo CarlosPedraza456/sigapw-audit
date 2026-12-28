@@ -1,0 +1,246 @@
+@import url("colorpicker.css");
+
+.text-wrapper{
+    
+}
+
+.barras{
+    border: 1px solid gray;
+    float: left;
+    background: #f4f2f2;
+}
+
+.barras ul{
+    list-style-type: none;
+    padding:0;
+    margin:0;
+    clear: both;
+    float: left;
+    background: url(../imagenes/richtext/fondo_barra.png) repeat-x center left;
+    width: 100%;
+}
+
+.barras ul li.toolbar{
+    display: block;
+    float: left;
+    margin: 0;
+    padding: 0;
+    height: 26px;
+    padding-right: 3px;
+    padding-bottom: 2px;
+    border-right: 1px solid #cdcdcd;
+}
+
+div.handler{
+    background: url(../imagenes/richtext/movable.png) no-repeat center left;
+    display: block;
+    width: 11px;
+    height: 100%;
+    float: left;
+}
+
+input.editor-button{
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center center;
+    border: none;
+    padding: 0;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 3px;
+    float: left;
+    text-align: center;
+}
+
+.custom-select{
+    float:left;
+    margin-top: 3px;
+    margin-right: 5px;
+    position: relative;
+    
+}
+
+.custom-select div.combo-izq{
+    border: none;
+    background: url(../imagenes/richtext/combo_izq.png) no-repeat center left;
+    height: 22px;
+    width: 5px;
+    float:left;
+}
+
+.custom-select input{
+    border: none;
+    
+    background: url(../imagenes/richtext/combo.png) no-repeat center right;
+    height: 22px;
+    padding-right: 23px;
+    padding-left: 0;
+}
+
+.custom-select span{
+    width: 100%;
+    display: block;
+    padding-right: 17px;
+    
+    background-image: url(../imagenes/richtext/combo.png);
+    background-repeat: no-repeat;
+    background-position:center right;
+}
+
+.custom-select ul.opciones{
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    padding:1px;
+    margin:0;
+    list-style-type: none;
+    border: 1px solid #aaa;
+    background: white;
+    cursor: pointer;
+    display: none;
+    z-index:999;
+}
+
+.custom-select ul.opciones li{
+    margin: 0;
+    line-height: 200%;
+    cursor: pointer;
+    
+    border: 1px solid white;
+}
+
+.custom-select ul.opciones li a{
+    color:black;
+    padding: 2px;
+    text-decoration: none;
+    display: block;
+    
+}
+
+.custom-select ul.opciones li.over{
+    border: 1px solid #326783;
+    background: #1eaef9 url(../imagenes/richtext/fondo_opcion.png) repeat-x bottom left;
+    color: white;
+}
+
+.custom-select ul.opciones li.over a{
+    color: white;
+}
+
+.textEditor{
+    border: 1px solid gray;
+    border-top: none;
+    /*width: 798px;*/
+    width: 100%;
+    height: 300px;
+    float: left;
+    clear: both;
+}
+
+.negrita{
+    background-image: url(../imagenes/richtext/bold.png);
+}
+.italica{
+    background-image: url(../imagenes/richtext/italic.png);
+}
+.subrayado{
+    background-image: url(../imagenes/richtext/underlined.png);
+}
+
+.align-centro{
+    background-image: url(../imagenes/richtext/align-center.png);
+}
+
+.align-izquierda{
+    background-image: url(../imagenes/richtext/align-left.png);
+}
+
+.align-derecha{
+    background-image: url(../imagenes/richtext/align-right.png);
+}
+
+.indent{
+    background-image: url(../imagenes/richtext/indent.gif);
+}
+
+.align-justificado{
+    background-image: url(../imagenes/richtext/justify.png);
+}
+
+.ol-list{
+    background-image: url(../imagenes/richtext/list-numbered.gif);
+}
+
+.ul-list{
+    background-image: url(../imagenes/richtext/list.gif);
+}
+
+.outdent{
+    background-image: url(../imagenes/richtext/outdent.gif);
+}
+
+.subindice{
+    background-image: url(../imagenes/richtext/sub.png);
+}
+
+.superindice{
+    background-image: url(../imagenes/richtext/sup.png);
+}
+
+.tachado{
+    background-image: url(../imagenes/richtext/strike.png);
+}
+
+.insert-image{
+    background-image: url(../imagenes/richtext/image.png);
+}
+
+.make-link{
+    background-image: url(../imagenes/richtext/link.png);
+}
+
+.undo{
+    background-image: url(../imagenes/richtext/undo.png);
+}
+
+.no-format{
+    background-image: url(../imagenes/richtext/remove-formatting.gif);
+}
+
+
+.make-table{
+    background-image: url(../imagenes/richtext/table.png);
+}
+
+.redo{
+    background-image: url(../imagenes/richtext/redo.png);
+}
+
+.big{
+    background-image: url(../imagenes/richtext/big.png);
+}
+
+.small{
+    background-image: url(../imagenes/richtext/small.png);
+}
+
+.horizontal-rule{
+    background-image: url(../imagenes/richtext/hr.png);
+}
+
+.html-button{
+    background-image: url(../imagenes/richtext/html.png);
+}
+
+.color-selector{
+    background: url(../imagenes/richtext/select3.png) no-repeat center center;
+}
+
+.backcolor-selector{
+    color: black;
+    background: white url(../imagenes/richtext/select3.png) no-repeat center center;
+    margin-left: 3px;
+}

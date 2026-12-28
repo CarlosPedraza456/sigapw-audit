@@ -1,0 +1,26 @@
+<?php echo anchor("usuario/listar/".$start, "<< ".$this->lang->line("volver"))?>
+<br><br>
+<h3><?php echo $this->lang->line("seguridad_usr_etiqueta_titulo_pag_ingresar"); ?></h3> 
+<table width="100%">
+    <tr><td width="175px"><?php echo $this->lang->line("seguridad_usr_etiqueta_usr"); ?>: </td> <td><?php echo $usuario->c_usuario?></td>
+    <tr><td><?php echo $this->lang->line("seguridad_usr_etiqueta_correo"); ?>: </td> <td><?php echo $usuario->c_correo?></td>
+    <tr><td><?php echo $this->lang->line("seguridad_usr_etiqueta_activo"); ?>: </td> <td><?php echo ($usuario->c_activo == 1 ? "Si" : "No"); ?></td>
+    <?php if ($usuario->c_activo == 0 && $is_suscriptor == 1){ ?>
+        <td><?php echo $this->lang->line("usuario_etiqueta_motivo_inhabilitar_usuario"); ?>: </td>
+        <td><?php echo $usuario->TMotivoCancelacion->c_nombre_motivo; ?></td>
+    <?php } ?>
+    </tr>
+    <tr><td>&nbsp;</td> </tr>
+</table>
+<h4><?php echo $this->lang->line("seguridad_usr_etiqueta_titulo_grupos"); ?>:</h4>
+<table width="100%">
+        <?php foreach($usuario->grupos as $grupo){ ?>
+            <tr><td><?php echo $grupo->c_grupo ?></td></tr>            
+        <?php }?>
+            <tr><td>&nbsp;</td> </tr>
+             <tr><td>
+             <input type="hidden" name="id" value="">
+             </td></tr>
+            </table>
+<?php echo anchor("usuario/listar/".$start, "<< ".$this->lang->line("volver"))?>
+

@@ -1,0 +1,115 @@
+<div class="admin rounded last">
+    <ul>
+        <?php $nh=0; ?>
+        <?php foreach($listado as $item) {
+            $hijos=$item->hijos()->count();
+        ?>
+        <li class='<?php if($hijos){echo "hijos";}?>'>
+            <?php
+        	if($item->exists()){
+                    //esta entrando aqui siempre
+                    $url=$item->c_nombre_funcion;
+        	}/*else{
+                    $url=$item->c_nombre_funcion;
+        	}
+                echo $url;*/
+        	$class="";
+                if($hijos){
+                    //$url=" ".$url;
+                    $class="con_hijos";
+                }
+                $nh++;
+                echo anchor($item->c_url_funcion, $url,array("class"=>$class,"id"=>"menu_".$nh));
+                if($hijos) {
+                    echo "<ul>";
+                    $item_hijos=$item->hijos();
+                    foreach($item_hijos as $hijo) {?>
+                        <li><?php echo anchor($hijo->c_url_funcion,$hijo->c_nombre_funcion)?></li>
+                    <?php }
+                    echo "</ul>";
+                }?>
+        </li>
+        <?php }?>
+    </ul>
+</div>  
+
+
+    <ul id="menu">
+        <?php $nh=0; ?>
+        <?php foreach($listado as $item) {
+            $hijos=$item->hijos()->count();
+        ?>
+        <li class='<?php if($hijos){echo "hijos";}?>'>
+            <?php
+        	if($item->exists()){
+                    //esta entrando aqui siempre
+                    $url=$item->c_nombre_funcion;
+        	}/*else{
+                    $url=$item->c_nombre_funcion;
+        	}
+                echo $url;*/
+        	$class="";
+                if($hijos){
+                    //$url=" ".$url;
+                    $class="con_hijos";
+                }
+                $nh++;
+                echo anchor($item->c_url_funcion, $url);
+                if($hijos) {
+                    echo "<ul>";
+                    $item_hijos=$item->hijos();
+                    foreach($item_hijos as $hijo) {?>
+                        <li><?php echo anchor($hijo->c_url_funcion,$hijo->c_nombre_funcion)?></li>
+                    <?php }
+                    echo "</ul>";
+                }?>
+        </li>
+        <?php }?>
+    </ul>
+
+
+
+#menu{
+	-moz-border-radius:5px;
+	-webkit-border-radius:5px;
+	border-radius:5px;
+	-webkit-box-shadow:1px 1px 3px #888;
+	-moz-box-shadow:1px 1px 3px #888;
+}
+
+#menu li{border-bottom:1px solid #FFF;}
+#menu ul li, #menu li:last-child{border:none}	
+a{
+	display:block;
+	color:#FFF;
+	text-decoration:none;
+	font-family:'Helvetica', Arial, sans-serif;
+	font-size:13px;
+	padding:3px 5px;
+	text-shadow:1px 1px 1px #232F0C;
+}
+#menu a:hover{
+	color:#F9B855;
+	-webkit-transition: color 0.2s linear;
+}
+#menu ul a{background-color:#8DBB8D;}
+#menu ul a:hover{
+	background-color:#FFF;
+	color:#2C7C2C;
+	text-shadow:none;
+	-webkit-transition: color, background-color 0.2s linear;
+}
+ul{
+	display:block;
+	background-color:#2C7C2C;
+	margin:0;
+	padding:0;
+	width:150px;
+	list-style:none;
+}
+#menu ul{background-color:#8DBB8D;}
+#menu li ul {display:none;}
+
+
+
+http://www.davidrojas.net/index.php/diseno-web/menu-vertical-en-acordeon-con-css-y-jquery/

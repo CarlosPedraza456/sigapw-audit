@@ -1,0 +1,739 @@
+@import url("grid-830.css");
+@import url("jquery-ui.css");
+@import url("jquery.alerts.css");
+@import url("formulario_cen.css");
+@import url("formulario_der.css");
+@import url("formulario_busq.css");
+@import url("mensajes.css");
+@import url("ui.timepickr.css");
+/*@import url("jquery.autocomplete.css");*/
+/*@import url("dark-hive/jquery-ui-1.8.10.custom.css");*/
+/*estilo para listado de multiples selecciones*/
+@import url("jquery.asmselect.css");
+/*@import url("example.css");*/
+/*estilos para listado de multiples opcion y una seleccion*/
+@import url("jquery.mcdropdown.css");
+
+
+/* tamaño de letra de todo el portal, que no tengand definido estilo*/
+html{
+font-size: 17px;
+}
+
+/*lo uso*/
+body{
+margin-top: 10;
+margin-bottom:0;
+font-family: tahoma !important;
+/*font-family: tahoma,arial,helvetica,sans-serif;*/
+font-size: 75%;
+/*background: #ececec;*/
+background: url(../imagenes/fondo_rayas.png) repeat;
+}
+
+/*lo uso*/
+#nonFooter{
+/*background: #ececec;*/
+background: #FFFFFF;
+}
+
+/*lo uso*/
+#footer,#inferior{
+position: relative;
+height: 50px;
+margin-left: auto;
+margin-right: auto;
+width: 830px;
+clear: both;
+/*background: #ececec;*/
+background: #5C5A29; /*verde confurca al pie de pagina */
+color: #fff;
+margin-top: 0px; /*margen para despegar el pie de la parte central*/
+margin-bottom: 15px; /*margen para despegar el pie de la parte final de la pagina*/
+}
+
+/*lo uso*/
+#foot-content{
+width: 700px;
+height: 50px;
+background: #5C5A29;
+/*background: #218303 url(../imagenes/pie.png) repeat-x top left;*/
+/*background: #010101 url(../imagenes/pie.png) repeat-x top left; /* imagen verde + color negro al pie*/
+}
+
+#footer{
+padding-top: 0px;
+text-align: center;
+}
+
+#footer a{
+color: #fff;
+}
+
+#logos{
+text-align: center;
+height: 46px;
+padding-top: 3px;
+}
+
+.container{
+}
+
+#container{
+    /*height: 138px;*/
+    width: 100%;
+}
+
+div.colborder{
+border-right: 1px dotted white;
+}
+
+div.box{
+background: none;
+}
+
+a{
+/*color: #2B8806;*/
+color: #5C5A29;
+font-weight: bold;
+text-decoration: none;
+}
+
+a:hover{
+text-decoration: underline;
+}
+
+#encabezado{
+/*height: 158px;*/
+height: 138px;
+background: #5C5A29;
+/*background: #010101 url(../imagenes/header1.png) no-repeat top center;*/
+/*background: #010101 url(../imagenes/confurca/imagencabecera.png) no-repeat top center;*/
+margin-bottom: 0px;
+position: relative;
+}
+
+#superior{
+height: 201px;
+margin-bottom: 0px;
+}
+
+/*la uso*/
+#seccion_media,#centro {
+height: 30px;
+/*background: url(../imagenes/seccion_media.png) no-repeat top center;*/
+background: #010101 url(../imagenes/pie.png) repeat; /* imagen verde + color negro al pie*/
+margin-top: 0px;
+margin-bottom: 0px;
+position: relative;
+}
+
+/*la uso*/
+#seccion_media{
+padding-left: 10px;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+
+/*no la uso*/
+#seccion_media .lado_izq{
+background: url(../imagenes/seccion_media_izq.png) no-repeat top left;
+width: 10px;position: absolute; top:0;left:0
+}
+
+/*no la uso*/
+#seccion_media .lado_der{
+background: url(../imagenes/seccion_media_der.png) no-repeat top right;
+width: 10px;position: absolute; top:0;right:0
+}
+
+/*la uso*/
+#seccion_media div{
+height: 30px;
+}
+
+/*no la uso*/
+#seccion_media a{
+color: black;
+}
+
+#contenido,#menu_lado{
+padding: 10px;
+padding-top: 0;
+padding-bottom: 1px;
+word-wrap: break-word;
+}
+
+/* imagen tope del area de contenido para plantilla 2*/
+#contenedor_contenido{
+background: #f4f4f4 url(../imagenes/tope_contenido.png) no-repeat center top;
+padding-top: 15px;
+margin-top: 5px; /*para despegar el marco del contenido de la parte superior*/
+}
+
+/*organiza las lineas izquiera y derecha del area de contenido plantilla 1 y 2*/
+#contenido{
+border-left: 3px solid #dfdfdf; /*borde izquierdo 2 color gris solido*/
+border-right: 3px solid #dfdfdf; /*borde derecho 2 color gris solido*/
+margin-left: 5px;
+margin-right: 5px;
+}
+
+/* imagen pie del area de contenido para plantilla 2*/
+#pie_contenido{
+background: #f4f4f4 url(../imagenes/pie_contenido.png) no-repeat center bottom;
+height: 15px;
+display: block;
+margin-bottom: 5px; /*para despegar el marco del contenido de la parte inferior*/
+}
+
+/*arregla el pie del contenido en IE */
+* html #pie_contenido{
+background-position: 4px bottom;
+}
+
+#contenido h4,#contenido h5,#contenido h6,#contenido h7,#contenido h3,
+#contenido h2,#contenido h1{
+margin: 0;
+margin-bottom: 10px;
+font-weight:bold  !important;
+color: #5C5A29;
+}
+
+
+#contenido h2{
+margin: 0;
+margin-bottom: 10px;
+}
+
+#contenido h1{
+margin: 0;
+margin-bottom: 10px;
+font-weight:bold  !important;
+}
+
+/* no se usa plantilla 1*/
+#contenido .imagen_derecha{
+float:right; 
+margin:10px;
+}
+
+/* no se usa plantilla 1*/
+#contenido .imagen_izquierda{
+float:left; 
+margin:10px;
+}
+
+.modulo{
+border-bottom: 1px dotted #787878;
+color: #959595;
+padding-bottom: 10px;
+margin-bottom: 10px;
+}
+
+
+.modulo h4{
+color: #969696;
+margin: 0;
+margin-bottom: 10px;
+}
+
+
+.modulo h3{
+color: black;
+margin: 0;
+font-size:10px;
+}
+
+
+.modulo ul{
+ margin-left:0px;
+ border-left:0px;
+ padding-left:13px;
+}
+
+
+.modulo img{
+	float: none;
+}
+
+
+#sesion_div{
+color: white;
+border: none;
+}
+
+#sesion_div div{
+padding-right: 15px;
+font-size:11px !important;
+font-weight:bold !important;
+}
+
+#sesion_div input{
+background: #555;
+padding: 3px;
+}
+
+/* posicion de logo de confurca en la cabecera*/
+#fecha_encabezado{
+font-weight:bold;
+text-align: right;
+/*background-color: white;*/
+position: relative;
+float: right;
+margin-top: 6px;
+height: 38px;
+color: white;
+font-size:12px;
+width: 250px;
+}
+
+
+#bienvenido{
+    /*background-color: white;*/
+    position: absolute;
+    text-align: left;
+    color: white;
+    font-size:12px;
+    font-weight:bold;
+    margin-top: 5px;
+    height: 38px;   
+}
+
+/*
+/*no la uso*/
+#bienvenido a{
+color: #DA6506;
+font-weight: bold;
+}
+
+
+#bienvenidoPalabra{
+    color:white;
+    padding-top:4px;
+    font-size:15px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+
+#bienvenidoUsuario{
+    color:black;
+    padding-top:4px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+
+
+#sesion_div form{
+margin-top: -5px;
+float: right;
+}
+
+#sesion_div input.text{
+border: none;
+color: white;
+font-weight: bold;
+padding-top: 5px;
+background: #555 url(../imagenes/fondo_input.png) no-repeat left top;
+float: left;
+}
+
+#sesion_div input.boton{
+border:none;
+background: #555 url(../imagenes/search2.png) no-repeat center center;
+width: 25px;
+float: left;
+}
+
+#sesion_div a{
+color: white;
+}
+
+/* lo uso*/
+/* posicion del nombre del sistema en la cabecera */
+#logo{
+position:relative;
+margin-top: 13px;
+margin-left: 10px;
+float: left;
+/*background-color: black;*/
+}
+
+/* lo uso*/
+/* posicion de logo de confurca en la cabecera*/
+#logo_cabecera{
+color:black;
+font-weight:bold;
+font-size:10px;
+text-align: right;
+padding-top: 0px;
+margin-bottom: 9px;
+/*background-color: black;*/
+position: relative;
+width: 50px;
+float: right;
+margin-top: 80px;
+margin-right: 80px;
+}
+
+
+
+#logo a img{
+border: none;
+margin-left: 10px;
+}
+
+#logo h1{
+margin:0;
+margin-bottom: 10px;
+color: white;
+font-size: 3em;
+}
+
+#logo span{
+font-size: 0.5em;
+}
+
+.servicio{
+color: #e6e6e4;
+position: relative;
+float: left;
+height: 159px !important;
+padding: 10px;
+font-size: 1em;
+}
+
+.caja-servicio{
+margin-right: -1px !important;
+border-right: 2px solid #7DBD0E;
+}
+
+.no-border{
+border: none;
+}
+
+
+.servicio img{
+float: left;
+margin: 0px;
+margin-right:7px;
+}
+
+.servicio h4{
+color: white;
+margin: 0;
+font-size: 1.5em;
+/*font-family: book antiqua;*/
+font-family: tahoma !important;
+}
+
+.servicio p.link{
+clear: both;
+position: absolute;
+bottom: 0px;
+left: 11px;
+font-size: 10px;
+}
+
+.servicio p.link a, p.link_descarga a{
+width: 65px;
+height: 30px;
+line-height:30px;
+display: block;
+background: url(../imagenes/leer_mas.png) no-repeat top left;
+padding-left: 40px;
+color: #39350f;
+font-weight: bold;
+text-decoration: none;
+}
+
+p.link_descarga a{
+    font-size:10px;
+ }
+ 
+ 
+/* estilos para la construccion de los listados */
+
+#rounded-corner{
+border-collapse: collapse;
+}
+
+#rounded-corner th{
+background: #7D7547;
+color: white;
+padding: 4px; 
+}
+
+#rounded-corner tr td{
+padding: 4px;
+}
+
+#rounded-corner tr:hover td{
+background: #979595;
+}
+
+#rounded-corner td a img{
+border: none;
+}
+/*........*/
+
+#login_form label{
+display: block;
+width: 100px;
+height: 1.5em;
+line-height: 1.5em;
+font-weight: bold;
+float: left;
+text-align: right;
+}
+
+#login_form input.text{
+height: 1.2em;
+border: 1px solid black;
+margin-left: 10px;
+}
+
+
+.izquierda{
+text-align: left;
+}
+
+.derecha{
+text-align: right;
+}
+
+.centro{
+text-align: center;
+}
+
+/* imagen tope del area de contenido para plantilla 1*/
+.fondo-24{
+/*background: #f4f4f4 url(../imagenes/tope_contenido-24.png) no-repeat left top !important;	*/
+background: #f4f4f4 url(../imagenes/yesetope.png) no-repeat center top !important;	
+}
+
+/* imagen pie del area de contenido para plantilla 1*/
+.pie-24{
+/*background: #f4f4f4 url(../imagenes/pie_contenido-24.png) no-repeat left top !important;	*/
+background: #f4f4f4 url(../imagenes/yesepie.png) no-repeat center top !important;	
+}
+
+table.listado-tabla tr:hover td{
+	background: #dedede;
+}
+
+#errores p{
+	margin-top: 0;
+}
+
+.negrita{
+font-weight: bold;
+}
+
+.modulo #imagenes a{
+	display: block;
+	width: 100%;
+}
+
+.modulo #imagenes a img{
+	border: 0;
+}
+
+#esperando{
+text-align: center;
+line-height: 40px;
+height: 40px;
+min-height: 40px !important;
+}
+
+#esperando img{
+vertical-align: middle;
+margin-top: 10px;
+}
+
+.no_cerrar .ui-dialog-titlebar-close{
+display: none;
+}
+
+
+/* estilos de imagen para pie de pagina */
+
+#poweredby{
+	margin-top: 5px;
+	clear: both;
+	}
+
+#poweredby a{
+color: white;
+/*position: absolute;
+bottom: 0;
+right:0;
+font-size: x-small;*/
+}
+
+#poweredby a:hover{
+text-decoration: none;
+}
+
+#poweredby a img{
+vertical-align: middle;
+border: none;
+}
+
+/*
+hr{
+    border: 0;
+    width: 80%;
+    color: #f00;
+    background-color: #f00;
+    height: 5px;
+}
+*/
+
+div.hr{ border-top: 3px solid #5C5A29; }
+div.hr hr { display: none; }
+
+div.lh{ border-top: 1px solid #555; }
+div.lh lh { display: none; }
+
+/*.......*/
+
+/* estilos para la construccion del menu */
+.admin h2{
+margin:0;
+margin-bottom: 10px;
+}
+
+.admin ul{
+padding: 0;
+margin: 0;
+list-style-type: none;
+}
+
+.admin a{
+display: block;
+padding: 10px 3px;
+}
+
+.admin ul li ul{
+display: none;
+margin-left: 20px;
+}
+
+/*
+.admin .con_hijos_seleccionado{
+background-color: graytext;
+}
+*/
+
+.admin .con_hijos{
+background: url(../imagenes/menu/expandir.gif) no-repeat center left;
+padding-left: 18px;
+}
+
+.admin .contraer{
+background: url(../imagenes/menu/contraer.gif) no-repeat center left;
+padding-left: 18px;
+}
+
+
+/*....ESTILOS DEL MENU PRINCIPAL...*/
+
+/* ... CONTENEDOR ....*/
+
+#contenedor_menu_lado{
+padding-top: 0px;
+margin-top: 5px; /*para despegar el marco del menu izquierdo de la parte superior*/
+margin-left: 5px; /*para despegar el marco del menu izquierdo de la parte izquierda*/
+}
+
+#top_menu_lado{
+background: url(../imagenes/tope_menu_lado.png) no-repeat left top;
+height: 5px;
+}
+
+
+#menu_lado{
+padding: 5px;
+border-left: 3px solid #dfdfdf;
+border-right: 3px solid #dfdfdf;
+background: #f4f4f4;
+}
+
+
+#pie_menu_lado{
+background: #f4f4f4 url(../imagenes/pie_menu_lado.png) no-repeat left bottom;
+height: 5px;
+margin-bottom: 5px; /*para despegar el marco del menu izquierdo de la parte inferior*/
+}
+
+/*.....*/
+
+/*... MENU ...*/
+
+#menu{
+	/*-moz-border-radius:5px;
+	-webkit-border-radius:5px;
+	border-radius:5px;
+	-webkit-box-shadow:1px 1px 3px #888;
+	-moz-box-shadow:1px 1px 3px #888;*/
+        padding: 0;
+        margin: 0;
+}
+
+#menu li{
+border-bottom:1px solid #FFF;
+}
+
+#menu ul li, #menu li:last-child{
+border:none
+}	
+
+#menu a{
+display:block;
+color:#FFF;
+text-decoration:none;
+font-family:'Helvetica', Arial, sans-serif;
+font-size:12px;
+padding:10px 5px;
+/*text-shadow:1px 1px 1px #4F6228;*/
+font-weight:bold;
+}
+
+#menu a:hover{
+color:#F9B855;
+-webkit-transition: color 0.2s linear;
+}
+
+#menu ul a{
+/*background-color:#DCF2AB;*/
+background-color:#787878;
+}
+/*/#CCCCCC*/
+#menu ul a:hover{
+background-color:#FFF;
+color:#5C5A29;
+text-shadow:none;
+-webkit-transition: color, background-color 0.2s linear;
+}
+
+ul{
+display:block;
+background-color:#5C5A29;
+margin:0px;
+padding:0px;
+width:150px; /* ancho del cuadro verde del menu */
+list-style:none;
+}
+
+#menu ul{
+background-color:#DCF2AB;
+}
+
+#menu li ul {
+display:none;
+}
+
+/*....*/

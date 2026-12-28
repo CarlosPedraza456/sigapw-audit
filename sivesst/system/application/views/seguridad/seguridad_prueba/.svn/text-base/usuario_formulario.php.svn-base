@@ -1,0 +1,114 @@
+        <script src="<?echo base_url()?>js/jquery.js"></script>
+        <script>
+            $(document).ready(function(){
+                $("#agregar").click(function(){
+                    $("#select1 option:selected").appendTo("#select2");
+                });
+                $("#eliminar").click(function(){
+                    $("#select2 option:selected").appendTo("#select1");
+                });
+                $("#ingresar").click(function(){
+                 //alert('ALGO');
+                  $("#select2").each(function(){
+                        $("#select2 option").attr("selected", "selected");
+                  });
+                  $("#select1").each(function(){
+                        $("#select1 option").attr("selected", "selected");
+                  });
+                //return false;
+                });
+
+                $("#check").change(function(){
+                        if($("#usuario").val() != "" && $("#is_suscriptor").val()==1){
+                            $("#motivo").toggle();
+                        }
+
+                });
+
+                if(!$("#check").attr("checked") && $("#is_suscriptor").val()==1){
+                    $("#motivo").show();
+                }
+            });
+
+        </script>
+<?php echo anchor("usuario/listar/".$start, "<< ".$this->lang->line("volver")) ?>
+<br><br>
+    <h3><?php echo $this->lang->line("seguridad_usr_etiqueta_titulo"); ?></h3>
+     <h5><b>Los campos marcados con * son obligatorios</b></h5>
+        <?php
+        //echo validation_errors();
+        echo form_open("usuario/guardar", array('class' => 'der'))?>
+    <table width="50%">
+            <tr>
+                <td><label><?php echo $this->lang->line("seguridad_usr_etiqueta_usr"); ?>:</label></td>
+                <td><input type="text" name="c_usuario" value="<?php echo set_value("c_usuario",$c_usuario);?>" <?php if($is_suscriptor == 1){echo "readonly";}?>> *<?php echo form_error('c_usuario'); ?></td>
+            </tr>
+            <tr>
+                <td><label><?php echo $this->lang->line("seguridad_usr_etiqueta_clave"); ?>:</label></td>
+                <td><input type="password" name="c_clave" value="<?php echo set_value("c_clave",$c_clave);?>"> *<?php echo form_error('c_clave'); ?></td>
+            </tr>
+            <tr>
+                <td><label><?php echo $this->lang->line("seguridad_usr_etiqueta_confir_clave"); ?>:</label></td>
+                <td><input type="password" name="c_clave_conf" value="<?php echo set_value("c_clave_conf",$c_clave_conf);?>"> *<?php echo form_error('c_clave_conf'); ?></td>
+            </tr>
+            <tr>
+                <td><label><?php echo $this->lang->line("seguridad_usr_etiqueta_correo"); ?>:</label></td>
+                <td><input type="text" name="c_correo" value="<?php echo set_value("c_correo",$c_correo);?>" <?php if($is_suscriptor == 1){echo "readonly";}?>> *<?php echo form_error('c_correo'); ?></td>
+            </tr>
+            <tr>
+                <td><label><?php echo $this->lang->line("seguridad_usr_etiqueta_activo"); ?>:</label></td>
+                <td><input type="checkbox" name="c_activo" value="1" <?php echo set_checkbox('c_activo', $c_activo,$c_activo == 1); ?> id="check"/><?php echo form_error('c_activo'); ?></td>
+                <td>
+                    <select name="motivo" id="motivo" <?php if ($c_activo == 0 && $is_suscriptor == 1){echo "";}else{echo "style='display: none'";}; ?>>
+                        <option value="0" selected><?php echo $this->lang->line("usuario_etiqueta_seleccionar_causa_inhabilitacion"); ?></option>
+                        <?php $i=1; foreach($motivos as $item){?>
+                            <option value="<?php echo $item->cpk_motivo_cancelacion;?>" <?php echo ($item->cpk_motivo_cancelacion == $motivo ? "selected" : "");?>><?php echo $this->lang->line("motivo_cancelacion_".$item->cpk_motivo_cancelacion);?></option>
+                        <?php $i++;}?>
+                    </select>
+                    <?php echo form_error('motivo'); ?>
+                </td>
+            </tr>
+        </table>
+        <input type="hidden" name="usuario" value="<?php echo $usuario;?>" id="usuario">
+        <input type="hidden" name="estado" value="<?php echo $c_activo;?>" id="estado">
+        <input type="hidden" name="is_suscriptor" value="<?php echo $is_suscriptor;?>" id="is_suscriptor">
+        <input type="hidden" name="start" value="<?php echo $start;?>">
+
+        <br/>
+        <h4><?php echo $this->lang->line("seguridad_usr_etiqueta_titulo_grupos"); ?> </h4>
+        <br/>
+        <table>
+             <tr>
+                <td width="30%"><?php echo $this->lang->line("seguridad_usr_etiqueta_grupos_noasociados"); ?></td>
+                <td width="5%" align="left">&nbsp;</td>
+                <td width="65%"><?php echo $this->lang->line("seguridad_usr_etiqueta_grupos_asociados"); ?></td>
+            </tr>
+            <tr>
+                <td>
+                <select multiple size="5" id="select1" name="gruponoselect[]">
+                     <?php foreach($grupos as $grupo){?>
+                        <option value="<?=$grupo['c_grupo'];?>"><?=$grupo['c_grupo'];?></option>
+                     <?php }?>
+                </select>
+                </td>
+                <td>
+                    <input type="button" id="agregar" value=">>" <?php if($is_suscriptor == 1){echo "disabled";}?>>
+                    </br>
+                    <input type="button" id="eliminar" value="<<" <?php if($is_suscriptor == 1){echo "disabled";}?>>
+                </td>
+                <td>
+                <select multiple size="5" id="select2" name="gruposelect[]">
+                     <?php foreach($gruposelect as $grupo1){?>
+                        <option value="<?=$grupo1['c_grupo'];?>"><?=$grupo1['c_grupo'];?></option>
+                     <?php }?>
+                </select>
+                *<?php echo form_error('gruposelect[]'); ?>
+                </td>
+            </tr>
+              <tr><td colspan="3">
+                    <input type="submit" id="ingresar" value="Ingresar" >
+                 </td></tr>
+        </table>
+        </form>
+        <br>
+        <?php echo anchor("usuario/listar/".$start, "<< ".$this->lang->line("volver")) ?>

@@ -1,0 +1,68 @@
+CREATE VIEW vw_reporte_enfermedad
+AS SELECT
+e.cpk_enfermedad,
+e.c_fecha_diagnostico,
+e.cfkn_cedula,
+
+trab.c_nombre,
+trab.c_apellido,
+trab.c_fecha_nacimiento,
+trab.c_lugar_nacimiento,
+trab.c_estado_civil,
+trab.c_direccion,
+trab.c_telefonos,
+trab.c_num_hijos,
+trab.c_correo,
+trab.c_grupo_sanguineo,
+trab.c_edad,
+trab.c_sexo,
+trab.c_profesion,
+trab.c_estado as estado_trab,
+
+loc.cpk_localidad as id_proyecto,
+loc.c_nombre as proyecto,
+loc.c_num_trabajadores,
+loc.c_nombre_cliente,
+loc.c_fecha_inicio,
+loc.c_fecha_cierre,
+loc.c_activo,
+
+
+crg.cpk_cargo as id_cargo,
+crg.c_nombre as cargo,
+dep.cpk_departamento as id_depto,
+dep.c_nombre as depto,
+ger.cpk_gerencia as id_gerencia,
+ger.c_nombre as gerencia,
+
+
+e.c_diagnostico,
+e.c_descripcion_enfermedad,
+e.c_comun,
+e.c_dias_trabajo_adecuado,
+e.c_muerte,
+e.c_fecha_muerte,
+e.c_retiro,
+e.c_fecha_retiro,
+e.c_medico_tratante,
+e.c_observaciones,
+e.c_agente_causal,
+e.c_accion_correctiva,
+
+cla.cpk_clasificacion,
+cla.c_nombre_clasificacion, 
+i.cpk_incapacidad,
+i.c_nombre_incapacidad
+
+FROM t_enfermedad as e 
+INNER JOIN t_clasificacion_enfermedad as cla ON e.cfkn_clasificacion = cla.cpk_clasificacion 
+LEFT JOIN t_incapacidad as i ON e.cfkn_incapacidad = i.cpk_incapacidad  
+
+INNER JOIN t_localidad as loc ON e.cfkn_localidad = loc.cpk_localidad 
+INNER JOIN (t_trabajador as trab INNER JOIN 
+			(t_antecedentes_laborales as al
+				INNER JOIN t_cargo as crg ON al.cfkn_cargo_confurca = crg.cpk_cargo
+				INNER JOIN t_departamento AS dep ON al.cfkn_departamento = dep.cpk_departamento
+				INNER JOIN t_gerencia AS ger ON al.cfkn_gerencia = ger.cpk_gerencia)
+		ON trab.cpk_cedula = al.cfkn_cedula and al.c_trabajo_actual = 1) ON e.cfkn_cedula = trab.cpk_cedula 
+ORDER BY e.c_fecha_diagnostico DESC; 

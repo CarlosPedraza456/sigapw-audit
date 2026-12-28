@@ -1,0 +1,15 @@
+CREATE VIEW vw_reporte_antecedente_psicobiologico
+AS SELECT
+aps.cfkn_consulta_medica,
+aps.cpk_antecedente_psicobiologico,
+aps.c_observacion,
+taps.cpk_tipo_habito,
+taps.c_nombre_tipo_habito,
+taps.c_descripcion,
+taps.c_activo
+
+FROM t_antecedente_psicobiologico as aps
+
+INNER JOIN  t_tipo_habito taps ON taps.cpk_tipo_habito = aps.cfkn_tipo_habito
+
+ORDER BY aps.cfkn_consulta_medica ASC, aps.cpk_antecedente_psicobiologico ASC; 

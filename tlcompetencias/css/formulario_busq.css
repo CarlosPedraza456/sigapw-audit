@@ -1,0 +1,53 @@
+/* -----------  FORM DERECHO  ----------- */
+form.busq{
+	background:none;
+	padding: 0px;
+	border: 1px solid #CCCCCC;
+	text-align: right;
+	width: 50%;
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+    font-weight:normal;
+    font-size: 12px;
+    
+}
+
+form.busq label{
+	display: block;
+	float: left;
+	width: 50px;
+	padding: 4px 0 2px 0;
+	text-indent:0px;
+        /*font-family:sans-serif !important;*/
+        font-family: tahoma !important;
+}
+
+form.busq input{
+	width: 180px;
+	margin: 2px;
+	border: 1px solid #CCCCCC;
+	padding: 2px;
+        /*font-family:sans-serif !important;*/
+        font-family: tahoma !important;
+}
+
+form.busq h1 {
+margin: 0;
+margin-bottom: 10px;
+font-weight:bold  !important;
+color: #854040;
+}
+
+form.busq input,
+form.busq select,
+form.busq textarea{
+    /*font-family:sans-serif !important;*/
+    font-family: tahoma !important;
+	font-size: 11px;
+}
+
+form.busq input:focus,
+form.busq select:focus,
+form.busq textarea:focus{
+border-color: #854040;
+}

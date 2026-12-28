@@ -1,0 +1,27 @@
+CREATE VIEW vw_reporte_estudio_consulta
+AS SELECT
+
+ec.cfkn_consulta_medica,
+ec.cpk_estudio_consulta,
+ec.c_observacion,
+
+e.cpk_estudio,
+e.c_nombre_estudio,
+e.c_descripcion as c_descp_estudio,
+e.c_estudio_padre,
+e.c_orden,
+e.c_activo as c_activo_estudio,
+
+te.cpk_tipo_estudio,
+te.c_nombre_tipo_estudio,
+te.c_descripcion as c_descp_tipo_estudio,
+te.c_activo as c_activo_tipo_estudio
+
+
+FROM  t_estudio_consulta as ec
+
+INNER JOIN t_estudio as e ON e.cpk_estudio = ec.cfkn_estudio 
+
+INNER JOIN  t_tipo_estudio as te ON te.cpk_tipo_estudio = e.cfkn_tipo_estudio
+
+ORDER BY ec.cfkn_consulta_medica ASC, ec.cpk_estudio_consulta ASC; 

@@ -1,0 +1,65 @@
+DROP VIEW IF EXISTS  `bd_sigapw`.`vw_reporte_accidente_sinhht`;
+
+CREATE VIEW vw_reporte_accidente_sinhht
+AS SELECT 
+a.cpk_accidente, 
+CONCAT (loc.c_nombre, ' - ', Cast(a.cpk_accidente as char(250)) ) as c_codigo_accidente,
+a.c_fecha_accidente,
+a.c_hora_accidente,
+
+loc.cpk_localidad as id_proyecto, 
+loc.c_nombre as proyecto,
+loc.c_num_trabajadores,
+loc.c_nombre_cliente,
+loc.c_fecha_inicio,
+loc.c_fecha_cierre,
+loc.c_activo,
+
+a.c_descripcion_accidente,
+a.c_labor_acc,
+a.c_causa_inmediata,
+a.c_causa_raiz,
+a.c_observacion,
+a.c_accion_correctiva,
+a.c_fecha_propuesta_accion,
+a.c_fecha_ejecucion_accion,
+a.c_dias_perdidos,
+a.c_dias_cargados,
+a.c_costos_directos,
+a.c_costos_indirectos,
+a.c_costos_gastos_medicos,
+a.c_costo_ambiente,
+a.c_costos_infraestructura,
+a.c_costo_total,
+
+cla.cpk_clasificacion,
+cla.c_nombre_clasificacion,
+tcla.cpk_tcacc,
+tcla.c_nombre_tcacc,
+ca.cpk_causa,
+ca.c_nombre_causa, 
+te.cpk_tipo_evento,
+te.c_nombre_tipo_evento,
+ds.cpk_desviacion,
+ds.c_nombre_desviacion,
+ci.cpk_condicion,
+ci.c_nombre_condicion,
+ac.cpk_agente,
+ac.c_nombre_agente,
+
+(SELECT Count(vwacctrab.cpk_accidente) 
+	from vw_reporte_accidente_trabajador_sinhht as vwacctrab where 
+		vwacctrab.cpk_accidente = a.cpk_accidente) as suma_trab_inv
+
+FROM t_accidente AS a
+INNER JOIN (t_clasificacion_accidente as cla INNER JOIN 
+	t_tipo_clasificacion_accidente as tcla ON cla.cfkn_tcacc = tcla.cpk_tcacc)  
+	ON a.cfkn_clasificacion = cla.cpk_clasificacion  
+INNER JOIN t_tipo_evento as te ON a.cfkn_tipo_evento = te.cpk_tipo_evento  
+INNER JOIN t_desviacion_seguridad as ds ON a.cfkn_desviacion = ds.cpk_desviacion
+LEFT JOIN t_condicion_insegura as ci ON a.cfkn_condicion = ci.cpk_condicion 
+INNER JOIN t_causa as ca ON a.cfkn_causa = ca.cpk_causa
+INNER JOIN t_agente_causal as ac ON a.cfkn_agente = ac.cpk_agente
+INNER JOIN t_localidad as loc ON loc.cpk_localidad = a.cfkn_localidad
+ORDER BY a.cpk_accidente ASC, a.c_fecha_accidente ASC;
+

@@ -1,0 +1,54 @@
+DROP PROCEDURE sp_reporte_competencias_eval_noeval;
+
+_____________________________________________________________________________
+
+PROCEDIMIENTO FINAL ACTUAL
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_reporte_competencias_eval_noeval`(IN filtro1 VARCHAR(500),IN filtro2 VARCHAR(500))
+MODIFIES SQL DATA
+BEGIN
+DECLARE sentencia VARCHAR(1500);
+SET @sentencia = CONCAT(
+	"(", 
+	"SELECT * FROM vw_reporte_competencias_eval as wrc WHERE ",
+	filtro1,
+	")", 
+	' UNION ', 
+	'(SELECT vwta.cpk_cedula, vwta.c_nombre, vwta.c_apellido, vwta.c_fecha_nacimiento, vwta.c_lugar_nacimiento, vwta.c_estado_civil, vwta.c_direccion, vwta.c_telefonos, vwta.c_num_hijos, vwta.c_correo, vwta.c_grupo_sanguineo, vwta.c_edad, vwta.c_sexo, vwta.c_profesion, vwta.estado_trab, vwta.id_antecedente, vwta.fecha_ingreso, vwta.fecha_egreso, vwta.nomina, vwta.c_anos_experiencia, vwta.trabajo_actual, vwta.confurca, vwta.estado_al, vwta.id_proyecto, vwta.proyecto, vwta.c_num_trabajadores, vwta.c_nombre_cliente, vwta.c_fecha_inicio, vwta.c_fecha_cierre, vwta.c_activo, vwta.id_gerencia, vwta.gerencia, vwta.id_depto, vwta.depto, vwta.id_cargo, vwta.cargo, NULL as c_fecha_evaluacion, NULL, NULL, NULL, NULL, NULL, NULL as nivel_dominio_trab, NULL as nivel_dominio_competencia, NULL, NULL as cpk_escala_calificacion, NULL, NULL, NULL FROM vw_trabajador_antecedente as vwta LEFT JOIN vw_reporte_competencias_eval as wrc ON wrc.cpk_cedula = vwta.cpk_cedula and ',
+        filtro1,
+        ' WHERE ',
+        filtro2,
+	')');
+PREPARE consulta FROM @sentencia;
+EXECUTE consulta;
+DEALLOCATE PREPARE consulta;
+END $$
+
+____________________________________________________________________________
+
+
+CALL `sp_reporte_competencias_eval_noeval` ("wrc.id_proyecto=19 and wrc.fecha_ingreso < '2013-01-01' and (wrc.c_fecha_evaluacion >= '2013-01-01' and wrc.c_fecha_evaluacion <= '2013-07-29')","wrc.cpk_competencia IS NULL and vwta.id_proyecto=19 and vwta.fecha_ingreso < '2013-01-01'");
+
+
+wrc.fecha_ingreso < '2013-01-01' and (wrc.c_fecha_evaluacion >= '2013-01-01' and wrc.c_fecha_evaluacion <= '2013-12-31') and wrc.id_proyecto = 27
+wrc.cpk_competencia IS NULL and vwta.id_proyecto = 27
+
+
+CALL `sp_reporte_competencias_eval_noeval` (
+"wrc.id_proyecto=27 and wrc.fecha_ingreso < '2013-01-01' and (wrc.c_fecha_evaluacion >= '2013-01-01' and wrc.c_fecha_evaluacion <= '2013-12-31')", 
+"wrc.cpk_competencia IS NULL and vwta.id_proyecto=27 and vwta.fecha_ingreso < '2013-01-01'"
+);
+
+
+CALL `sp_reporte_competencias_eval_noeval` (
+"wrc.fecha_ingreso < '2013-01-01' and (wrc.c_fecha_evaluacion >= '2013-01-01' and wrc.c_fecha_evaluacion <= '2013-12-31') and wrc.id_proyecto = 27 and wrc.id_gerencia = 90 and wrc.id_depto = 7 and wrc.id_cargo = 20",
+"wrc.cpk_competencia IS NULL and vwta.id_proyecto = 27 and vwta.id_gerencia = 90 and vwta.id_depto = 7 and vwta.id_cargo = 20"
+);
+
+
+
+(SELECT * FROM vw_reporte_competencias_eval as wrc WHERE wrc.fecha_ingreso < '2013-01-01' and (wrc.c_fecha_evaluacion >= '2013-01-01' and wrc.c_fecha_evaluacion <= '2013-12-31') and wrc.id_proyecto = 27) 
+UNION
+(SELECT vwta.cpk_cedula, vwta.c_nombre, vwta.c_apellido, vwta.c_fecha_nacimiento, vwta.c_lugar_nacimiento, vwta.c_estado_civil, vwta.c_direccion, vwta.c_telefonos, vwta.c_num_hijos, vwta.c_correo, vwta.c_grupo_sanguineo, vwta.c_edad, vwta.c_sexo, vwta.c_profesion, vwta.estado_trab, vwta.id_antecedente, vwta.fecha_ingreso, vwta.fecha_egreso, vwta.nomina, vwta.c_anos_experiencia, vwta.trabajo_actual, vwta.confurca, vwta.estado_al, vwta.id_proyecto, vwta.proyecto, vwta.c_num_trabajadores, vwta.c_nombre_cliente, vwta.c_fecha_inicio, vwta.c_fecha_cierre, vwta.c_activo, vwta.id_gerencia, vwta.gerencia, vwta.id_depto, vwta.depto, vwta.id_cargo, vwta.cargo, NULL as c_fecha_evaluacion, NULL, NULL, NULL, NULL, NULL, NULL as nivel_dominio_trab, NULL as nivel_dominio_competencia, NULL, NULL as cpk_escala_calificacion, NULL, NULL, NULL FROM vw_trabajador_antecedente as vwta LEFT JOIN vw_reporte_competencias_eval as wrc ON wrc.cpk_cedula = vwta.cpk_cedula and 
+wrc.fecha_ingreso < '2013-01-01' and (wrc.c_fecha_evaluacion >= '2013-01-01' and wrc.c_fecha_evaluacion <= '2013-12-31') and wrc.id_proyecto = 27 and wrc.id_gerencia = 90 and wrc.id_depto = 7 and wrc.id_cargo = 20 
+WHERE wrc.cpk_competencia IS NULL and vwta.id_proyecto = 27);

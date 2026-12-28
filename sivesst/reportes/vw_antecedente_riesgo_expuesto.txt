@@ -1,0 +1,20 @@
+CREATE VIEW vw_reporte_antecedente_riesgo_expuesto 
+AS SELECT
+are.cfkn_consulta_medica,
+are.cpk_antecedente_riesgo_expuesto,
+are.c_observacion,
+tr.cpk_tipo_riesgo,
+tr.c_nombre_tipo_riesgo,
+tr.c_descripcion_riesgo,
+tr.c_tipo_riesgo_padre,
+trp.c_nombre_tipo_riesgo as c_nombre_riesgo_padre,
+tr.c_orden,
+tr.c_activo
+
+FROM t_antecedente_riesgo_expuesto as are
+
+INNER JOIN t_tipo_riesgo tr ON are.cfkn_tipo_riesgo = tr.cpk_tipo_riesgo
+
+INNER JOIN t_tipo_riesgo trp ON tr.c_tipo_riesgo_padre = trp.cpk_tipo_riesgo
+
+ORDER BY are.cfkn_consulta_medica ASC, are.cpk_antecedente_riesgo_expuesto ASC, tr.c_orden ASC; 
